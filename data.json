@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T12:00:00Z",
+  "updatedAt": "2026-12-16T13:19:28.845Z",
   "store": {
     "heroSub": "대전 서구 정림동 떡집",
     "heroPoints": [
@@ -28,7 +28,7 @@
       ]
     ]
   },
-  "heroImg": "",
+  "heroImg": "images/hero.jpg?v=1797427154589",
   "sections": [
     {
       "id": "baek",
