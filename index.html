@@ -283,8 +283,9 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .item-opts{ margin-top:8px; display:grid; gap:3px; }
 .item-opts li{ position:relative; padding-left:14px; font-size:.88rem; color:var(--ink-2); line-height:1.65; }
 .item-opts li::before{ content:""; position:absolute; left:1px; top:.72em; width:5px; height:5px; background:var(--rose); opacity:.75; clip-path:var(--oct); }
-/* ---------- Price guide link (end of each section) ---------- */
-.price-guide{ margin-top:20px; padding-top:18px; border-top:1px solid var(--line); }
+/* ---------- Price guide link (right under each section title) ---------- */
+.price-guide{ margin:10px 0 0; }
+.price-guide + .cat-photo{ margin-top:16px; }
 .price-guide a{
   display:inline-flex; align-items:baseline; gap:4px;
   color:var(--rose); font-size:.95rem; font-weight:600; line-height:1.5;
@@ -874,20 +875,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
       head.append(eb, h2);
       section.append(head);
 
-      if(sec.img){
-        var fig = document.createElement('figure'); fig.className = 'cat-photo';
-        var im = document.createElement('img');
-        im.src = sec.img;
-        im.alt = sec.title;
-        im.loading = 'lazy';
-        fig.append(im);
-        section.append(fig);
-      }
-
-      var list = document.createElement('div'); list.className = 'items';
-      items.forEach(function(it){ list.append(buildItem(it)); });
-      section.append(list);
-
+      /* 가격안내 링크: 제목 바로 아래 · 섹션 사진 위 */
       var priceUrl = safeLink(sec.priceUrl);
       if(priceUrl && sec.priceLabel){
         var pg = document.createElement('div'); pg.className = 'price-guide';
@@ -901,6 +889,20 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
         pg.append(pa);
         section.append(pg);
       }
+
+      if(sec.img){
+        var fig = document.createElement('figure'); fig.className = 'cat-photo';
+        var im = document.createElement('img');
+        im.src = sec.img;
+        im.alt = sec.title;
+        im.loading = 'lazy';
+        fig.append(im);
+        section.append(fig);
+      }
+
+      var list = document.createElement('div'); list.className = 'items';
+      items.forEach(function(it){ list.append(buildItem(it)); });
+      section.append(list);
 
       menuRoot.append(section);
     });
