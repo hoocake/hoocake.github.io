@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:20:31.686Z",
+  "updatedAt": "2026-12-16T13:23:40.041Z",
   "store": {
     "heroSub": "대전 서구 정림동 떡집",
     "heroPoints": [
@@ -28,7 +28,7 @@
       ]
     ]
   },
-  "heroImg": "images/hero.jpg?v=1797427224495",
+  "heroImg": "images/hero.jpg?v=1797427338003",
   "sections": [
     {
       "id": "baek",
@@ -37,7 +37,7 @@
       "what": "상차림떡",
       "priceLabel": "상차림 · 선물구성 가격안내",
       "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
-      "img": ""
+      "img": "images/sec-baek.jpg?v=1797427313700"
     },
     {
       "id": "dap",
