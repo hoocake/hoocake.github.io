@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:25:02.909Z",
+  "updatedAt": "2026-12-16T13:29:04.977Z",
   "store": {
     "heroSub": "대전 서구 정림동 떡집",
     "heroPoints": [
@@ -46,7 +46,7 @@
       "what": "답례떡",
       "priceLabel": "답례품 가격 안내",
       "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693640535",
-      "img": ""
+      "img": "images/sec-dap.jpg?v=1797427656401"
     },
     {
       "id": "sg",
