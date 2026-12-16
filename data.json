@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:31:22.927Z",
+  "updatedAt": "2026-12-16T13:37:32.466Z",
   "store": {
     "heroSub": "대전 서구 정림동 답례떡, 떡케이크, 백일 등 떡전문점",
     "heroPoints": [
@@ -55,7 +55,7 @@
       "what": "상견례선물",
       "priceLabel": "상차림 · 선물구성 가격안내",
       "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
-      "img": ""
+      "img": "images/sec-sg.jpg?v=1797428161905"
     },
     {
       "id": "cake",
