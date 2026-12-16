@@ -168,6 +168,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
 @media (min-width:640px){ .photo-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .photo-item{ border:1px solid var(--line); border-radius:11px; padding:10px; background:#fff; }
 .photo-cap{ font-size:.8rem; font-weight:700; color:var(--ink); margin-bottom:8px; }
+#heroPhotoCard .photo-body{ max-width:260px; }
 .photo-box{
   aspect-ratio:1/1; border-radius:9px; overflow:hidden; background:var(--bg);
   display:flex; align-items:center; justify-content:center; margin-bottom:8px;
@@ -1823,7 +1824,8 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
 
       var group = el('div', 'mgroup');
       var head = el('div', 'mgroup-head');
-      head.append(el('span', null, s.tag + ' · ' + s.title));
+      var headText = (s.title && s.title.indexOf(s.tag) === 0) ? s.title : (s.tag + ' · ' + s.title);
+      head.append(el('span', null, headText));
       head.append(el('span', 'mgroup-count', items.length + '개'));
       group.append(head);
       items.forEach(function(it){ group.append(menuRow(it)); });
