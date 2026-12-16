@@ -1054,7 +1054,8 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     box.textContent = '';
     state.data.sections.forEach(function(sec){
       var card = el('div', 'card');
-      card.append(el('h3', 'sub', (sec.tag || '') + ' · ' + (sec.title || '')));
+      var cardTitle = (sec.title && sec.title.indexOf(sec.tag) === 0) ? sec.title : ((sec.tag || '') + ' · ' + (sec.title || ''));
+      card.append(el('h3', 'sub', cardTitle));
 
       var tagI = textInput(sec.tag, '예: 백일 · 첫돌');
       var titleI = textInput(sec.title, '예: 백일 · 첫돌 상차림');
