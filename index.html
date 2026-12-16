@@ -288,7 +288,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .price-guide{ margin:10px 0 0; }
 .price-guide + .cat-photo{ margin-top:16px; }
 .price-guide a{
-  display:inline-flex; align-items:center; gap:6px; max-width:100%;
+  display:inline-flex; align-items:center; gap:6px; max-width:100%; min-height:44px;
   padding:10px 16px; border-radius:8px;
   background:var(--rose-solid); color:#ffffff;
   font-size:clamp(15px,4vw,17.5px); font-weight:600; line-height:1.4;
@@ -297,6 +297,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .price-guide a .arw{ font-size:.82em; }
 @media (hover:hover){ .price-guide a:hover{ opacity:.88; } }
 @media (max-width:420px){ .price-guide a{ padding:10px 13px; } }
+@media (max-width:340px){ .price-guide a{ font-size:14px; padding:10px 11px; } }
 .empty{ padding:40px 0 30px; text-align:center; color:var(--mute); }
 .empty h3{ font-family:var(--font-display); color:var(--ink); font-size:1.2rem; }
 .empty p{ margin-top:8px; font-size:.9rem; }
