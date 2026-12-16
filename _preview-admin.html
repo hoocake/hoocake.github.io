@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7c2d3e">
+<title>후케이크 관리자 (미리보기)</title>
+<style>
+:root{
+  --bg:#f6f4f1;
+  --card:#ffffff;
+  --ink:#1c1917;
+  --ink2:#44403c;
+  --mute:#78716c;
+  --line:#e7e5e4;
+  --line2:#d6d3d1;
+  --rose:#7c2d3e;
+  --rose-soft:#f8eef1;
+  --ok:#1f6f43;
+  --ok-soft:#eaf4ee;
+  --danger:#b3261e;
+  --danger-soft:#fdecea;
+  --shadow:0 10px 30px rgba(28,25,23,.10);
+}
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--ink2);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.6; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4,p,ol,ul{ margin:0; }
+ol,ul{ padding:0; list-style:none; }
+a{ color:inherit; }
+input,textarea,select,button{ font-family:inherit; font-size:16px; }
+button{ cursor:pointer; }
+
+/* ---------- 공용 ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:46px; padding:0 14px; border-radius:10px;
+  border:1px solid var(--line2); background:#fff; color:var(--ink);
+  font-weight:600; font-size:.95rem; text-decoration:none; flex:none;
+}
+.btn.primary{ background:var(--rose); border-color:var(--rose); color:#fff; }
+.btn.ghost{ background:#fff; }
+.btn.wide{ width:100%; }
+.btn:disabled{ opacity:.55; }
+.btn:active{ transform:scale(.99); }
+.mini{
+  min-height:38px; padding:0 12px; border-radius:9px;
+  border:1px solid var(--line2); background:#fff; color:var(--ink2);
+  font-size:.82rem; font-weight:600;
+}
+.mini.danger{ color:var(--danger); border-color:#efc9c4; background:#fff; }
+.mini.on{ background:var(--rose); border-color:var(--rose); color:#fff; }
+.link-btn{
+  border:0; background:none; color:var(--mute);
+  font-size:.8rem; text-decoration:underline; padding:6px; cursor:pointer;
+}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:14px; margin-bottom:12px; box-shadow:0 1px 2px rgba(28,25,23,.03);
+}
+.sub{ font-size:.98rem; font-weight:700; color:var(--ink); margin:2px 0 10px; }
+.lbl{ display:block; font-size:.8rem; font-weight:600; color:var(--mute); margin-bottom:6px; }
+.f{ display:block; margin-bottom:12px; }
+.f:last-child{ margin-bottom:0; }
+.f .inp + .inp{ margin-top:6px; }
+.inp{
+  width:100%; min-height:46px; padding:10px 12px;
+  border:1px solid var(--line2); border-radius:9px;
+  background:#fff; color:var(--ink); line-height:1.4;
+  -webkit-appearance:none; appearance:none;
+}
+textarea.inp{ min-height:120px; line-height:1.7; resize:vertical; }
+.inp:focus{ outline:none; border-color:var(--rose); box-shadow:0 0 0 3px var(--rose-soft); }
+.hint{ font-size:.78rem; color:var(--mute); margin-top:6px; line-height:1.6; }
+.err{ font-size:.78rem; color:var(--danger); margin-top:5px; }
+.status{ font-size:.85rem; margin-top:10px; min-height:1em; color:var(--mute); }
+.status.err{ color:var(--danger); font-weight:600; }
+.status.info{ color:var(--rose); font-weight:600; }
+.status.ok{ color:var(--ok); font-weight:600; }
+.row-btns{ display:flex; gap:8px; margin-top:12px; }
+.row-btns .btn{ flex:1; }
+
+/* ---------- 연결 화면 ---------- */
+.connect{ max-width:560px; margin:0 auto; padding:26px 16px 70px; }
+.connect h1{ font-size:1.42rem; color:var(--ink); font-weight:800; letter-spacing:-.01em; }
+.connect .lead{ margin-top:8px; font-size:.92rem; color:var(--mute); }
+.steps{ counter-reset:st; margin:4px 0 16px; }
+.steps li{
+  counter-increment:st; position:relative; padding-left:34px;
+  margin-bottom:12px; font-size:.92rem; color:var(--ink2); line-height:1.65;
+}
+.steps li:last-child{ margin-bottom:0; }
+.steps li::before{
+  content:counter(st); position:absolute; left:0; top:1px;
+  width:24px; height:24px; border-radius:50%; background:var(--rose); color:#fff;
+  font-size:.78rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+}
+.steps b{ color:var(--ink); }
+
+/* ---------- 상단 바 ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:#fff; border-bottom:1px solid var(--line);
+  box-shadow:0 2px 12px rgba(28,25,23,.05);
+  padding-top:env(safe-area-inset-top);
+}
+.bar{ max-width:840px; margin:0 auto; padding:10px 14px 8px; }
+.bar-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.brand{ font-weight:800; color:var(--ink); font-size:1.02rem; letter-spacing:-.01em; }
+.conn{ font-size:.72rem; color:var(--mute); font-weight:600; }
+.bar-actions{ display:flex; gap:8px; margin-top:8px; }
+.bar-actions .btn{ flex:1; }
+.bar-actions .btn.primary{ flex:1.7; }
+.btn.dirty{ animation:pulse 1.8s infinite; }
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(124,45,62,.45); }
+  70%{ box-shadow:0 0 0 11px rgba(124,45,62,0); }
+  100%{ box-shadow:0 0 0 0 rgba(124,45,62,0); }
+}
+.bar-sub{ display:flex; align-items:center; gap:8px; margin-top:6px; font-size:.78rem; color:var(--mute); }
+.bar-sub .grow{ flex:1; }
+.state.dirty{ color:var(--rose); font-weight:700; }
+
+/* ---------- 탭 ---------- */
+.tabs{
+  max-width:840px; margin:0 auto; display:flex; gap:6px;
+  padding:10px 14px 0; overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{ display:none; }
+.tabs button{
+  flex:1 0 auto; min-height:40px; padding:0 14px; border-radius:999px;
+  border:1px solid var(--line2); background:#fff; color:var(--ink2);
+  font-size:.86rem; font-weight:600; white-space:nowrap;
+}
+.tabs button[aria-selected="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+
+main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
+.panel-title{ font-size:1.12rem; font-weight:800; color:var(--ink); margin:4px 0 10px; }
+
+/* ---------- 배너 / 토스트 ---------- */
+.banner{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  padding:12px 14px; border-radius:11px; font-size:.88rem;
+  margin:12px 14px 0; max-width:840px;
+}
+.banner.ok{ background:var(--ok-soft); border:1px solid #cfe6d9; color:var(--ok); font-weight:700; }
+.banner.err{ background:var(--danger-soft); border:1px solid #f3c9c4; color:var(--danger); font-weight:600; }
+.banner.info{ background:var(--rose-soft); border:1px solid #ecd4da; color:var(--rose); font-weight:600; }
+.banner-link{ color:inherit; text-decoration:underline; font-weight:700; }
+.banner .grow{ flex:1; }
+.toast{
+  position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translateX(-50%); z-index:90;
+  background:rgba(28,25,23,.94); color:#fff; padding:12px 18px;
+  border-radius:999px; font-size:.86rem; max-width:90vw; text-align:center;
+  box-shadow:var(--shadow);
+}
+
+/* ---------- 사진 ---------- */
+.photo-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+@media (min-width:640px){ .photo-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.photo-item{ border:1px solid var(--line); border-radius:11px; padding:10px; background:#fff; }
+.photo-cap{ font-size:.8rem; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.photo-box{
+  aspect-ratio:1/1; border-radius:9px; overflow:hidden; background:var(--bg);
+  display:flex; align-items:center; justify-content:center; margin-bottom:8px;
+}
+.photo-box img{ width:100%; height:100%; object-fit:cover; display:block; }
+.photo-empty{ font-size:.74rem; color:var(--mute); text-align:center; padding:0 6px; }
+.photo-btn{
+  position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  width:100%; min-height:42px; border-radius:9px; border:1px solid var(--rose);
+  color:var(--rose); font-size:.84rem; font-weight:700; cursor:pointer;
+}
+.photo-btn input[type="file"]{
+  position:absolute; inset:0; width:100%; height:100%; opacity:0;
+  cursor:pointer; font-size:0; -webkit-appearance:none; appearance:none;
+}
+.photo-status{ font-size:.72rem; color:var(--mute); margin-top:6px; min-height:1.1em; line-height:1.5; }
+.photo-body .mini{ width:100%; margin-top:6px; }
+.photo-body{ display:block; }
+
+/* ---------- 메뉴 ---------- */
+.menu-tools{ display:grid; gap:8px; grid-template-columns:1fr 1fr; margin-bottom:12px; }
+.menu-tools .inp{ min-height:44px; }
+.menu-tools .btn{ grid-column:1/-1; }
+@media (min-width:640px){
+  .menu-tools{ grid-template-columns:200px 1fr 200px; }
+  .menu-tools .btn{ grid-column:auto; }
+}
+.mgroup{ margin-bottom:16px; }
+.mgroup-head{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 2px; border-bottom:1px solid var(--line);
+  font-size:.92rem; font-weight:700; color:var(--ink);
+}
+.mgroup-count{ font-size:.74rem; color:var(--mute); font-weight:600; }
+.mrow{ padding:10px 0; border-bottom:1px solid var(--line); }
+.mrow-main{ display:flex; align-items:center; gap:10px; }
+.mrow-thumb{
+  width:48px; height:48px; border-radius:9px; flex:none; overflow:hidden;
+  background:var(--bg); display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line);
+}
+.mrow-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.mrow-thumb .nom{ width:12px; height:12px; border-radius:3px; background:var(--line2); }
+.mrow-txt{ min-width:0; flex:1; }
+.mrow-name{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  font-size:.95rem; font-weight:700; color:var(--ink); line-height:1.45;
+}
+.mrow-sub{
+  font-size:.78rem; color:var(--mute); margin-top:3px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.pill{
+  font-size:.68rem; padding:2px 7px; border-radius:999px;
+  background:var(--rose-soft); color:var(--rose); font-weight:700; white-space:nowrap;
+}
+.pill.warn{ background:var(--danger-soft); color:var(--danger); }
+.mrow-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px; }
+.confirm-q{ font-size:.8rem; font-weight:700; color:var(--danger); }
+.empty-note{ font-size:.88rem; color:var(--mute); padding:22px 4px; text-align:center; }
+
+.medit{
+  margin-top:10px; padding:12px; border:1px solid var(--rose);
+  border-radius:11px; background:#fffdfd;
+}
+.medit.add{ border-color:var(--rose); background:#fff; margin-bottom:14px; }
+.form-actions{ display:flex; gap:8px; margin-top:4px; }
+.form-actions .btn{ flex:1; }
+
+/* ---------- 영업시간 ---------- */
+.hours-editor{ display:grid; gap:6px; }
+.hour-edit{ display:grid; grid-template-columns:1fr 1fr 62px; gap:6px; }
+.hour-edit .inp{ min-height:42px; }
+@media (max-width:360px){ .hour-edit{ grid-template-columns:1fr 1fr 54px; } }
+</style>
+</head>
+<body>
+
+<!-- ==================== 연결 화면 ==================== -->
+<section class="connect" id="connectView">
+  <h1>후케이크 관리자</h1>
+  <p class="lead">처음 한 번만 GitHub 토큰을 연결하면, 이 화면에서 사진·문구·메뉴를 직접 고쳐 홈페이지에 바로 반영할 수 있어요.</p>
+
+  <div class="card" style="margin-top:16px">
+    <ol class="steps">
+      <li><b>[토큰 만들기]</b>를 누르세요. GitHub 로그인 화면이 나오면 로그인해 주세요.</li>
+      <li>화면을 맨 아래까지 내려 <b>초록색 [Generate token]</b> 버튼을 누르세요. (필요한 권한은 이미 체크되어 있어요)</li>
+      <li>나온 <b>ghp_…</b> 를 길게 눌러 복사한 뒤, 아래 칸에 붙여넣고 <b>[연결 확인]</b>을 누르세요.</li>
+    </ol>
+    <a class="btn primary wide" href="https://github.com/settings/tokens/new?description=hoocake-admin&amp;scopes=public_repo" target="_blank" rel="noopener">토큰 만들기 (GitHub 열기)</a>
+    <label class="f" style="margin-top:14px">
+      <span class="lbl">GitHub 토큰</span>
+      <input class="inp" id="tokenInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_… 또는 github_pat_…">
+    </label>
+    <div class="row-btns">
+      <button class="btn primary" type="button" id="btnConnect">연결 확인</button>
+      <button class="btn" type="button" id="btnConnectCancel" hidden>취소</button>
+    </div>
+    <p class="status" id="connectStatus" role="status"></p>
+    <p class="hint">토큰은 이 휴대폰 브라우저에만 저장돼요. 만료되면 같은 방법으로 새로 만들면 됩니다.<br>권한 목록이 보이면 <b>repo</b>(public_repo) 항목이 체크되어 있는지 확인해 주세요.<br>이 페이지 주소는 다른 사람에게 알려주지 마세요. 토큰이 없으면 아무것도 바꿀 수 없어요.</p>
+  </div>
+</section>
+
+<!-- ==================== 편집 화면 ==================== -->
+<div id="editorView" hidden>
+  <header class="topbar">
+    <div class="bar">
+      <div class="bar-top">
+        <span class="brand">후케이크 관리자</span>
+        <span class="conn" id="connBadge"></span>
+      </div>
+      <div class="bar-actions">
+        <a class="btn ghost" href="https://hoocake.github.io/" target="_blank" rel="noopener">사이트 보기</a>
+        <button class="btn primary" type="button" id="btnSave">변경사항 사이트에 반영하기</button>
+      </div>
+      <div class="bar-sub">
+        <span class="state" id="saveState">바뀐 내용 없음</span>
+        <span class="grow"></span>
+        <button class="link-btn" type="button" id="btnTokenReset">토큰 재설정</button>
+        <button class="link-btn" type="button" id="btnLogout">로그아웃</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="관리 항목">
+      <button type="button" data-tab="store" aria-selected="true">매장 정보</button>
+      <button type="button" data-tab="photo" aria-selected="false">사진</button>
+      <button type="button" data-tab="link" aria-selected="false">가격안내 링크</button>
+      <button type="button" data-tab="menu" aria-selected="false">메뉴</button>
+    </nav>
+  </header>
+
+  <div class="banner" id="saveBanner" hidden></div>
+
+  <main>
+    <!-- 매장 정보 -->
+    <section class="panel" id="panel-store">
+      <h2 class="panel-title">매장 정보·문구</h2>
+      <div class="card">
+        <label class="f">
+          <span class="lbl">상단 소제목</span>
+          <input class="inp" id="f-heroSub" type="text" placeholder="대전 서구 정림동 떡집">
+        </label>
+        <div class="f">
+          <span class="lbl">3가지 약속 (위에서부터 차례대로)</span>
+          <div id="pointsEditor"></div>
+        </div>
+        <label class="f">
+          <span class="lbl">히어로 작은 안내문</span>
+          <input class="inp" id="f-heroNote" type="text" placeholder="상시오픈아닙니다 · 방문 전 연락주세요">
+        </label>
+        <label class="f">
+          <span class="lbl">주문 안내 메모</span>
+          <input class="inp" id="f-orderNote" type="text" placeholder="안내 외 원하시는 구성은 문의주세요">
+        </label>
+        <label class="f">
+          <span class="lbl">주소 (오시는 길 제목)</span>
+          <input class="inp" id="f-storeAddr" type="text">
+        </label>
+        <label class="f">
+          <span class="lbl">주소 아래 설명</span>
+          <input class="inp" id="f-storeSub" type="text">
+        </label>
+        <label class="f">
+          <span class="lbl">영업시간 아래 강조 문구</span>
+          <input class="inp" id="f-storeNotice" type="text">
+        </label>
+        <div class="f">
+          <span class="lbl">영업시간</span>
+          <div class="hours-editor" id="hoursEditor"></div>
+          <button class="mini" type="button" id="btnAddHour" style="margin-top:8px">+ 시간 줄 추가</button>
+        </div>
+      </div>
+      <p class="hint">고친 뒤에는 맨 위 <b>[변경사항 사이트에 반영하기]</b>를 눌러야 실제 홈페이지에 저장돼요.</p>
+    </section>
+
+    <!-- 사진 -->
+    <section class="panel" id="panel-photo" hidden>
+      <h2 class="panel-title">사진</h2>
+      <p class="hint" style="margin-bottom:12px">사진을 고르면 <b>바로 서버에 올라갑니다.</b> 홈페이지에 보이려면 맨 위 <b>[변경사항 사이트에 반영하기]</b>를 한 번 더 눌러 주세요. (사진은 자동으로 가로 1000px·JPEG로 줄여서 올려요)</p>
+      <div class="card" id="heroPhotoCard"></div>
+      <h3 class="sub">섹션 사진</h3>
+      <div class="photo-grid" id="sectionPhotoList"></div>
+    </section>
+
+    <!-- 가격안내 링크 -->
+    <section class="panel" id="panel-link" hidden>
+      <h2 class="panel-title">섹션별 가격안내 링크</h2>
+      <div id="sectionLinkList"></div>
+      <p class="hint">링크 주소를 비우면 그 섹션의 가격안내 줄이 사라져요. http:// 또는 https:// 로 시작하는 주소만 저장됩니다.</p>
+    </section>
+
+    <!-- 메뉴 -->
+    <section class="panel" id="panel-menu" hidden>
+      <h2 class="panel-title">메뉴 관리</h2>
+      <div class="menu-tools">
+        <select class="inp" id="menuSecFilter" aria-label="섹션 선택"></select>
+        <input class="inp" id="menuSearch" type="text" placeholder="메뉴 이름 검색" autocomplete="off">
+        <button class="btn primary" type="button" id="btnAddMenu">+ 새 메뉴 추가</button>
+      </div>
+      <div id="addMenuForm"></div>
+      <div id="menuList"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* 미리보기 전용: 실제 GitHub 대신 샘플 응답 (배포 전 화면 확인용, 곧 삭제) */
+(function(){
+  try{ localStorage.setItem('hc_gh_token','ghp_preview_only'); }catch(e){}
+  var DATA = {
+  "version": 1,
+  "updatedAt": "2026-12-16T12:00:00Z",
+  "store": {
+    "heroSub": "대전 서구 정림동 떡집",
+    "heroPoints": [
+      "주문제작",
+      "당일만들어요",
+      "굳지않게하는 첨가물 사용 안합니다"
+    ],
+    "heroNote": "상시오픈아닙니다 · 방문 전 연락주세요",
+    "orderNote": "안내 외 원하시는 구성은 문의주세요",
+    "storeAddr": "대전 서구 정림동로 13 1층",
+    "storeSub": "정림동 주민센터 맞은편 CU편의점 앞 1층",
+    "storeNotice": "주문제작 · 상시오픈아닙니다 · 방문 전 연락주세요",
+    "storeHours": [
+      [
+        "월 ~ 금",
+        "09:00 - 18:00"
+      ],
+      [
+        "토",
+        "09:00 - 16:00"
+      ],
+      [
+        "일",
+        "09:00 - 14:00"
+      ]
+    ]
+  },
+  "heroImg": "",
+  "sections": [
+    {
+      "id": "baek",
+      "tag": "백일 · 첫돌",
+      "title": "백일 · 첫돌 상차림",
+      "what": "상차림떡",
+      "priceLabel": "상차림 · 선물구성 가격안내",
+      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
+      "img": ""
+    },
+    {
+      "id": "dap",
+      "tag": "답례",
+      "title": "답례떡",
+      "what": "답례떡",
+      "priceLabel": "답례품 가격 안내",
+      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693640535",
+      "img": ""
+    },
+    {
+      "id": "sg",
+      "tag": "상견례 · 이바지",
+      "title": "상견례선물",
+      "what": "상견례선물",
+      "priceLabel": "상차림 · 선물구성 가격안내",
+      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
+      "img": ""
+    },
+    {
+      "id": "cake",
+      "tag": "생신 · 환갑 · 칠순",
+      "title": "떡케이크",
+      "what": "떡케이크",
+      "priceLabel": "케이크 가격 안내",
+      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693689058",
+      "img": ""
+    },
+    {
+      "id": "gift",
+      "tag": "명절 · 선물",
+      "title": "우드상자 선물세트",
+      "what": "우드상자 선물세트",
+      "priceLabel": "상차림 · 선물구성 가격안내",
+      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
+      "img": ""
+    },
+    {
+      "id": "event",
+      "tag": "행사 · 개업",
+      "title": "행사케이크",
+      "what": "행사케이크",
+      "priceLabel": "행사케이크 안내",
+      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262146433",
+      "img": ""
+    }
+  ],
+  "menu": [
+    {
+      "id": "t01",
+      "sec": "baek",
+      "name": "상차림떡",
+      "price": "90,000원",
+      "badge": "세트 2·3·4",
+      "desc": "세트 2 (9구 조각설기 + 오색송편 + 수수팥떡)\n세트 3 (16구 조각설기 + 오색송편 + 수수팥떡)\n세트 4 (25구 조각설기 + 오색송편 + 수수팥떡)\n수수팥떡 → 인절미 변경 가능",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "백일 돌 첫돌 상차림 생신 환갑 칠순 팔순 오색송편 수수팥떡 인절미 상차림떡"
+    },
+    {
+      "id": "g01",
+      "sec": "dap",
+      "name": "2구/3구/4구/6구 답례떡",
+      "price": "4,500원~",
+      "badge": "최소 18개",
+      "desc": "2구 (설기+선택1) 4,500원\n3구 (설기+선택2) 6,200원\n4구 (설기+선택3) 7,700원\n6구 (설기+선택4) 9,900원\n100세트 이상 구매 시 개당 200원 할인 (네이버결제 제외)\n리본 +200원 · 4구 보자기 +3,000원 · 무지개설기 +500원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 돌 백일 첫돌 결혼 개업 명절 리본 보자기 무지개설기 답례품"
+    },
+    {
+      "id": "g02",
+      "sec": "dap",
+      "name": "백설기 반말 4kg (36조각)",
+      "price": "56,000원~",
+      "badge": "4kg · 36조각",
+      "desc": "백설기 56,000원 / 꿀설기 61,000원 / 무지개설기 66,000원\n百 · 첫돌 · 스마일 · 카네이션 · 하트 선택",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "백설기 반말 백일 돌 첫돌 스마일 카네이션 하트 꿀설기 무지개설기"
+    },
+    {
+      "id": "g03",
+      "sec": "dap",
+      "name": "산타 백설기 반말 (36조각)",
+      "price": "61,000원",
+      "badge": "36조각",
+      "desc": "",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "산타 크리스마스 겨울 백설기 반말"
+    },
+    {
+      "id": "g04",
+      "sec": "dap",
+      "name": "산타모자설기 (16개, 8개 단위)",
+      "price": "45,000원",
+      "badge": "16개 · 8개 단위",
+      "desc": "8개 단위 주문",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "산타모자 산타 크리스마스 겨울 설기"
+    },
+    {
+      "id": "g05",
+      "sec": "dap",
+      "name": "설기 + 꿀떡 답례",
+      "price": "6,000원",
+      "badge": "최소 25개",
+      "desc": "꿀설기 6,500원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 설기 꿀떡"
+    },
+    {
+      "id": "g06",
+      "sec": "dap",
+      "name": "설기 + 바람떡 + 꿀떡 답례",
+      "price": "7,000원",
+      "badge": "최소 50개",
+      "desc": "꿀설기 7,500원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 설기 바람떡 꿀떡"
+    },
+    {
+      "id": "g07",
+      "sec": "dap",
+      "name": "과일 5종 + 꿀떡(9개) 답례",
+      "price": "6,000원~",
+      "badge": "최소 30개",
+      "desc": "과일 5종 + 꿀떡(9개) 6,000원\n+ 바람떡 2개 8,500원\n스티커 서비스",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 과일 꿀떡 바람떡 스티커"
+    },
+    {
+      "id": "g08",
+      "sec": "dap",
+      "name": "토끼바람떡(2) + 꿀떡(13)",
+      "price": "6,000원",
+      "badge": "최소 20개",
+      "desc": "토끼바람떡 2개 + 꿀떡 13개",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 토끼 바람떡 꿀떡"
+    },
+    {
+      "id": "g09",
+      "sec": "dap",
+      "name": "꿀떡(9) + 단호박 카스테라인절미(100g)",
+      "price": "5,700원",
+      "badge": "최소 30개",
+      "desc": "",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 꿀떡 단호박 카스테라 인절미"
+    },
+    {
+      "id": "g10",
+      "sec": "dap",
+      "name": "컵 꿀떡",
+      "price": "3,500원~",
+      "badge": "최소 20개~",
+      "desc": "소(15알) 3,500원 · 최소 25개\n대(24알) 4,500원 · 최소 20개\n꿀떡 20알 + 토끼바람떡 1 5,000원 · 최소 20개\n꿀떡 4kg 60,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 컵 꿀떡 토끼바람떡"
+    },
+    {
+      "id": "g11",
+      "sec": "dap",
+      "name": "이북식인절미 (동부·녹두·흑임자 3맛)",
+      "price": "5,900원",
+      "badge": "최소 20개",
+      "desc": "동부 · 녹두 · 흑임자 3가지 맛",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 이북식 인절미 동부 녹두 흑임자"
+    },
+    {
+      "id": "g12",
+      "sec": "dap",
+      "name": "영양찰떡(2) + 단호박 카스테라인절미(100g)",
+      "price": "5,900원",
+      "badge": "최소 20개",
+      "desc": "",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 영양찰떡 단호박 카스테라 인절미"
+    },
+    {
+      "id": "g13",
+      "sec": "dap",
+      "name": "모양 바람떡 (장식 1)",
+      "price": "3,500원~",
+      "badge": "최소 15~20개",
+      "desc": "2구 3,500원 / 3구 4,500원\n반달 3구 3,500원 · 최소 20개\n복주머니 · 토끼 · 곰돌이 5구 7,500원 · 최소 15개\n무지개 바람떡 5구 5,500원 / 7구 7,500원 · 최소 15개\n카네이션 2구 3,500원 / 3구 4,500원 / 5구 7,500원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 모양 바람떡 반달 복주머니 토끼 곰돌이 무지개 카네이션"
+    },
+    {
+      "id": "g14",
+      "sec": "dap",
+      "name": "바람떡 반말 5kg",
+      "price": "100,000원~",
+      "badge": "5kg",
+      "desc": "반달 100,000원 (140개 내외)\n토끼 115,000원 (130개 내외)",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 바람떡 반말 반달 토끼"
+    },
+    {
+      "id": "g15",
+      "sec": "dap",
+      "name": "구움찰떡 (찰빵)",
+      "price": "1,900원~",
+      "badge": "최소 20~30개",
+      "desc": "1구 1,900원 · 30개~\n2구 3,500원 · 20개~\n4구 6,800원 · 20개~\n구움찰떡 2구 + 인절미 100g 6,200원 · 20개~",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 구움찰떡 찰빵 인절미"
+    },
+    {
+      "id": "g16",
+      "sec": "dap",
+      "name": "4종 떡 박스 (220×220mm)",
+      "price": "22,000원",
+      "badge": "최소 10개",
+      "desc": "규격 220×220mm · 4종 구성",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 떡 박스 4종 선물"
+    },
+    {
+      "id": "g17",
+      "sec": "dap",
+      "name": "수박설기",
+      "price": "20,000원~",
+      "badge": "최소 2판",
+      "desc": "한판(8개) 20,000원 · 최소 2판\n수박설기 1 + 음료 + 가방 세트 3,500원 · 16개~ (8개 단위)",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "수박설기 여름 과일 설기 답례"
+    },
+    {
+      "id": "g18",
+      "sec": "dap",
+      "name": "캔 인절미 (단호박 카스테라 200g+)",
+      "price": "5,000원",
+      "badge": "최소 15개",
+      "desc": "단호박 카스테라 200g 이상",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 캔 인절미 단호박 카스테라"
+    },
+    {
+      "id": "g19",
+      "sec": "dap",
+      "name": "오란다 답례",
+      "price": "6,200원~",
+      "badge": "구성 선택",
+      "desc": "오란다 4개 6,200원\n오란다 3개 + 수제식혜 7,900원\n수제식혜 250ml 3,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 오란다 식혜"
+    },
+    {
+      "id": "g20",
+      "sec": "dap",
+      "name": "시루떡 답례",
+      "price": "4,900원~",
+      "badge": "최소 20세트",
+      "desc": "호두꿀(3입) 4,900원\n완두배기(4입) 4,900원\n반말 5kg 85,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 시루떡 호두꿀 완두배기"
+    },
+    {
+      "id": "g21",
+      "sec": "dap",
+      "name": "팔각답례떡",
+      "price": "19,000원",
+      "badge": "최소 9개",
+      "desc": "보자기 +5,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 팔각 답례떡 보자기"
+    },
+    {
+      "id": "g22",
+      "sec": "dap",
+      "name": "미니팔각답례떡",
+      "price": "12,000원",
+      "badge": "최소 18개",
+      "desc": "",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 미니 팔각 답례떡"
+    },
+    {
+      "id": "g23",
+      "sec": "dap",
+      "name": "미니하트설기 답례",
+      "price": "3,000원~",
+      "badge": "최소 20세트",
+      "desc": "단품(하트 8개) 3,000원\n음료 세트 4,200원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 미니 하트 설기"
+    },
+    {
+      "id": "g24",
+      "sec": "dap",
+      "name": "쁘띠설기 (백설기·장미)",
+      "price": "3,500원",
+      "badge": "최소 20개",
+      "desc": "창/투명박스 1~6구 추가 가능",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 쁘띠설기 장미 백설기"
+    },
+    {
+      "id": "g25",
+      "sec": "dap",
+      "name": "앙금플라워쿠키 (18cm)",
+      "price": "43,000원",
+      "badge": "18cm",
+      "desc": "보자기 +5,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 앙금플라워 쿠키 보자기"
+    },
+    {
+      "id": "g26",
+      "sec": "dap",
+      "name": "곶감단지 (7개 세트)",
+      "price": "42,000원",
+      "badge": "7개 세트",
+      "desc": "보자기 +5,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "답례 곶감단지 곶감 선물 보자기"
+    },
+    {
+      "id": "t09",
+      "sec": "sg",
+      "name": "상견례 선물",
+      "price": "27,000원~",
+      "badge": "상견례",
+      "desc": "9구 백설기 27,000원 (꿀 +3,000원)\n오색송편 32,000원\n인절미 32,000원\n보자기 · 노리개 · 메시지카드 +5,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "상견례 결혼 선물 백설기 오색송편 인절미 보자기 노리개 메시지카드 이바지"
+    },
+    {
+      "id": "t02",
+      "sec": "sg",
+      "name": "바람떡 팔각포장",
+      "price": "18,000원",
+      "badge": "단독 2개~",
+      "desc": "기본 반달 13 · 모양 11 · 카네이션 10 — 18,000원\n꽃바람떡 22,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "바람떡 팔각포장 꽃바람떡 반달 카네이션 선물 상차림"
+    },
+    {
+      "id": "t03",
+      "sec": "sg",
+      "name": "반반인절미 (단호박카스테라·흑임자)",
+      "price": "35,000원",
+      "badge": "반반 구성",
+      "desc": "단호박 카스테라 · 흑임자 반반",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "인절미 반반 단호박 카스테라 흑임자 선물"
+    },
+    {
+      "id": "t05",
+      "sec": "sg",
+      "name": "단자 3종 (흑미·유자·흑임자)",
+      "price": "27,000원~",
+      "badge": "팔각 10개~",
+      "desc": "팔각 10개 27,000원\n정사각 16개 45,500원\n소직사각 18개 51,000원\n대직사각 24개 66,800원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "단자 흑미 유자 흑임자 선물 상차림"
+    },
+    {
+      "id": "t07",
+      "sec": "sg",
+      "name": "꽃증편 (국내산 멥쌀 + 막걸리 발효)",
+      "price": "24,000원~",
+      "badge": "팔각 9개 · 우드 12개",
+      "desc": "팔각 9개 24,000원\n우드 12개 36,000원\n보자기 +5,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "꽃증편 증편 막걸리 선물 상차림"
+    },
+    {
+      "id": "t08",
+      "sec": "sg",
+      "name": "오븐 찹쌀약과 (팔각 15개입)",
+      "price": "38,000원",
+      "badge": "팔각 15개입",
+      "desc": "",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "오븐 찹쌀약과 약과 선물 상차림"
+    },
+    {
+      "id": "c01",
+      "sec": "cake",
+      "name": "앙금플라워 떡케이크",
+      "price": "55,000원~",
+      "badge": "1호",
+      "desc": "1호 55,000원~\n2호 · 3호 · 2단 · 숫자케이크 상담\n리스형 +10,000원\n1호 돔형 +15,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "앙금플라워 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌 숫자케이크 2단"
+    },
+    {
+      "id": "c02",
+      "sec": "cake",
+      "name": "보자기 떡케이크",
+      "price": "75,000원~",
+      "badge": "1호",
+      "desc": "1호 75,000원\n2호 95,000원\n3호 115,000원\n설기 시트 변경 +5,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "보자기 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌"
+    },
+    {
+      "id": "c03",
+      "sec": "cake",
+      "name": "무지개설기 케이크",
+      "price": "40,000원~",
+      "badge": "1호",
+      "desc": "1호 40,000원\n2호 60,000원\n3호 80,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "무지개설기 케이크 돌 백일 첫돌 생일"
+    },
+    {
+      "id": "c04",
+      "sec": "cake",
+      "name": "설기 3단 케이크 (반말 4kg · 36조각)",
+      "price": "76,000원~",
+      "badge": "4kg · 36조각",
+      "desc": "백설기 76,000원\n꿀설기 81,000원\n무지개설기 86,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "설기 3단 케이크 반말 백설기 꿀설기 무지개설기 행사 돌 백일"
+    },
+    {
+      "id": "c05",
+      "sec": "cake",
+      "name": "감사패(감사장) 케이크",
+      "price": "케이크 가격 + 15,000원",
+      "badge": "감사패",
+      "desc": "케이크 크기별 가격 + 15,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "감사패 감사장 케이크"
+    },
+    {
+      "id": "c06",
+      "sec": "cake",
+      "name": "컵설기",
+      "price": "10,000원",
+      "badge": "최소 6개",
+      "desc": "개당 10,000원\n1~4구 소포장 별도",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "컵설기 돌 백일 첫돌 답례"
+    },
+    {
+      "id": "c07",
+      "sec": "cake",
+      "name": "영양찰떡 케이크 (5kg)",
+      "price": "100,000원",
+      "badge": "5kg",
+      "desc": "장식 · 토퍼 포함\n남는 떡 별도 포장",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "영양찰떡 케이크 토퍼"
+    },
+    {
+      "id": "c08",
+      "sec": "cake",
+      "name": "꽃송편·바람떡·미니하트 케이크",
+      "price": "45,000원~",
+      "badge": "1호",
+      "desc": "1호 45,000원\n2호 65,000원\n3호 85,000원\n바람떡 케이크는 1 · 2호",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "꽃송편 바람떡 미니하트 케이크 송편"
+    },
+    {
+      "id": "t04",
+      "sec": "gift",
+      "name": "우드상자 선물세트",
+      "price": "45,000원~",
+      "badge": "우드상자",
+      "desc": "이북식인절미 21개입 45,000원\n영양찰떡 20개입 55,000원\n5kg 일반상자 95,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "우드상자 선물세트 이북식인절미 영양찰떡 상견례 명절"
+    },
+    {
+      "id": "t06",
+      "sec": "gift",
+      "name": "색단자 우드상자 (16개입)",
+      "price": "69,500원",
+      "badge": "16개입",
+      "desc": "보자기 +5,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "색단자 우드상자 선물 보자기 명절"
+    },
+    {
+      "id": "e01",
+      "sec": "event",
+      "name": "대형 행사케이크 (시트 + 레터링/양각/식용프린트)",
+      "price": "200,000원~",
+      "badge": "28×28cm~",
+      "desc": "28×28cm 200,000원 (꽃 +30,000원)\n40×40cm 300,000원 (꽃 +5,000원)\n28×56cm 450,000원 (꽃 +100,000원)\n40×80cm 500,000원 (꽃 +150,000원)",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "대형 행사케이크 기업 단체 개업 레터링 양각 식용프린트 시트"
+    },
+    {
+      "id": "e02",
+      "sec": "event",
+      "name": "백설기 반말 (36조각)",
+      "price": "56,000원",
+      "badge": "36조각",
+      "desc": "꿀 +5,000원\n스티커 작업 +10,000원",
+      "hidden": false,
+      "img": "",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "행사 백설기 반말 스티커"
+    }
+  ]
+}
+;
+  var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(DATA))));
+  function res(st, body){ return Promise.resolve({ ok: st < 300, status: st, text: function(){ return Promise.resolve(JSON.stringify(body)); } }); }
+  window.fetch = function(url, init){
+    var m = (init && init.method) || 'GET';
+    var clean = String(url).split('?')[0];
+    if(/repos\/hoocake\/hoocake\.github\.io$/.test(clean)) return res(200, { full_name:'hoocake/hoocake.github.io' });
+    if(clean.indexOf('/contents/') > -1){
+      if(m === 'GET') return res(200, { sha:'preview', content: b64 });
+      return res(200, { content:{ sha:'preview' } });
+    }
+    return res(404, {});
+  };
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     설정
+     ============================================================ */
+  var OWNER = 'hoocake';
+  var REPO = 'hoocake.github.io';
+  var BRANCH = 'main';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+  var TOKEN_KEY = 'hc_gh_token';
+  var SITE = 'https://hoocake.github.io/';
+
+  /* ============================================================
+     상태
+     ============================================================ */
+  var state = {
+    token: '',
+    data: null,
+    savedJson: '',
+    tab: 'store',
+    mf: { sec: 'all', q: '' },
+    editId: null,
+    addOpen: false,
+    newId: null,
+    busy: false
+  };
+
+  /* ============================================================
+     작은 도구들
+     ============================================================ */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function str(v){ return (v == null) ? '' : String(v); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function nowStampKST(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) +
+      ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+  }
+  function clockNow(){
+    var d = new Date();
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function encodeBase64Utf8(text){
+    if(typeof TextEncoder !== 'undefined'){
+      var bytes = new TextEncoder().encode(text);
+      var bin = '';
+      for(var i = 0; i < bytes.length; i += 0x8000){
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+    return btoa(unescape(encodeURIComponent(text)));
+  }
+  function decodeBase64Utf8(b64){
+    var bin = atob(str(b64).replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if(typeof TextDecoder !== 'undefined'){
+      try{ return new TextDecoder('utf-8').decode(bytes); }catch(e){}
+    }
+    var s = '';
+    for(var k = 0; k < bytes.length; k++) s += String.fromCharCode(bytes[k]);
+    try{ return decodeURIComponent(escape(s)); }catch(e2){ return s; }
+  }
+
+  function safeLink(u){
+    var t = str(u).trim();
+    if(!t) return '';
+    if(/^https?:\/\//i.test(t)) return t;
+    return '';
+  }
+  function isBadUrl(u){
+    var t = str(u).trim();
+    return !!t && !/^https?:\/\//i.test(t);
+  }
+  function descFirstLine(desc){
+    var lines = str(desc).split(/\r?\n/);
+    for(var i = 0; i < lines.length; i++){
+      if(lines[i].trim()) return lines[i].trim();
+    }
+    return '';
+  }
+  function toast(msg){
+    var t = $('#toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function(){ t.hidden = true; }, 3200);
+  }
+
+  /* ============================================================
+     토큰
+     ============================================================ */
+  function getToken(){
+    try{ return localStorage.getItem(TOKEN_KEY) || ''; }catch(e){ return ''; }
+  }
+  function setToken(t){
+    try{ localStorage.setItem(TOKEN_KEY, t); }catch(e){}
+  }
+  function clearToken(){
+    try{ localStorage.removeItem(TOKEN_KEY); }catch(e){}
+  }
+
+  /* ============================================================
+     GitHub API
+     ============================================================ */
+  function api(path, opts){
+    opts = opts || {};
+    var headers = {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + state.token,
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if(opts.body) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body,
+      cache: 'no-store'
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var json = null;
+        try{ json = txt ? JSON.parse(txt) : null; }catch(e){}
+        if(!res.ok){
+          var err = new Error((json && json.message) || ('HTTP ' + res.status));
+          err.status = res.status;
+          err.json = json;
+          throw err;
+        }
+        return json;
+      });
+    });
+  }
+
+  function friendlyError(err){
+    var s = err && err.status;
+    if(s === 401) return '토큰이 올바르지 않아요. 새 토큰을 다시 복사해 붙여넣어 주세요.';
+    if(s === 403) return '권한이 부족해요. 토큰을 만들 때 public_repo 권한을 체크해야 합니다.';
+    if(s === 404) return '저장소나 파일을 찾을 수 없어요. 토큰에 hoocake/hoocake.github.io 접근 권한이 있는지 확인해 주세요.';
+    if(s === 409) return '다른 곳에서 먼저 저장했어요. 화면을 새로 고친 뒤 다시 시도해 주세요.';
+    if(s === 422) return '저장 요청이 거부됐어요. 잠시 후 다시 시도해 주세요.';
+    var m = err && err.message ? err.message : '';
+    if(/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return '인터넷 연결을 확인해 주세요.';
+    return '문제가 생겼어요: ' + (m || '알 수 없는 오류');
+  }
+
+  function getSha(path){
+    return api('/contents/' + path + '?ref=' + BRANCH)
+      .then(function(f){ return (f && f.sha) ? f.sha : null; })
+      .catch(function(e){ if(e.status === 404) return null; throw e; });
+  }
+
+  function putFile(path, base64, message, retried){
+    return getSha(path).then(function(sha){
+      var body = { message: message, content: base64, branch: BRANCH };
+      if(sha) body.sha = sha;
+      return api('/contents/' + path, { method: 'PUT', body: JSON.stringify(body) });
+    }).catch(function(err){
+      if(err.status === 409 && !retried) return putFile(path, base64, message, true);
+      throw err;
+    });
+  }
+
+  /* ============================================================
+     data.json 읽기
+     ============================================================ */
+  function loadRemoteData(){
+    return api('/contents/data.json?ref=' + BRANCH).then(function(file){
+      var json = JSON.parse(decodeBase64Utf8(file.content));
+      var d = normalize(json);
+      if(!d) throw new Error('data.json 형식이 올바르지 않아요.');
+      return d;
+    }).catch(function(err){
+      if(err.status === 404) return loadSiteData();
+      throw err;
+    });
+  }
+
+  function loadSiteData(){
+    return fetch('./data.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(json){
+      var d = normalize(json);
+      if(!d) throw new Error('data.json 형식이 올바르지 않아요.');
+      return d;
+    });
+  }
+
+  /* 기본 구조로 정리 (사이트 index.html 과 같은 규칙) */
+  function normalize(raw){
+    if(!raw || typeof raw !== 'object') return null;
+    var rs = (raw.store && typeof raw.store === 'object') ? raw.store : {};
+
+    var points = (Object.prototype.toString.call(rs.heroPoints) === '[object Array]')
+      ? rs.heroPoints.map(str) : [];
+    while(points.length < 3) points.push('');
+
+    var hours = [];
+    var rawHours = (Object.prototype.toString.call(rs.storeHours) === '[object Array]') ? rs.storeHours : [];
+    rawHours.forEach(function(r){
+      if(Object.prototype.toString.call(r) === '[object Array]') hours.push([str(r[0]), str(r[1])]);
+      else if(r && typeof r === 'object') hours.push([str(r.day), str(r.time)]);
+    });
+    if(!hours.length) hours = [['월 ~ 금','09:00 - 18:00'],['토','09:00 - 16:00'],['일','09:00 - 14:00']];
+
+    var d = {
+      version: 1,
+      updatedAt: str(raw.updatedAt),
+      heroImg: str(raw.heroImg),
+      store: {
+        heroSub: str(rs.heroSub),
+        heroPoints: points,
+        heroNote: str(rs.heroNote),
+        orderNote: str(rs.orderNote),
+        storeAddr: str(rs.storeAddr),
+        storeSub: str(rs.storeSub),
+        storeNotice: str(rs.storeNotice),
+        storeHours: hours
+      },
+      sections: [],
+      menu: []
+    };
+
+    var rawSecs = (Object.prototype.toString.call(raw.sections) === '[object Array]') ? raw.sections : [];
+    rawSecs.forEach(function(s){
+      if(!s || typeof s !== 'object' || !str(s.id).trim()) return;
+      d.sections.push({
+        id: str(s.id),
+        tag: str(s.tag),
+        title: str(s.title),
+        what: str(s.what),
+        priceLabel: str(s.priceLabel),
+        priceUrl: str(s.priceUrl),
+        img: str(s.img)
+      });
+    });
+    if(!d.sections.length) return null;
+    var secIds = d.sections.map(function(s){ return s.id; });
+
+    var rawMenu = (Object.prototype.toString.call(raw.menu) === '[object Array]') ? raw.menu : [];
+    var seen = {};
+    rawMenu.forEach(function(it, i){
+      if(!it || typeof it !== 'object') return;
+      var id = str(it.id).trim() || ('m' + (i + 1));
+      if(seen[id]) return;
+      seen[id] = true;
+      var sec = str(it.sec).trim();
+      if(secIds.indexOf(sec) < 0) sec = secIds[0];
+      d.menu.push({
+        id: id,
+        sec: sec,
+        name: str(it.name),
+        price: str(it.price),
+        badge: str(it.badge),
+        desc: str(it.desc),
+        hidden: it.hidden === true,
+        img: str(it.img),
+        linkLabel: str(it.linkLabel),
+        linkUrl: str(it.linkUrl),
+        kw: str(it.kw)
+      });
+    });
+
+    return d;
+  }
+
+  /* 저장용 형태 (필드 순서 고정 · 주소 정리 · 빈 약속 줄 제거) */
+  function payloadOf(d){
+    var pts = d.store.heroPoints.slice();
+    while(pts.length && !str(pts[pts.length - 1]).trim()) pts.pop();
+    return {
+      version: 1,
+      updatedAt: d.updatedAt || new Date().toISOString(),
+      store: {
+        heroSub: d.store.heroSub,
+        heroPoints: pts,
+        heroNote: d.store.heroNote,
+        orderNote: d.store.orderNote,
+        storeAddr: d.store.storeAddr,
+        storeSub: d.store.storeSub,
+        storeNotice: d.store.storeNotice,
+        storeHours: d.store.storeHours.map(function(r){ return [str(r[0]), str(r[1])]; })
+      },
+      heroImg: d.heroImg,
+      sections: d.sections.map(function(s){
+        return {
+          id: s.id, tag: s.tag, title: s.title, what: s.what,
+          priceLabel: s.priceLabel, priceUrl: safeLink(s.priceUrl), img: s.img
+        };
+      }),
+      menu: d.menu.map(function(it){
+        return {
+          id: it.id, sec: it.sec, name: it.name, price: it.price, badge: it.badge,
+          desc: it.desc, hidden: !!it.hidden, img: it.img,
+          linkLabel: it.linkLabel, linkUrl: safeLink(it.linkUrl), kw: it.kw || ''
+        };
+      })
+    };
+  }
+
+  /* ============================================================
+     화면 전환
+     ============================================================ */
+  function showConnect(cancelable, note){
+    $('#connectView').hidden = false;
+    $('#editorView').hidden = true;
+    $('#btnConnectCancel').hidden = !cancelable;
+    $('#tokenInput').value = '';
+    var st = $('#connectStatus');
+    st.className = 'status';
+    st.textContent = note || '';
+    try{ $('#tokenInput').focus({ preventScroll:true }); }catch(e){}
+  }
+
+  function enterEditor(d){
+    state.data = d;
+    state.savedJson = JSON.stringify(d);
+    state.tab = 'store';
+    state.editId = null;
+    state.addOpen = false;
+    $('#connectView').hidden = true;
+    $('#editorView').hidden = false;
+    $('#connBadge').textContent = '연결됨 · ' + OWNER + '/' + REPO;
+    $('#saveBanner').hidden = true;
+    updateSaveState();
+    showTab('store');
+  }
+
+  function showTab(name){
+    state.tab = name;
+    $$('#tabs button').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    ['store','photo','link','menu'].forEach(function(k){
+      var p = $('#panel-' + k);
+      if(p) p.hidden = (k !== name);
+    });
+    if(!state.data) return;
+    if(name === 'store') renderStorePanel();
+    else if(name === 'photo') renderPhotosPanel();
+    else if(name === 'link') renderSectionLinks();
+    else if(name === 'menu') renderMenuPanel();
+  }
+
+  /* ============================================================
+     변경 여부 / 저장
+     ============================================================ */
+  function isDirty(){
+    if(!state.data) return false;
+    return JSON.stringify(state.data) !== state.savedJson;
+  }
+
+  function updateSaveState(){
+    var dirty = isDirty();
+    var btn = $('#btnSave');
+    if(btn) btn.classList.toggle('dirty', dirty);
+    var st = $('#saveState');
+    if(st){
+      st.textContent = dirty ? '저장하지 않은 변경사항이 있어요' : '바뀐 내용 없음';
+      st.className = dirty ? 'state dirty' : 'state';
+    }
+  }
+  function touch(){ updateSaveState(); }
+
+  function showBanner(kind, html){
+    var b = $('#saveBanner');
+    b.hidden = false;
+    b.className = 'banner ' + kind;
+    b.textContent = '';
+    if(typeof html === 'string'){ b.textContent = html; return; }
+    b.append(html);
+  }
+
+  function showSavedBanner(){
+    var b = $('#saveBanner');
+    b.hidden = false;
+    b.className = 'banner ok';
+    b.textContent = '';
+    b.append(el('span', null, '저장 완료! 약 30초~1분 뒤 홈페이지에 반영됩니다.'));
+    var a = el('a', 'banner-link', '홈페이지 열기');
+    a.href = SITE;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    b.append(a);
+  }
+
+  function saveAll(){
+    if(!state.data || state.busy) return;
+    if(!isDirty()){ toast('바뀐 내용이 없어요.'); return; }
+
+    state.busy = true;
+    var btn = $('#btnSave');
+    btn.disabled = true;
+    btn.textContent = '저장 중…';
+    $('#saveBanner').hidden = true;
+
+    state.data.updatedAt = new Date().toISOString();
+    var text = JSON.stringify(payloadOf(state.data), null, 2) + '\n';
+    var content = encodeBase64Utf8(text);
+
+    putFile('data.json', content, '후케이크 관리자: 홈페이지 내용 수정 (' + nowStampKST() + ')')
+      .then(function(){
+        state.savedJson = JSON.stringify(state.data);
+        updateSaveState();
+        showSavedBanner();
+        toast('저장 완료!');
+      })
+      .catch(function(err){
+        showBanner('err', friendlyError(err));
+      })
+      .then(function(){
+        state.busy = false;
+        btn.disabled = false;
+        btn.textContent = '변경사항 사이트에 반영하기';
+      });
+  }
+
+  /* ============================================================
+     사진
+     ============================================================ */
+  function resizeToJpeg(file, maxWidth, quality){
+    return new Promise(function(resolve, reject){
+      if(!file || !/^image\//.test(str(file.type))){ reject(new Error('사진 파일이 아니에요.')); return; }
+      if(typeof Image === 'undefined' || typeof document.createElement('canvas').getContext !== 'function'){
+        reject(new Error('이 브라우저에서는 사진을 줄일 수 없어요.')); return;
+      }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if(!w || !h) throw new Error('사진 크기를 읽지 못했어요.');
+          var scale = Math.min(1, maxWidth / w);
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = cw; canvas.height = ch;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var dataUrl = canvas.toDataURL('image/jpeg', quality || 0.82);
+          try{ URL.revokeObjectURL(url); }catch(e){}
+          resolve({ base64: String(dataUrl).split(',')[1] || '', width: cw, height: ch });
+        }catch(e){
+          try{ URL.revokeObjectURL(url); }catch(e2){}
+          reject(e);
+        }
+      };
+      img.onerror = function(){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        reject(new Error('사진을 읽지 못했어요. 다른 사진으로 해보세요.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function uploadImage(file, fileName, statusEl){
+    return resizeToJpeg(file, 1000, 0.82).then(function(out){
+      if(!out.base64) throw new Error('사진 변환에 실패했어요.');
+      if(statusEl) statusEl.textContent = '서버에 올리는 중… (' + out.width + '×' + out.height + ')';
+      return putFile('images/' + fileName, out.base64, '후케이크 관리자: 사진 업로드 (' + fileName + ')');
+    }).then(function(){
+      if(statusEl) statusEl.textContent = '올렸어요. 위의 [변경사항 사이트에 반영하기]를 눌러 주세요.';
+      return 'images/' + fileName + '?v=' + Date.now();
+    });
+  }
+
+  function photoBlock(path, altText, onPick, onRemove){
+    var wrap = el('div', 'photo-body');
+    var box = el('div', 'photo-box');
+    if(path){
+      var img = el('img');
+      img.src = path;
+      img.alt = altText || '';
+      box.append(img);
+    } else {
+      box.append(el('div', 'photo-empty', '사진 없음'));
+    }
+    wrap.append(box);
+
+    var lbl = el('label', 'photo-btn');
+    lbl.append(document.createTextNode(path ? '사진 바꾸기' : '사진 올리기'));
+    var inp = el('input');
+    inp.type = 'file';
+    inp.setAttribute('accept', 'image/*');
+    lbl.append(inp);
+    wrap.append(lbl);
+
+    var statusEl = el('p', 'photo-status', '');
+    inp.addEventListener('click', function(e){ e.stopPropagation(); });
+    inp.addEventListener('change', function(){
+      var f = inp.files && inp.files[0];
+      if(!f) return;
+      statusEl.textContent = '사진을 준비하고 있어요…';
+      Promise.resolve(onPick(f, statusEl)).then(function(){
+        inp.value = '';
+      }).catch(function(err){
+        statusEl.textContent = friendlyError(err);
+        inp.value = '';
+      });
+    });
+
+    if(path){
+      var rm = el('button', 'mini danger', '사진 지우기');
+      rm.type = 'button';
+      rm.addEventListener('click', function(){ onRemove(); });
+      wrap.append(rm);
+    }
+    wrap.append(statusEl);
+    return wrap;
+  }
+
+  function renderPhotosPanel(){
+    renderHeroPhoto();
+    renderSectionPhotos();
+  }
+
+  function renderHeroPhoto(){
+    var card = $('#heroPhotoCard');
+    if(!card) return;
+    card.textContent = '';
+    card.append(el('h3', 'sub', '대표 사진 (맨 위 8각 사진)'));
+    card.append(photoBlock(
+      state.data.heroImg, '대표 사진',
+      function(file, statusEl){
+        return uploadImage(file, 'hero.jpg', statusEl).then(function(p){
+          state.data.heroImg = p;
+          touch();
+          renderHeroPhoto();
+        });
+      },
+      function(){
+        state.data.heroImg = '';
+        touch();
+        renderHeroPhoto();
+        toast('대표 사진을 기본 그림으로 바꿨어요. 저장 버튼을 눌러 주세요.');
+      }
+    ));
+  }
+
+  function renderSectionPhotos(){
+    var box = $('#sectionPhotoList');
+    if(!box) return;
+    box.textContent = '';
+    state.data.sections.forEach(function(sec){
+      var card = el('div', 'photo-item');
+      card.append(el('div', 'photo-cap', sec.tag || sec.title));
+      card.append(photoBlock(
+        sec.img, sec.title,
+        function(file, statusEl){
+          return uploadImage(file, 'sec-' + sec.id + '.jpg', statusEl).then(function(p){
+            sec.img = p;
+            touch();
+            renderSectionPhotos();
+          });
+        },
+        function(){
+          sec.img = '';
+          touch();
+          renderSectionPhotos();
+        }
+      ));
+      box.append(card);
+    });
+  }
+
+  /* ============================================================
+     매장 정보
+     ============================================================ */
+  function textInput(value, placeholder){
+    var i = el('input', 'inp');
+    i.type = 'text';
+    i.value = str(value);
+    if(placeholder) i.placeholder = placeholder;
+    return i;
+  }
+
+  function fld(labelText, inputEl, hintText){
+    var w = el('label', 'f');
+    w.append(el('span', 'lbl', labelText));
+    w.append(inputEl);
+    if(hintText) w.append(el('p', 'hint', hintText));
+    return w;
+  }
+
+  function renderStorePanel(){
+    var map = [
+      ['#f-heroSub', 'heroSub'],
+      ['#f-heroNote', 'heroNote'],
+      ['#f-orderNote', 'orderNote'],
+      ['#f-storeAddr', 'storeAddr'],
+      ['#f-storeSub', 'storeSub'],
+      ['#f-storeNotice', 'storeNotice']
+    ];
+    map.forEach(function(pair){
+      var inp = $(pair[0]);
+      if(!inp) return;
+      inp.value = str(state.data.store[pair[1]]);
+      inp.oninput = function(){
+        state.data.store[pair[1]] = inp.value;
+        touch();
+      };
+    });
+    renderPointsEditor();
+    renderHoursEditor();
+  }
+
+  function renderPointsEditor(){
+    var box = $('#pointsEditor');
+    if(!box) return;
+    box.textContent = '';
+    var pts = state.data.store.heroPoints;
+    while(pts.length < 3) pts.push('');
+    var ph = ['주문제작', '당일만들어요', '굳지않게하는 첨가물 사용 안합니다'];
+    for(var i = 0; i < 3; i++){
+      (function(idx){
+        var inp = textInput(pts[idx], ph[idx]);
+        inp.oninput = function(){
+          state.data.store.heroPoints[idx] = inp.value;
+          touch();
+        };
+        box.append(inp);
+      })(i);
+    }
+  }
+
+  function renderHoursEditor(){
+    var box = $('#hoursEditor');
+    if(!box) return;
+    box.textContent = '';
+    var rows = state.data.store.storeHours;
+    rows.forEach(function(row, idx){
+      var line = el('div', 'hour-edit');
+      var dayInp = textInput(row[0], '월 ~ 금');
+      var timeInp = textInput(row[1], '09:00 - 18:00');
+      dayInp.oninput = function(){
+        state.data.store.storeHours[idx][0] = dayInp.value;
+        touch();
+      };
+      timeInp.oninput = function(){
+        state.data.store.storeHours[idx][1] = timeInp.value;
+        touch();
+      };
+      var del = el('button', 'mini danger', '삭제');
+      del.type = 'button';
+      del.addEventListener('click', function(){
+        state.data.store.storeHours.splice(idx, 1);
+        touch();
+        renderHoursEditor();
+      });
+      line.append(dayInp, timeInp, del);
+      box.append(line);
+    });
+  }
+
+  /* ============================================================
+     섹션 가격안내 링크
+     ============================================================ */
+  function renderSectionLinks(){
+    var box = $('#sectionLinkList');
+    if(!box) return;
+    box.textContent = '';
+    state.data.sections.forEach(function(sec){
+      var card = el('div', 'card');
+      card.append(el('h3', 'sub', (sec.tag || '') + ' · ' + (sec.title || '')));
+
+      var tagI = textInput(sec.tag, '예: 백일 · 첫돌');
+      var titleI = textInput(sec.title, '예: 백일 · 첫돌 상차림');
+      var labelI = textInput(sec.priceLabel, '예: 상차림 · 선물구성 가격안내');
+      var urlI = textInput(sec.priceUrl, 'https://…');
+      var err = el('p', 'err', 'http:// 또는 https:// 로 시작하는 주소만 저장돼요.');
+      err.hidden = true;
+
+      tagI.oninput = function(){ sec.tag = tagI.value; touch(); };
+      titleI.oninput = function(){ sec.title = titleI.value; touch(); };
+      labelI.oninput = function(){ sec.priceLabel = labelI.value; touch(); };
+      urlI.oninput = function(){
+        sec.priceUrl = urlI.value;
+        var bad = isBadUrl(urlI.value);
+        err.hidden = !bad;
+        urlI.style.borderColor = bad ? 'var(--danger)' : '';
+        touch();
+      };
+      if(isBadUrl(sec.priceUrl)) err.hidden = false;
+
+      card.append(fld('이름표 (위 작은 글씨 · 차례 카드)', tagI));
+      card.append(fld('제목', titleI));
+      card.append(fld('링크 문구', labelI));
+      var uw = fld('링크 주소 (비우면 링크 숨김)', urlI);
+      uw.append(err);
+      card.append(uw);
+      box.append(card);
+    });
+  }
+
+  /* ============================================================
+     메뉴
+     ============================================================ */
+  function renderMenuPanel(){
+    var sel = $('#menuSecFilter');
+    if(!sel) return;
+    var cur = state.mf.sec;
+    sel.textContent = '';
+    var all = el('option', null, '전체 섹션');
+    all.value = 'all';
+    sel.append(all);
+    state.data.sections.forEach(function(s){
+      var o = el('option', null, s.tag || s.title);
+      o.value = s.id;
+      sel.append(o);
+    });
+    var exists = (cur === 'all') || state.data.sections.some(function(s){ return s.id === cur; });
+    sel.value = exists ? cur : 'all';
+    state.mf.sec = sel.value;
+    var search = $('#menuSearch');
+    if(search && search.value !== state.mf.q) search.value = state.mf.q;
+
+    renderAddForm();
+    renderMenuList();
+  }
+
+  function renderMenuList(){
+    var box = $('#menuList');
+    if(!box) return;
+    box.textContent = '';
+
+    var q = str(state.mf.q).toLowerCase().trim();
+    var sec = state.mf.sec;
+    var total = 0;
+
+    state.data.sections.forEach(function(s){
+      if(sec !== 'all' && s.id !== sec) return;
+      var items = state.data.menu.filter(function(it){ return it.sec === s.id; }).filter(function(it){
+        if(!q) return true;
+        return (it.name + ' ' + it.price + ' ' + it.badge + ' ' + it.desc).toLowerCase().indexOf(q) >= 0;
+      });
+      if(!items.length) return;
+
+      var group = el('div', 'mgroup');
+      var head = el('div', 'mgroup-head');
+      head.append(el('span', null, s.tag + ' · ' + s.title));
+      head.append(el('span', 'mgroup-count', items.length + '개'));
+      group.append(head);
+      items.forEach(function(it){ group.append(menuRow(it)); });
+      box.append(group);
+      total += items.length;
+    });
+
+    if(!total){
+      box.append(el('p', 'empty-note', (q || sec !== 'all') ? '조건에 맞는 메뉴가 없어요.' : '아직 등록된 메뉴가 없어요. [+ 새 메뉴 추가]로 만들어 주세요.'));
+    }
+  }
+
+  function menuRow(it){
+    var row = el('div', 'mrow');
+    row.setAttribute('data-id', it.id);
+
+    var main = el('div', 'mrow-main');
+    var thumb = el('div', 'mrow-thumb');
+    if(it.img){
+      var im = el('img');
+      im.src = it.img;
+      im.alt = it.name;
+      im.loading = 'lazy';
+      thumb.append(im);
+    } else {
+      thumb.append(el('span', 'nom'));
+    }
+
+    var txt = el('div', 'mrow-txt');
+    var nameLine = el('div', 'mrow-name');
+    nameLine.append(el('span', null, it.name || '(이름 없음)'));
+    if(it.badge) nameLine.append(el('span', 'pill', it.badge));
+    if(it.hidden) nameLine.append(el('span', 'pill warn', '숨김'));
+    if(it.linkUrl) nameLine.append(el('span', 'pill', '링크'));
+    txt.append(nameLine);
+
+    var subParts = [];
+    if(it.price) subParts.push(it.price);
+    var first = descFirstLine(it.desc);
+    if(first) subParts.push(first);
+    txt.append(el('div', 'mrow-sub', subParts.join(' · ')));
+
+    main.append(thumb, txt);
+    row.append(main);
+
+    if(state.editId === it.id){
+      row.append(menuForm(it, 'edit'));
+    } else {
+      var acts = el('div', 'mrow-acts');
+      var editBtn = el('button', 'mini', '수정');
+      editBtn.type = 'button';
+      editBtn.addEventListener('click', function(){
+        state.editId = it.id;
+        state.addOpen = false;
+        renderAddForm();
+        renderMenuList();
+        var form = $('#menuList .medit');
+        if(form && form.scrollIntoView) form.scrollIntoView({ behavior:'smooth', block:'center' });
+      });
+
+      var hideBtn = el('button', 'mini', it.hidden ? '다시 보이기' : '숨김');
+      hideBtn.type = 'button';
+      hideBtn.addEventListener('click', function(){
+        it.hidden = !it.hidden;
+        touch();
+        renderMenuList();
+        toast(it.hidden ? '숨겼어요. 저장 버튼을 눌러 주세요.' : '다시 보이게 했어요. 저장 버튼을 눌러 주세요.');
+      });
+
+      var delBtn = el('button', 'mini danger', '삭제');
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', function(){
+        acts.textContent = '';
+        acts.append(el('span', 'confirm-q', '정말 삭제할까요?'));
+        var yes = el('button', 'mini danger', '삭제 확정');
+        yes.type = 'button';
+        yes.addEventListener('click', function(){
+          var idx = indexOfMenu(it.id);
+          if(idx > -1) state.data.menu.splice(idx, 1);
+          if(state.editId === it.id) state.editId = null;
+          touch();
+          renderMenuList();
+          toast('메뉴를 삭제했어요. 저장 버튼을 눌러 주세요.');
+        });
+        var no = el('button', 'mini', '취소');
+        no.type = 'button';
+        no.addEventListener('click', function(){ renderMenuList(); });
+        acts.append(yes, no);
+      });
+
+      acts.append(editBtn, hideBtn, delBtn);
+      row.append(acts);
+    }
+    return row;
+  }
+
+  function indexOfMenu(id){
+    for(var i = 0; i < state.data.menu.length; i++){
+      if(state.data.menu[i].id === id) return i;
+    }
+    return -1;
+  }
+
+  function openAddForm(){
+    if(state.addOpen && !state.editId){ state.addOpen = false; renderAddForm(); return; }
+    state.editId = null;
+    state.addOpen = true;
+    state.newId = 'n' + Date.now().toString(36);
+    renderAddForm();
+    var f = $('#addMenuForm .medit');
+    if(f && f.scrollIntoView) f.scrollIntoView({ behavior:'smooth', block:'center' });
+    var nameI = $('#addMenuForm input.inp');
+    if(nameI && nameI.focus) try{ nameI.focus({ preventScroll:true }); }catch(e){}
+  }
+
+  function renderAddForm(){
+    var box = $('#addMenuForm');
+    if(!box) return;
+    box.textContent = '';
+    if(!state.addOpen) return;
+    var secId = (state.mf.sec !== 'all') ? state.mf.sec : state.data.sections[0].id;
+    var draft = {
+      id: state.newId || ('n' + Date.now().toString(36)),
+      sec: secId,
+      name: '',
+      price: '',
+      badge: '',
+      desc: '',
+      hidden: false,
+      img: '',
+      linkLabel: '',
+      linkUrl: '',
+      kw: ''
+    };
+    var form = menuForm(draft, 'add');
+    form.classList.add('add');
+    box.append(form);
+  }
+
+  function menuForm(item, mode){
+    var form = el('div', 'medit');
+    var local = { img: item.img || '' };
+    var errBox = el('p', 'err', '');
+    errBox.hidden = true;
+
+    var secSel = el('select', 'inp');
+    state.data.sections.forEach(function(s){
+      var o = el('option', null, s.tag + ' · ' + s.title);
+      o.value = s.id;
+      if(s.id === item.sec) o.selected = true;
+      secSel.append(o);
+    });
+
+    var nameI = textInput(item.name, '예: 앙금플라워 떡케이크');
+    var priceI = textInput(item.price, '예: 55,000원~');
+    var badgeI = textInput(item.badge, '예: 1호, 최소 20개, 세트 2·3·4');
+    var descI = el('textarea', 'inp');
+    descI.value = str(item.desc);
+    descI.rows = 5;
+    descI.placeholder = '한 줄에 하나씩 적어 주세요.\n예) 1호 55,000원~\n예) 2호 · 3호 상담';
+    var linkLabelI = textInput(item.linkLabel, '예: 상세 보기');
+    var linkUrlI = textInput(item.linkUrl, 'https://m.blog.naver.com/…');
+    var urlErr = el('p', 'err', 'http:// 또는 https:// 로 시작하는 주소만 저장돼요.');
+    urlErr.hidden = true;
+
+    linkUrlI.addEventListener('input', function(){
+      var bad = isBadUrl(linkUrlI.value);
+      urlErr.hidden = !bad;
+      linkUrlI.style.borderColor = bad ? 'var(--danger)' : '';
+    });
+
+    var photoWrap = el('div', 'f');
+    function drawPhoto(){
+      photoWrap.textContent = '';
+      photoWrap.append(el('span', 'lbl', '메뉴 사진 (선택)'));
+      photoWrap.append(photoBlock(
+        local.img, item.name || '메뉴 사진',
+        function(file, statusEl){
+          return uploadImage(file, 'menu-' + item.id + '.jpg', statusEl).then(function(p){
+            local.img = p;
+            drawPhoto();
+          });
+        },
+        function(){
+          local.img = '';
+          drawPhoto();
+          toast('메뉴 사진을 비웠어요. 저장을 눌러 주세요.');
+        }
+      ));
+    }
+    drawPhoto();
+
+    var actions = el('div', 'form-actions');
+    var okBtn = el('button', 'btn primary', mode === 'add' ? '메뉴 추가' : '저장');
+    okBtn.type = 'button';
+    var cancelBtn = el('button', 'btn', '취소');
+    cancelBtn.type = 'button';
+
+    okBtn.addEventListener('click', function(){
+      var name = nameI.value.trim();
+      if(!name){
+        errBox.hidden = false;
+        errBox.textContent = '메뉴 이름을 입력해 주세요.';
+        try{ nameI.focus(); }catch(e){}
+        return;
+      }
+      if(isBadUrl(linkUrlI.value)){
+        errBox.hidden = false;
+        errBox.textContent = '링크 주소는 http:// 또는 https:// 로 시작해야 해요.';
+        return;
+      }
+      errBox.hidden = true;
+      var next = {
+        id: item.id,
+        sec: secSel.value,
+        name: name,
+        price: priceI.value.trim(),
+        badge: badgeI.value.trim(),
+        desc: descI.value.replace(/\s+$/, ''),
+        hidden: (mode === 'add') ? false : !!item.hidden,
+        img: local.img,
+        linkLabel: linkLabelI.value.trim(),
+        linkUrl: linkUrlI.value.trim(),
+        kw: item.kw || ''
+      };
+      if(mode === 'add'){
+        state.data.menu.push(next);
+        state.addOpen = false;
+        state.newId = null;
+        touch();
+        renderAddForm();
+        renderMenuList();
+        toast('메뉴를 추가했어요. 위의 저장 버튼을 눌러 주세요.');
+      } else {
+        var idx = indexOfMenu(item.id);
+        if(idx > -1) state.data.menu[idx] = next;
+        state.editId = null;
+        touch();
+        renderMenuList();
+        toast('수정했어요. 위의 저장 버튼을 눌러 주세요.');
+      }
+    });
+
+    cancelBtn.addEventListener('click', function(){
+      if(mode === 'add'){
+        state.addOpen = false;
+        state.newId = null;
+        renderAddForm();
+      } else {
+        state.editId = null;
+        renderMenuList();
+      }
+    });
+
+    actions.append(okBtn, cancelBtn);
+
+    form.append(fld('섹션', secSel));
+    form.append(fld('메뉴 이름', nameI));
+    form.append(fld('가격', priceI));
+    form.append(fld('배지 (작은 표시 · 선택)', badgeI));
+    form.append(fld('설명 (한 줄에 하나씩)', descI));
+    form.append(fld('링크 문구 (선택)', linkLabelI));
+    var urlWrap = fld('링크 주소 (선택)', linkUrlI, '이 메뉴에만 붙는 상세 링크예요. 비우면 링크가 사라집니다.');
+    urlWrap.append(urlErr);
+    form.append(urlWrap);
+    form.append(photoWrap);
+    form.append(errBox);
+    form.append(actions);
+
+    return form;
+  }
+
+  /* ============================================================
+     연결 / 로그아웃
+     ============================================================ */
+  function setConnectStatus(text, kind){
+    var s = $('#connectStatus');
+    if(!s) return;
+    s.className = 'status' + (kind ? ' ' + kind : '');
+    s.textContent = text || '';
+  }
+
+  function doConnect(){
+    if(state.busy) return;
+    var input = $('#tokenInput');
+    var t = input.value.trim();
+    if(!t){ setConnectStatus('토큰을 붙여넣어 주세요.', 'err'); return; }
+    if(t.length < 20 || !/^(ghp_|github_pat_)/.test(t)){
+      setConnectStatus('토큰이 올바르지 않아 보여요. ghp_… 로 시작하는 값을 그대로 붙여넣어 주세요.', 'err');
+      return;
+    }
+
+    state.busy = true;
+    var btn = $('#btnConnect');
+    btn.disabled = true;
+    setConnectStatus('연결을 확인하고 있어요…', 'info');
+
+    var prev = state.token;
+    state.token = t;
+
+    api('').then(function(repo){
+      if(!repo || !repo.full_name) throw new Error('저장소 정보를 받지 못했어요.');
+      return loadRemoteData();
+    }).then(function(d){
+      setToken(t);
+      state.busy = false;
+      btn.disabled = false;
+      setConnectStatus('', '');
+      enterEditor(d);
+      toast('연결됐어요. 이제 직접 고칠 수 있어요!');
+    }).catch(function(err){
+      state.token = prev;
+      state.busy = false;
+      btn.disabled = false;
+      setConnectStatus(friendlyError(err), 'err');
+    });
+  }
+
+  function doLogout(){
+    clearToken();
+    state.token = '';
+    state.data = null;
+    state.savedJson = '';
+    state.editId = null;
+    state.addOpen = false;
+    showConnect(false, '로그아웃했어요.');
+  }
+
+  function askLogout(){
+    if(isDirty()){
+      var b = $('#saveBanner');
+      b.hidden = false;
+      b.className = 'banner info';
+      b.textContent = '';
+      b.append(el('span', null, '저장하지 않은 변경사항이 있어요. 그래도 로그아웃할까요?'));
+      var yes = el('button', 'mini danger', '로그아웃');
+      yes.type = 'button';
+      yes.addEventListener('click', function(){ b.hidden = true; doLogout(); });
+      var no = el('button', 'mini', '취소');
+      no.type = 'button';
+      no.addEventListener('click', function(){ b.hidden = true; });
+      b.append(yes, no);
+      return;
+    }
+    doLogout();
+  }
+
+  /* ============================================================
+     초기 실행
+     ============================================================ */
+  function wireStatic(){
+    $('#btnConnect').addEventListener('click', doConnect);
+    $('#tokenInput').addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === 'Go'){ e.preventDefault(); doConnect(); }
+    });
+    $('#btnConnectCancel').addEventListener('click', function(){
+      if(!state.data) return;
+      $('#connectView').hidden = true;
+      $('#editorView').hidden = false;
+    });
+    $('#btnSave').addEventListener('click', saveAll);
+    $('#btnTokenReset').addEventListener('click', function(){
+      showConnect(!!state.data, '새 토큰을 붙여넣고 [연결 확인]을 눌러 주세요. 지금 쓰는 토큰은 새로 연결하면 바뀝니다.');
+    });
+    $('#btnLogout').addEventListener('click', askLogout);
+    $$('#tabs button').forEach(function(b){
+      b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+    });
+    $('#menuSecFilter').addEventListener('change', function(e){
+      state.mf.sec = e.target.value;
+      renderMenuList();
+    });
+    $('#menuSearch').addEventListener('input', function(e){
+      state.mf.q = e.target.value;
+      renderMenuList();
+    });
+    $('#btnAddMenu').addEventListener('click', openAddForm);
+    $('#btnAddHour').addEventListener('click', function(){
+      if(!state.data) return;
+      state.data.store.storeHours.push(['', '']);
+      touch();
+      renderHoursEditor();
+    });
+  }
+
+  function boot(){
+    wireStatic();
+    var t = getToken();
+    if(!t){
+      showConnect(false, '');
+      return;
+    }
+    state.token = t;
+    showConnect(false, '저장된 연결을 확인하고 있어요…');
+    var btn = $('#btnConnect');
+    btn.disabled = true;
+    api('').then(function(){
+      return loadRemoteData();
+    }).then(function(d){
+      btn.disabled = false;
+      enterEditor(d);
+    }).catch(function(err){
+      btn.disabled = false;
+      if(err && (err.status === 401 || err.status === 403)){
+        clearToken();
+        state.token = '';
+        showConnect(false, '저장된 토큰이 만료됐어요. 새 토큰을 연결해 주세요.');
+      } else {
+        showConnect(false, friendlyError(err));
+      }
+    });
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
