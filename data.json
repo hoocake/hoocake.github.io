@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:23:40.041Z",
+  "updatedAt": "2026-12-16T13:25:02.909Z",
   "store": {
     "heroSub": "대전 서구 정림동 떡집",
     "heroPoints": [
@@ -12,7 +12,7 @@
     "orderNote": "안내 외 원하시는 구성은 문의주세요",
     "storeAddr": "대전 서구 정림동로 13 1층",
     "storeSub": "정림동 주민센터 맞은편 CU편의점 앞 1층",
-    "storeNotice": "주문제작 · 상시오픈아닙니다 · 방문 전 연락주세요",
+    "storeNotice": "주문제작 /상시오픈아닙니다/ 방문 전 연락주세요/오픈 전 시간 예약은 문의주세요",
     "storeHours": [
       [
         "월 ~ 금",
