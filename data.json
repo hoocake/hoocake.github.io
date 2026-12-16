@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:37:32.466Z",
+  "updatedAt": "2026-12-16T13:41:07.181Z",
   "store": {
     "heroSub": "대전 서구 정림동 답례떡, 떡케이크, 백일 등 떡전문점",
     "heroPoints": [
@@ -64,7 +64,7 @@
       "what": "떡케이크",
       "priceLabel": "케이크 가격 안내",
       "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693689058",
-      "img": ""
+      "img": "images/sec-cake.jpg?v=1797428464218"
     },
     {
       "id": "gift",
@@ -73,7 +73,7 @@
       "what": "우드상자 선물세트",
       "priceLabel": "상차림 · 선물구성 가격안내",
       "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
-      "img": ""
+      "img": "images/sec-gift.jpg?v=1797428332111"
     },
     {
       "id": "event",
@@ -82,7 +82,7 @@
       "what": "행사케이크",
       "priceLabel": "행사케이크 안내",
       "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262146433",
-      "img": ""
+      "img": "images/sec-event.jpg?v=1797428367577"
     }
   ],
   "menu": [
