@@ -243,6 +243,19 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
 .hour-edit{ display:grid; grid-template-columns:1fr 1fr 62px; gap:6px; }
 .hour-edit .inp{ min-height:42px; }
 @media (max-width:360px){ .hour-edit{ grid-template-columns:1fr 1fr 54px; } }
+
+/* ---------- 방문자 통계 ---------- */
+.stats-card{ border-color:#ecd4da; }
+.stats-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; }
+.stats-title{ font-size:1.02rem; font-weight:800; color:var(--ink); margin:0; }
+.stats-more{ font-size:.82rem; font-weight:700; color:var(--rose); text-decoration:none; padding:6px 0; }
+.stats-more:hover, .stats-more:focus-visible{ text-decoration:underline; }
+.stats-nums{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.stats-num{ background:var(--rose-soft); border:1px solid #f1dde2; border-radius:10px; padding:10px 12px; }
+.stats-lbl{ display:block; font-size:.78rem; font-weight:700; color:var(--mute); }
+.stats-val{ display:block; margin-top:2px; font-size:1.55rem; font-weight:800; color:var(--rose); line-height:1.25; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+.stats-note{ font-size:.75rem; color:var(--mute); margin-top:8px; line-height:1.55; }
+.stats-note.err{ color:var(--danger); }
 </style>
 </head>
 <body>
@@ -270,6 +283,25 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     <p class="status" id="connectStatus" role="status"></p>
     <p class="hint">토큰은 이 휴대폰 브라우저에만 저장돼요. 만료되면 같은 방법으로 새로 만들면 됩니다.<br>권한 목록이 보이면 <b>repo</b>(public_repo) 항목이 체크되어 있는지 확인해 주세요.<br>이 페이지 주소는 다른 사람에게 알려주지 마세요. 토큰이 없으면 아무것도 바꿀 수 없어요.</p>
   </div>
+
+  <!-- 방문자 통계 (연결 전에도 볼 수 있음) -->
+  <section class="card stats-card" data-stats-card aria-label="방문자 통계" style="margin-top:14px">
+    <div class="stats-head">
+      <h2 class="stats-title">방문자 통계</h2>
+      <a class="stats-more" href="https://hoocake.goatcounter.com/" target="_blank" rel="noopener">전체 통계 대시보드 열기 ↗</a>
+    </div>
+    <div class="stats-nums">
+      <div class="stats-num">
+        <span class="stats-lbl">오늘 방문</span>
+        <strong class="stats-val" data-stats-today>–</strong>
+      </div>
+      <div class="stats-num">
+        <span class="stats-lbl">누적 방문</span>
+        <strong class="stats-val" data-stats-total>–</strong>
+      </div>
+    </div>
+    <p class="stats-note" data-stats-note>GoatCounter로 집계해요 · 숫자는 불러오는 중…</p>
+  </section>
 </section>
 
 <!-- ==================== 편집 화면 ==================== -->
@@ -302,6 +334,25 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
   <div class="banner" id="saveBanner" hidden></div>
 
   <main>
+    <!-- 방문자 통계 -->
+    <section class="card stats-card" data-stats-card aria-label="방문자 통계">
+      <div class="stats-head">
+        <h2 class="stats-title">방문자 통계</h2>
+        <a class="stats-more" href="https://hoocake.goatcounter.com/" target="_blank" rel="noopener">전체 통계 대시보드 열기 ↗</a>
+      </div>
+      <div class="stats-nums">
+        <div class="stats-num">
+          <span class="stats-lbl">오늘 방문</span>
+          <strong class="stats-val" data-stats-today>–</strong>
+        </div>
+        <div class="stats-num">
+          <span class="stats-lbl">누적 방문</span>
+          <strong class="stats-val" data-stats-total>–</strong>
+        </div>
+      </div>
+      <p class="stats-note" data-stats-note>GoatCounter로 집계해요 · 숫자는 불러오는 중…</p>
+    </section>
+
     <!-- 매장 정보 -->
     <section class="panel" id="panel-store">
       <h2 class="panel-title">매장 정보·문구</h2>
@@ -1481,6 +1532,56 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
   }
 
   /* ============================================================
+     방문자 통계 (GoatCounter 공개 카운터 JSON)
+     ============================================================ */
+  var GC_BASE = 'https://hoocake.goatcounter.com';
+  var GC_FIRST_DAY = '2026-12-21';   // GoatCounter 집계 시작일 (누적은 이 날부터)
+
+  function kstDay(offset){
+    var d = new Date(Date.now() + 9 * 3600 * 1000 + (offset || 0) * 86400000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  function fetchCounter(start, end){
+    var u = GC_BASE + '/counter/TOTAL.json?start=' + encodeURIComponent(start) + '&end=' + encodeURIComponent(end);
+    return fetch(u, { cache: 'no-store' }).then(function(res){
+      return res.text().then(function(txt){
+        var j = null;
+        try{ j = txt ? JSON.parse(txt) : null; }catch(e){}
+        if(j && j.count != null) return String(j.count);
+        throw new Error('HTTP ' + res.status);
+      });
+    });
+  }
+
+  function loadStats(){
+    var cards = $$('[data-stats-card]');
+    if(!cards.length) return;
+    var tomorrow = kstDay(1);
+    Promise.all([
+      fetchCounter(kstDay(0), tomorrow).catch(function(){ return null; }),
+      fetchCounter(GC_FIRST_DAY, tomorrow).catch(function(){ return null; })
+    ]).then(function(r){
+      cards.forEach(function(card){
+        var todayEl = $('[data-stats-today]', card);
+        var totalEl = $('[data-stats-total]', card);
+        var noteEl = $('[data-stats-note]', card);
+        if(todayEl) todayEl.textContent = (r[0] != null) ? r[0] : '–';
+        if(totalEl) totalEl.textContent = (r[1] != null) ? r[1] : '–';
+        if(noteEl){
+          if(r[0] == null && r[1] == null){
+            noteEl.className = 'stats-note err';
+            noteEl.textContent = '통계를 불러오지 못했어요. 잠시 뒤 다시 열어 보시거나 위 대시보드에서 확인해 주세요.';
+          } else {
+            noteEl.className = 'stats-note';
+            noteEl.textContent = 'GoatCounter 집계 · 최대 몇 시간 늦게 반영될 수 있어요. 자세한 그래프와 유입 경로는 대시보드에서 볼 수 있어요.';
+          }
+        }
+      });
+    });
+  }
+
+  /* ============================================================
      초기 실행
      ============================================================ */
   function wireStatic(){
@@ -1520,6 +1621,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
 
   function boot(){
     wireStatic();
+    loadStats();
     var t = getToken();
     if(!t){
       showConnect(false, '');
