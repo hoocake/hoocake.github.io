@@ -240,12 +240,10 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .best-rank{ font-family:var(--font-display); font-size:.74rem; font-weight:700; letter-spacing:.06em; color:var(--rose); line-height:1.5; }
 .best-top .item-badge{ padding:1px 6px; font-size:.72rem; line-height:1.55; }
 .best-name{ font-size:.94rem; font-weight:700; line-height:1.38; color:var(--ink); transition:color .2s; }
-.best-desc{ font-size:.78rem; line-height:1.42; color:var(--mute); }
 .best-price{ margin-top:auto; padding-top:3px; font-size:.96rem; font-weight:700; color:var(--rose); font-variant-numeric:tabular-nums; white-space:nowrap; }
 @media (max-width:719.98px){ .best-sub{ display:none; } }
 @media (max-width:359.98px){
   .best-name{ font-size:.9rem; }
-  .best-desc{ font-size:.75rem; }
 }
 
 /* ---------- TOC ---------- */
@@ -679,7 +677,8 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
   var DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
 
   /* ====================== 인기 BEST ====================== */
-  /* 대표 메뉴는 data.json 의 같은 id 항목(사진·이름·가격·배지)을 그대로 쓰고, 카드에는 짧은 설명만 덧붙입니다.
+  /* 대표 메뉴는 data.json 의 같은 id 항목(사진·이름·가격·배지)을 그대로 씁니다. 카드에는 사진 + 번호/배지 + 이름 + 가격만 보여 줍니다.
+     (text 필드는 카드에 표시하지 않고 보관만 합니다.)
      카드에서만 이름·사진·배지·가격을 바꾸려면 항목에 name / img / badge / price 를 직접 적습니다. */
   var BEST = {
     tabs: [
@@ -1138,9 +1137,8 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
         top.append(bd);
       }
       var nm = document.createElement('h3'); nm.className = 'best-name'; nm.textContent = displayName;
-      var ds = document.createElement('p'); ds.className = 'best-desc'; ds.textContent = b.text || '';
       var pr = document.createElement('p'); pr.className = 'best-price'; pr.textContent = displayPrice;
-      body.append(top, nm, ds, pr);
+      body.append(top, nm, pr);
 
       card.append(thumb, body);
       bestGrid.append(card);
