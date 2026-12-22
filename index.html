@@ -240,10 +240,12 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .best-rank{ font-family:var(--font-display); font-size:.74rem; font-weight:700; letter-spacing:.06em; color:var(--rose); line-height:1.5; }
 .best-top .item-badge{ padding:1px 6px; font-size:.72rem; line-height:1.55; }
 .best-name{ font-size:.94rem; font-weight:700; line-height:1.38; color:var(--ink); transition:color .2s; }
+.best-desc{ font-size:.78rem; line-height:1.42; color:var(--mute); }
 .best-price{ margin-top:auto; padding-top:3px; font-size:.96rem; font-weight:700; color:var(--rose); font-variant-numeric:tabular-nums; white-space:nowrap; }
 @media (max-width:719.98px){ .best-sub{ display:none; } }
 @media (max-width:359.98px){
   .best-name{ font-size:.9rem; }
+  .best-desc{ font-size:.75rem; }
 }
 
 /* ---------- TOC ---------- */
@@ -677,9 +679,9 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
   var DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
 
   /* ====================== 인기 BEST ====================== */
-  /* 대표 메뉴는 data.json 의 같은 id 항목(사진·이름·가격·배지)을 그대로 씁니다. 카드에는 사진 + 번호/배지 + 이름 + 가격만 보여 줍니다.
-     (text 필드는 카드에 표시하지 않고 보관만 합니다.)
-     카드에서만 이름·사진·배지·가격을 바꾸려면 항목에 name / img / badge / price 를 직접 적습니다. */
+  /* 대표 메뉴는 data.json 의 같은 id 항목(사진·이름·가격·배지)을 그대로 쓰고, 카드에는 짧은 설명만 덧붙입니다.
+     카드에서만 이름·사진·배지·가격을 바꾸려면 항목에 name / img / badge / price 를 직접 적습니다.
+     이름(제목)을 카드에서 숨기려면 hideName:true 를 적습니다(aria-label·사진 alt 에는 이름이 남습니다). */
   var BEST = {
     tabs: [
       { id:'dap', label:'답례떡', items:[
@@ -689,10 +691,10 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
         { id:'g23', text:'하트 8개 단품 3,000원~ · 음료 세트 4,200원' }
       ]},
       { id:'baek', label:'상차림', items:[
-        { id:'t01', name:'우리공주백일', price:'90,000원', img:'images/menu/best_baek_01.jpg', badge:'9구 세트', text:'우리 공주 백일 9구 · 오색송편 · 수수팥떡' },
-        { id:'t01', name:'축백일', price:'108,000원', img:'images/menu/best_baek_02.jpg', badge:'9구 + 바람떡', text:'축 백일 百百百 · 파란·분홍 바람떡 · 오색송편 · 수수팥떡' },
-        { id:'t01', name:'축첫돌', price:'105,000원', img:'images/menu/best_baek_03.jpg', badge:'16구 세트', text:'축 첫돌 사랑해 16구 · 오색송편 · 수수팥떡' },
-        { id:'t01', name:'축팔순', price:'185,000원', img:'images/menu/best_baek_04.jpg', badge:'세트2+보자기케이크 2호', text:'축 팔순 사랑합니다 · 핑크 보자기케이크 2호 · 오색송편 · 수수팥떡' }
+        { id:'t01', name:'우리공주백일', hideName:true, price:'90,000원', img:'images/menu/best_baek_01.jpg', badge:'9구 세트', text:'9구 · 오색송편 · 수수팥떡' },
+        { id:'t01', name:'축백일', hideName:true, price:'108,000원', img:'images/menu/best_baek_02.jpg', badge:'9구 + 바람떡', text:'파란·분홍 바람떡 · 오색송편 · 수수팥떡' },
+        { id:'t01', name:'축첫돌', hideName:true, price:'105,000원', img:'images/menu/best_baek_03.jpg', badge:'16구 세트', text:'16구 · 오색송편 · 수수팥떡' },
+        { id:'t01', name:'축팔순', hideName:true, price:'185,000원', img:'images/menu/best_baek_04.jpg', badge:'세트2+보자기케이크 2호', text:'핑크 보자기케이크 2호 · 오색송편 · 수수팥떡' }
       ]},
       { id:'cake', label:'떡케이크', items:[
         { id:'c01', text:'1호 55,000원~ · 2·3호 · 2단 · 숫자케이크' },
@@ -1136,9 +1138,15 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
         var bd = document.createElement('span'); bd.className = 'item-badge'; bd.textContent = displayBadge;
         top.append(bd);
       }
-      var nm = document.createElement('h3'); nm.className = 'best-name'; nm.textContent = displayName;
+      var nm = null;
+      if(b.hideName !== true){
+        nm = document.createElement('h3'); nm.className = 'best-name'; nm.textContent = displayName;
+      }
+      var ds = document.createElement('p'); ds.className = 'best-desc'; ds.textContent = b.text || '';
       var pr = document.createElement('p'); pr.className = 'best-price'; pr.textContent = displayPrice;
-      body.append(top, nm, pr);
+      body.append(top);
+      if(nm) body.append(nm);
+      body.append(ds, pr);
 
       card.append(thumb, body);
       bestGrid.append(card);
