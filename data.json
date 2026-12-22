@@ -94,7 +94,7 @@
       "badge": "세트 2·3·4",
       "desc": "세트 2 (9구 조각설기 + 오색송편 + 수수팥떡)\n세트 3 (16구 조각설기 + 오색송편 + 수수팥떡)\n세트 4 (25구 조각설기 + 오색송편 + 수수팥떡)\n수수팥떡 → 인절미 변경 가능",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t01.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "백일 돌 첫돌 상차림 생신 환갑 칠순 팔순 오색송편 수수팥떡 인절미 상차림떡"
@@ -107,7 +107,7 @@
       "badge": "최소 18개",
       "desc": "2구 (설기+선택1) 4,500원\n3구 (설기+선택2) 6,200원\n4구 (설기+선택3) 7,700원\n6구 (설기+선택4) 9,900원\n100세트 이상 구매 시 개당 200원 할인 (네이버결제 제외)\n리본 +200원 · 4구 보자기 +3,000원 · 무지개설기 +500원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g01.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 돌 백일 첫돌 결혼 개업 명절 리본 보자기 무지개설기 답례품"
@@ -120,7 +120,7 @@
       "badge": "4kg · 36조각",
       "desc": "백설기 56,000원 / 꿀설기 61,000원 / 무지개설기 66,000원\n百 · 첫돌 · 스마일 · 카네이션 · 하트 선택",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g02.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "백설기 반말 백일 돌 첫돌 스마일 카네이션 하트 꿀설기 무지개설기"
@@ -224,7 +224,7 @@
       "badge": "최소 20개~",
       "desc": "소(15알) 3,500원 · 최소 25개\n대(24알) 4,500원 · 최소 20개\n꿀떡 20알 + 토끼바람떡 1 5,000원 · 최소 20개\n꿀떡 4kg 60,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g10.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 컵 꿀떡 토끼바람떡"
@@ -367,7 +367,7 @@
       "badge": "최소 9개",
       "desc": "보자기 +5,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g21.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 팔각 답례떡 보자기"
@@ -393,7 +393,7 @@
       "badge": "최소 20세트",
       "desc": "단품(하트 8개) 3,000원\n음료 세트 4,200원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g23.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 미니 하트 설기"
@@ -445,7 +445,7 @@
       "badge": "상견례",
       "desc": "9구 백설기 27,000원 (꿀 +3,000원)\n오색송편 32,000원\n인절미 32,000원\n보자기 · 노리개 · 메시지카드 +5,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t09.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "상견례 결혼 선물 백설기 오색송편 인절미 보자기 노리개 메시지카드 이바지"
@@ -458,7 +458,7 @@
       "badge": "단독 2개~",
       "desc": "기본 반달 13 · 모양 11 · 카네이션 10 — 18,000원\n꽃바람떡 22,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t02.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "바람떡 팔각포장 꽃바람떡 반달 카네이션 선물 상차림"
@@ -471,7 +471,7 @@
       "badge": "반반 구성",
       "desc": "단호박 카스테라 · 흑임자 반반",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t03.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "인절미 반반 단호박 카스테라 흑임자 선물"
@@ -484,7 +484,7 @@
       "badge": "팔각 10개~",
       "desc": "팔각 10개 27,000원\n정사각 16개 45,500원\n소직사각 18개 51,000원\n대직사각 24개 66,800원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t05.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "단자 흑미 유자 흑임자 선물 상차림"
@@ -510,7 +510,7 @@
       "badge": "팔각 15개입",
       "desc": "",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t08.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "오븐 찹쌀약과 약과 선물 상차림"
@@ -523,7 +523,7 @@
       "badge": "1호",
       "desc": "1호 55,000원~\n2호 · 3호 · 2단 · 숫자케이크 상담\n리스형 +10,000원\n1호 돔형 +15,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/c01.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "앙금플라워 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌 숫자케이크 2단"
@@ -536,7 +536,7 @@
       "badge": "1호",
       "desc": "1호 75,000원\n2호 95,000원\n3호 115,000원\n설기 시트 변경 +5,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/c02.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "보자기 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌"
@@ -549,7 +549,7 @@
       "badge": "1호",
       "desc": "1호 40,000원\n2호 60,000원\n3호 80,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/c03.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "무지개설기 케이크 돌 백일 첫돌 생일"
@@ -614,7 +614,7 @@
       "badge": "1호",
       "desc": "1호 45,000원\n2호 65,000원\n3호 85,000원\n바람떡 케이크는 1 · 2호",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/c08.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "꽃송편 바람떡 미니하트 케이크 송편"
@@ -627,7 +627,7 @@
       "badge": "우드상자",
       "desc": "이북식인절미 21개입 45,000원\n영양찰떡 20개입 55,000원\n5kg 일반상자 95,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t04.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "우드상자 선물세트 이북식인절미 영양찰떡 상견례 명절"
@@ -640,7 +640,7 @@
       "badge": "16개입",
       "desc": "보자기 +5,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/t06.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "색단자 우드상자 선물 보자기 명절"
