@@ -330,6 +330,12 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .hour-day{ min-width:4.8em; color:var(--ink); }
 .hour-time{ font-variant-numeric:tabular-nums; }
 .warn{ margin-top:8px; font-weight:600; color:var(--rose); font-size:.92rem; }
+/* ---------- 결제 · 배송 안내 ---------- */
+.pay-ship{ margin-top:12px; border:1px solid var(--line); border-radius:2px; }
+.pay-ship > div{ display:grid; grid-template-columns:3.4em minmax(0,1fr); gap:10px; align-items:baseline; padding:12px 16px; }
+.pay-ship > div + div{ border-top:1px solid var(--line); }
+.pay-ship dt{ font-weight:700; color:var(--rose); font-size:.88rem; letter-spacing:.04em; }
+.pay-ship dd{ font-size:.95rem; color:var(--ink); }
 @media (max-width:419.98px){
   .info > div{ grid-template-columns:minmax(0,1fr); gap:2px; }
 }
@@ -533,6 +539,16 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
         </li>
       </ol>
       <p class="ask" data-store="orderNote">안내 외 원하시는 구성은 문의주세요</p>
+      <dl class="pay-ship" aria-label="결제·배송 안내">
+        <div>
+          <dt>결제</dt>
+          <dd>카드 · 계좌이체 · 현금영수증 · 대전사랑카드 가능</dd>
+        </div>
+        <div>
+          <dt>배송</dt>
+          <dd>대전 전지역 배송 가능 (방문 픽업 · 퀵배송)</dd>
+        </div>
+      </dl>
       <div class="btns">
         <a class="btn main" href="https://pf.kakao.com/_xnHhxexl/chat" data-goatcounter-click="kakao-click" data-goatcounter-title="카카오톡 상담">카카오톡 상담</a>
         <a class="btn" href="sms:01064046815" data-goatcounter-click="sms-click" data-goatcounter-title="문자 상담">문자</a>
