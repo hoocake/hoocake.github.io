@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T04:28:36.681Z",
+  "updatedAt": "2026-12-24T05:39:56.000Z",
   "store": {
     "heroSub": "대전 서구 정림동 답례떡, 떡케이크, 백일 등 떡전문점",
     "heroPoints": [
@@ -46,7 +46,7 @@
       "what": "답례떡",
       "priceLabel": "답례품 가격 안내",
       "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693640535",
-      "img": "images/sec-dap.jpg?v=1797427656401"
+      "img": "images/sec-dap.jpg?v=1798090796260"
     },
     {
       "id": "sg",
@@ -126,30 +126,43 @@
       "kw": "백설기 반말 백일 돌 첫돌 스마일 카네이션 하트 꿀설기 무지개설기"
     },
     {
-      "id": "g03",
+      "id": "g27",
       "sec": "dap",
-      "name": "산타 백설기 반말 (36조각)",
-      "price": "61,000원",
-      "badge": "36조각",
+      "name": "복주머니 백설기",
+      "price": "56,000원",
+      "badge": "반말(4kg) · 36조각",
       "desc": "",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g27.jpg",
       "linkLabel": "",
       "linkUrl": "",
-      "kw": "산타 크리스마스 겨울 백설기 반말"
+      "kw": "복주머니 백설기 새해 신정 설날 명절 답례 반말 4kg 36조각"
     },
     {
-      "id": "g04",
+      "id": "g28",
       "sec": "dap",
-      "name": "산타모자설기 (16개, 8개 단위)",
-      "price": "45,000원",
-      "badge": "16개 · 8개 단위",
-      "desc": "8개 단위 주문",
+      "name": "복주머니 백설기 + 꿀떡",
+      "price": "5,500원",
+      "badge": "최소수량 30개",
+      "desc": "",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g28.jpg",
       "linkLabel": "",
       "linkUrl": "",
-      "kw": "산타모자 산타 크리스마스 겨울 설기"
+      "kw": "복주머니 백설기 꿀떡 새해 신정 설날 명절 답례"
+    },
+    {
+      "id": "g29",
+      "sec": "dap",
+      "name": "복주머니 백설기 + 복주머니 바람떡",
+      "price": "6,000원",
+      "badge": "최소수량 30개",
+      "desc": "",
+      "hidden": false,
+      "img": "images/menu/g29.jpg",
+      "linkLabel": "",
+      "linkUrl": "",
+      "kw": "복주머니 백설기 복주머니 바람떡 새해 신정 설날 명절 답례"
     },
     {
       "id": "g05",
