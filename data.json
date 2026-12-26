@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T05:39:56.000Z",
+  "updatedAt": "2026-12-26T06:54:07.661Z",
   "store": {
     "heroSub": "대전 서구 정림동 답례떡, 떡케이크, 백일 등 떡전문점",
     "heroPoints": [
@@ -172,7 +172,7 @@
       "badge": "최소 25개",
       "desc": "꿀설기 6,500원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g05.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 설기 꿀떡"
@@ -185,7 +185,7 @@
       "badge": "최소 50개",
       "desc": "꿀설기 7,500원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g06.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 설기 바람떡 꿀떡"
@@ -198,7 +198,7 @@
       "badge": "최소 30개",
       "desc": "과일 5종 + 꿀떡(9개) 6,000원\n+ 바람떡 2개 8,500원\n스티커 서비스",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g07.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 과일 꿀떡 바람떡 스티커"
@@ -211,7 +211,7 @@
       "badge": "최소 20개",
       "desc": "토끼바람떡 2개 + 꿀떡 13개",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g08.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 토끼 바람떡 꿀떡"
@@ -224,7 +224,7 @@
       "badge": "최소 30개",
       "desc": "",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g09.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 꿀떡 단호박 카스테라 인절미"
@@ -250,7 +250,7 @@
       "badge": "최소 20개",
       "desc": "동부 · 녹두 · 흑임자 3가지 맛",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g11.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 이북식 인절미 동부 녹두 흑임자"
@@ -263,7 +263,7 @@
       "badge": "최소 20개",
       "desc": "",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g12.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 영양찰떡 단호박 카스테라 인절미"
@@ -276,7 +276,7 @@
       "badge": "최소 15~20개",
       "desc": "2구 3,500원 / 3구 4,500원\n반달 3구 3,500원 · 최소 20개\n복주머니 · 토끼 · 곰돌이 5구 7,500원 · 최소 15개\n무지개 바람떡 5구 5,500원 / 7구 7,500원 · 최소 15개\n카네이션 2구 3,500원 / 3구 4,500원 / 5구 7,500원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g13.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 모양 바람떡 반달 복주머니 토끼 곰돌이 무지개 카네이션"
@@ -289,7 +289,7 @@
       "badge": "5kg",
       "desc": "반달 100,000원 (140개 내외)\n토끼 115,000원 (130개 내외)",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g14.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 바람떡 반말 반달 토끼"
@@ -302,7 +302,7 @@
       "badge": "최소 20~30개",
       "desc": "1구 1,900원 · 30개~\n2구 3,500원 · 20개~\n4구 6,800원 · 20개~\n구움찰떡 2구 + 인절미 100g 6,200원 · 20개~",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g15.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 구움찰떡 찰빵 인절미"
@@ -315,7 +315,7 @@
       "badge": "최소 10개",
       "desc": "규격 220×220mm · 4종 구성",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g16.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 떡 박스 4종 선물"
@@ -328,7 +328,7 @@
       "badge": "최소 2판",
       "desc": "한판(8개) 20,000원 · 최소 2판\n수박설기 1 + 음료 + 가방 세트 3,500원 · 16개~ (8개 단위)",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g17.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "수박설기 여름 과일 설기 답례"
@@ -341,7 +341,7 @@
       "badge": "최소 15개",
       "desc": "단호박 카스테라 200g 이상",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g18.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 캔 인절미 단호박 카스테라"
@@ -354,7 +354,7 @@
       "badge": "구성 선택",
       "desc": "오란다 4개 6,200원\n오란다 3개 + 수제식혜 7,900원\n수제식혜 250ml 3,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g19.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 오란다 식혜"
@@ -367,7 +367,7 @@
       "badge": "최소 20세트",
       "desc": "호두꿀(3입) 4,900원\n완두배기(4입) 4,900원\n반말 5kg 85,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g20.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 시루떡 호두꿀 완두배기"
@@ -393,7 +393,7 @@
       "badge": "최소 18개",
       "desc": "",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g22.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 미니 팔각 답례떡"
@@ -419,7 +419,7 @@
       "badge": "최소 20개",
       "desc": "창/투명박스 1~6구 추가 가능",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g24.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 쁘띠설기 장미 백설기"
@@ -445,7 +445,7 @@
       "badge": "7개 세트",
       "desc": "보자기 +5,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/g26.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "답례 곶감단지 곶감 선물 보자기"
@@ -575,7 +575,7 @@
       "badge": "4kg · 36조각",
       "desc": "백설기 76,000원\n꿀설기 81,000원\n무지개설기 86,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/c04.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "설기 3단 케이크 반말 백설기 꿀설기 무지개설기 행사 돌 백일"
@@ -588,7 +588,7 @@
       "badge": "감사패",
       "desc": "케이크 크기별 가격 + 15,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/c05.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "감사패 감사장 케이크"
@@ -601,7 +601,7 @@
       "badge": "최소 6개",
       "desc": "개당 10,000원\n1~4구 소포장 별도",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/c06.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "컵설기 돌 백일 첫돌 답례"
@@ -666,7 +666,7 @@
       "badge": "28×28cm~",
       "desc": "28×28cm 200,000원 (꽃 +30,000원)\n40×40cm 300,000원 (꽃 +5,000원)\n28×56cm 450,000원 (꽃 +100,000원)\n40×80cm 500,000원 (꽃 +150,000원)",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/e01.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "대형 행사케이크 기업 단체 개업 레터링 양각 식용프린트 시트"
@@ -679,7 +679,7 @@
       "badge": "36조각",
       "desc": "꿀 +5,000원\n스티커 작업 +10,000원",
       "hidden": false,
-      "img": "",
+      "img": "images/menu/e02.jpg",
       "linkLabel": "",
       "linkUrl": "",
       "kw": "행사 백설기 반말 스티커"
