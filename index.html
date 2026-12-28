@@ -278,22 +278,23 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 @media (min-width:720px){ .toc-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .toc-card{
   display:flex; flex-direction:column; gap:8px;
-  min-height:112px; padding:16px 16px 14px;
+  min-height:112px; padding:16px 13px 14px;
   border:1px solid var(--line); border-radius:2px;
   background:var(--paper); color:var(--ink);
   transition:border-color .2s, background-color .2s;
 }
 @media (hover:hover){
   .toc-card:hover{ border-color:var(--rose); background:var(--soft); }
-  .toc-card:hover .what::after{ transform:translateX(3px); }
+  .toc-card:hover .event::after{ transform:translateX(3px); }
 }
 .toc-card .num{ font-family:var(--font-display); font-size:.8rem; color:var(--rose); letter-spacing:.08em; }
-.toc-card .day{ font-family:var(--font-display); font-weight:700; font-size:1.02rem; line-height:1.4; }
-.toc-card .what{
+.toc-card .kind{ font-family:var(--font-display); font-weight:800; font-size:1.125rem; line-height:1.32; letter-spacing:-.01em; color:var(--ink); word-break:keep-all; text-wrap:balance; }
+.toc-card .event{
   margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:6px;
   font-size:.86rem; color:var(--mute); font-weight:500;
 }
-.toc-card .what::after{ content:"→"; color:var(--rose); transition:transform .2s; }
+.toc-card .event::after{ content:"→"; color:var(--rose); transition:transform .2s; }
+@media (max-width:383.98px){ .toc-card .kind{ font-size:1.02rem; letter-spacing:-.02em; } }
 
 /* ---------- Menu area ---------- */
 .menu-area{ padding:0 var(--pad) 10px; border-top:1px solid var(--line); }
@@ -1241,13 +1242,13 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
       var a = document.createElement('a');
       a.className = 'toc-card';
       a.href = '#sec-' + sec.id;
-      var day = sec.tag || sec.title;
-      var what = sec.what || sec.title;
-      a.setAttribute('aria-label', day + ' ' + what);
+      var kind = sec.what || sec.title;
+      var event = sec.tag || sec.title;
+      a.setAttribute('aria-label', kind + ' ' + event);
       var num = document.createElement('span'); num.className = 'num'; num.textContent = String(i + 1).padStart(2, '0');
-      var dayEl = document.createElement('span'); dayEl.className = 'day'; dayEl.textContent = day;
-      var whatEl = document.createElement('span'); whatEl.className = 'what'; whatEl.textContent = what;
-      a.append(num, dayEl, whatEl);
+      var kindEl = document.createElement('span'); kindEl.className = 'kind'; kindEl.textContent = kind;
+      var eventEl = document.createElement('span'); eventEl.className = 'event'; eventEl.textContent = event;
+      a.append(num, kindEl, eventEl);
       tocGrid.append(a);
     });
   }
