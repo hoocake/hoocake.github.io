@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T06:54:07.661Z",
+  "updatedAt": "2026-12-28T04:55:40.622Z",
   "store": {
     "heroSub": "대전 서구 정림동 답례떡, 떡케이크, 백일 등 떡전문점",
     "heroPoints": [
@@ -684,5 +684,31 @@
       "linkUrl": "",
       "kw": "행사 백설기 반말 스티커"
     }
-  ]
+  ],
+  "popup": {
+    "enabled": true,
+    "badge": "2027 새해 인사",
+    "title": "새해 복 많이 받으세요",
+    "body": [
+      "2026년 한 해 동안 후케이크를 찾아주셔서 진심으로 감사합니다.",
+      "2027년에도 정성껏 빚은 떡으로 기분 좋은 날을 함께할게요.",
+      "새해에는 건강하고 웃음 가득한 한 해 되시길 바랍니다."
+    ],
+    "imgs": [
+      {
+        "src": "images/menu/t07.jpg",
+        "alt": "꽃증편"
+      },
+      {
+        "src": "images/menu/t05.jpg",
+        "alt": "단자 3종 (흑미·유자·흑임자)"
+      }
+    ],
+    "imgAlt": "알찬 팔각 세트 - 꽃증편과 단자 3종",
+    "hint": "화면을 누르시면 바로 닫혀요",
+    "closeLabel": "닫기",
+    "hideToday": true,
+    "hideTodayLabel": "오늘 하루 보지 않기",
+    "storageKey": "hoocake_popup_hide_date"
+  }
 }

@@ -248,6 +248,18 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
 .hour-edit .inp{ min-height:42px; }
 @media (max-width:360px){ .hour-edit{ grid-template-columns:1fr 1fr 54px; } }
 
+/* ---------- 팝업 공지 ---------- */
+.switch-row{ display:flex; align-items:flex-start; gap:10px; cursor:pointer; }
+.switch-row input[type="checkbox"]{ width:22px; height:22px; margin:2px 0 0; accent-color:var(--rose); flex:none; }
+.switch-row b{ display:block; font-size:.95rem; color:var(--ink); }
+.switch-row .hint{ margin-top:2px; }
+.popup-img-row{ display:grid; grid-template-columns:64px 1fr; gap:8px; align-items:center; }
+.popup-thumb{
+  width:64px; height:48px; border-radius:8px; border:1px solid var(--line);
+  background:var(--bg); overflow:hidden; display:flex; align-items:center; justify-content:center;
+}
+.popup-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+
 /* ---------- 방문자 통계 ---------- */
 .stats-card{ border-color:#ecd4da; }
 .stats-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; }
@@ -332,6 +344,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       <button type="button" data-tab="photo" aria-selected="false">사진</button>
       <button type="button" data-tab="link" aria-selected="false">가격안내 링크</button>
       <button type="button" data-tab="menu" aria-selected="false">메뉴</button>
+      <button type="button" data-tab="popup" aria-selected="false">팝업 공지</button>
     </nav>
   </header>
 
@@ -424,6 +437,47 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       </div>
       <div id="addMenuForm"></div>
       <div id="menuList"></div>
+    </section>
+    <!-- 팝업 공지 -->
+    <section class="panel" id="panel-popup" hidden>
+      <h2 class="panel-title">팝업 공지</h2>
+      <div class="card">
+        <label class="switch-row" for="p-enabled">
+          <input id="p-enabled" type="checkbox">
+          <span>
+            <b>팝업 켜기</b>
+            <span class="hint">체크하면 홈페이지 첫 화면에 공지 팝업이 떠요. 체크를 끄면 팝업이 사라져요.</span>
+          </span>
+        </label>
+        <label class="f" style="margin-top:14px">
+          <span class="lbl">작은 배지 문구</span>
+          <input class="inp" id="p-badge" type="text" placeholder="예: 2027 새해 인사">
+        </label>
+        <label class="f">
+          <span class="lbl">제목</span>
+          <input class="inp" id="p-title" type="text" placeholder="예: 새해 복 많이 받으세요">
+        </label>
+        <label class="f">
+          <span class="lbl">본문 (한 줄에 한 문단씩)</span>
+          <textarea class="inp" id="p-body" rows="5" placeholder="첫 번째 문단&#10;두 번째 문단"></textarea>
+        </label>
+        <div class="f">
+          <span class="lbl">사진 1 주소 (비워도 돼요)</span>
+          <div class="popup-img-row">
+            <span class="popup-thumb" id="p-img1-thumb" aria-hidden="true"></span>
+            <input class="inp" id="p-img1" type="text" placeholder="예: images/menu/t07.jpg" autocomplete="off" spellcheck="false">
+          </div>
+          <p class="hint">사진은 홈페이지 폴더 기준 주소로 적어요. 두 칸에 모두 넣으면 나란히, 한 장만 넣으면 크게 한 장으로 보여요.</p>
+        </div>
+        <div class="f">
+          <span class="lbl">사진 2 주소 (비워도 돼요)</span>
+          <div class="popup-img-row">
+            <span class="popup-thumb" id="p-img2-thumb" aria-hidden="true"></span>
+            <input class="inp" id="p-img2" type="text" placeholder="예: images/menu/t05.jpg" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+      <p class="hint">고친 뒤에는 맨 위 <b>[변경사항 사이트에 반영하기]</b>를 눌러야 실제 홈페이지에 저장돼요.</p>
     </section>
   </main>
 </div>
@@ -631,6 +685,60 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     });
   }
 
+  var POPUP_DEFAULTS = {
+    enabled: false,
+    badge: '',
+    title: '',
+    body: [],
+    imgs: [],
+    imgAlt: '',
+    hint: '화면을 누르시면 바로 닫혀요',
+    closeLabel: '닫기',
+    hideToday: true,
+    hideTodayLabel: '오늘 하루 보지 않기',
+    storageKey: 'hoocake_popup_hide_date'
+  };
+
+  function normalizePopup(raw){
+    var out = clone(POPUP_DEFAULTS);
+    if(!raw || typeof raw !== 'object') return out;
+    out.enabled = raw.enabled === true;
+    out.badge = str(raw.badge);
+    out.title = str(raw.title);
+    var body = [];
+    if(Object.prototype.toString.call(raw.body) === '[object Array]'){
+      raw.body.forEach(function(line){
+        var t = str(line).trim();
+        if(t) body.push(t);
+      });
+    } else {
+      str(raw.body).split(/\r?\n/).forEach(function(line){
+        var t = line.trim();
+        if(t) body.push(t);
+      });
+    }
+    out.body = body;
+    var imgs = [];
+    if(Object.prototype.toString.call(raw.imgs) === '[object Array]'){
+      raw.imgs.forEach(function(it){
+        if(typeof it === 'string'){
+          if(it.trim()) imgs.push({ src: it.trim(), alt: '' });
+        } else if(it && typeof it === 'object' && str(it.src).trim()){
+          imgs.push({ src: str(it.src).trim(), alt: str(it.alt) });
+        }
+      });
+    }
+    if(!imgs.length && str(raw.img).trim()) imgs.push({ src: str(raw.img).trim(), alt: str(raw.imgAlt) });
+    out.imgs = imgs;
+    out.imgAlt = str(raw.imgAlt);
+    out.hint = str(raw.hint) || POPUP_DEFAULTS.hint;
+    out.closeLabel = str(raw.closeLabel) || POPUP_DEFAULTS.closeLabel;
+    out.hideToday = raw.hideToday !== false;
+    out.hideTodayLabel = str(raw.hideTodayLabel) || POPUP_DEFAULTS.hideTodayLabel;
+    out.storageKey = str(raw.storageKey).trim() || POPUP_DEFAULTS.storageKey;
+    return out;
+  }
+
   /* 기본 구조로 정리 (사이트 index.html 과 같은 규칙) */
   function normalize(raw){
     if(!raw || typeof raw !== 'object') return null;
@@ -706,6 +814,8 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       });
     });
 
+    d.popup = normalizePopup(raw.popup);
+
     return d;
   }
 
@@ -739,7 +849,20 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
           desc: it.desc, hidden: !!it.hidden, img: it.img,
           linkLabel: it.linkLabel, linkUrl: safeLink(it.linkUrl), kw: it.kw || ''
         };
-      })
+      }),
+      popup: {
+        enabled: !!d.popup.enabled,
+        badge: d.popup.badge,
+        title: d.popup.title,
+        body: d.popup.body.slice(),
+        imgs: d.popup.imgs.map(function(it){ return { src: it.src, alt: it.alt || '' }; }),
+        imgAlt: d.popup.imgAlt,
+        hint: d.popup.hint,
+        closeLabel: d.popup.closeLabel,
+        hideToday: !!d.popup.hideToday,
+        hideTodayLabel: d.popup.hideTodayLabel,
+        storageKey: d.popup.storageKey
+      }
     };
   }
 
@@ -776,7 +899,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     $$('#tabs button').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
     });
-    ['store','photo','link','menu'].forEach(function(k){
+    ['store','photo','link','menu','popup'].forEach(function(k){
       var p = $('#panel-' + k);
       if(p) p.hidden = (k !== name);
     });
@@ -785,6 +908,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     else if(name === 'photo') renderPhotosPanel();
     else if(name === 'link') renderSectionLinks();
     else if(name === 'menu') renderMenuPanel();
+    else if(name === 'popup') renderPopupPanel();
   }
 
   /* ============================================================
@@ -1009,6 +1133,85 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       ));
       box.append(card);
     });
+  }
+
+  /* ============================================================
+     팝업 공지
+     ============================================================ */
+  function setPopupThumb(n, src){
+    var box = $('#p-img' + n + '-thumb');
+    if(!box) return;
+    box.textContent = '';
+    var s = str(src).trim();
+    if(!s) return;
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = s;
+    img.onerror = function(){ box.textContent = ''; };
+    box.appendChild(img);
+  }
+
+  function renderPopupImgs(){
+    var p = state.data.popup;
+    [0, 1].forEach(function(idx){
+      var inp = $('#p-img' + (idx + 1));
+      var cur = p.imgs[idx] ? p.imgs[idx].src : '';
+      if(inp){
+        inp.value = cur;
+        inp.oninput = function(){
+          var a = p.imgs[0] ? p.imgs[0].src : '';
+          var b = p.imgs[1] ? p.imgs[1].src : '';
+          var t = inp.value.trim();
+          if(idx === 0) a = t; else b = t;
+          var next = [];
+          [a, b].forEach(function(src){
+            if(!src) return;
+            var alt = '';
+            for(var i = 0; i < p.imgs.length; i++){
+              if(p.imgs[i] && p.imgs[i].src === src){ alt = p.imgs[i].alt || ''; break; }
+            }
+            next.push({ src: src, alt: alt });
+          });
+          p.imgs = next;
+          setPopupThumb(idx + 1, t);
+          touch();
+        };
+        inp.onchange = function(){
+          /* 칸을 비우거나 순서가 바뀌면 두 칸을 다시 그려요 (포커스를 잃었을 때만) */
+          var now = p.imgs[idx] ? p.imgs[idx].src : '';
+          if(inp.value.trim() !== now) renderPopupImgs();
+        };
+      }
+      setPopupThumb(idx + 1, cur);
+    });
+  }
+
+  function renderPopupPanel(){
+    var p = state.data.popup;
+    var en = $('#p-enabled');
+    if(en){
+      en.checked = !!p.enabled;
+      en.onchange = function(){ p.enabled = en.checked; touch(); };
+    }
+    var badge = $('#p-badge');
+    if(badge){
+      badge.value = str(p.badge);
+      badge.oninput = function(){ p.badge = badge.value; touch(); };
+    }
+    var title = $('#p-title');
+    if(title){
+      title.value = str(p.title);
+      title.oninput = function(){ p.title = title.value; touch(); };
+    }
+    var body = $('#p-body');
+    if(body){
+      body.value = (p.body || []).join('\n');
+      body.oninput = function(){
+        p.body = body.value.split(/\r?\n/).map(function(t){ return t.trim(); }).filter(function(t){ return t.length > 0; });
+        touch();
+      };
+    }
+    renderPopupImgs();
   }
 
   /* ============================================================
