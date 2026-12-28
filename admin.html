@@ -458,8 +458,8 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
           <input class="inp" id="p-title" type="text" placeholder="예: 새해 복 많이 받으세요">
         </label>
         <label class="f">
-          <span class="lbl">본문 (한 줄에 한 문단씩)</span>
-          <textarea class="inp" id="p-body" rows="5" placeholder="첫 번째 문단&#10;두 번째 문단"></textarea>
+          <span class="lbl">인사 문구 (한 줄에 한 문단씩)</span>
+          <textarea class="inp" id="p-body" rows="3" placeholder="첫 번째 문단&#10;두 번째 문단"></textarea>
         </label>
         <div class="f">
           <span class="lbl">사진 1 주소 (비워도 돼요)</span>
@@ -476,6 +476,40 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
             <input class="inp" id="p-img2" type="text" placeholder="예: images/menu/t05.jpg" autocomplete="off" spellcheck="false">
           </div>
         </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <label class="switch-row" for="p-holiday-enabled">
+          <input id="p-holiday-enabled" type="checkbox">
+          <span>
+            <b>휴무 안내 박스 켜기</b>
+            <span class="hint">체크하면 팝업 아래에 휴무 기간·영업 재개일·문의가 담긴 박스가 함께 보여요. 휴무가 끝나면 이 체크만 끄면 돼요.</span>
+          </span>
+        </label>
+        <label class="f" style="margin-top:14px">
+          <span class="lbl">휴무 기간</span>
+          <input class="inp" id="p-h-date" type="text" placeholder="예: 1월 8일(금) ~ 1월 10일(일)">
+        </label>
+        <label class="f">
+          <span class="lbl">휴무일 3칸 (날짜 요일, 쉼표로 구분)</span>
+          <input class="inp" id="p-h-days" type="text" placeholder="예: 8 금요일, 9 토요일, 10 일요일">
+        </label>
+        <label class="f">
+          <span class="lbl">영업 재개일</span>
+          <input class="inp" id="p-h-reopen" type="text" placeholder="예: 1월 11일(월)">
+          <p class="hint">뒤에 “부터 정상 영업합니다”가 자동으로 붙어요.</p>
+        </label>
+        <label class="f">
+          <span class="lbl">휴무 안내 문구</span>
+          <input class="inp" id="p-h-note" type="text" placeholder="예: 휴무 중 문자·카톡 상담은 확인하는 대로 답변드려요">
+        </label>
+        <label class="f">
+          <span class="lbl">문의 번호</span>
+          <input class="inp" id="p-h-contact" type="text" placeholder="예: 010-6404-6815" inputmode="tel">
+        </label>
+        <label class="f">
+          <span class="lbl">문의 옆 문구</span>
+          <input class="inp" id="p-h-contact-sub" type="text" placeholder="예: 카카오톡 후케이크">
+        </label>
       </div>
       <p class="hint">고친 뒤에는 맨 위 <b>[변경사항 사이트에 반영하기]</b>를 눌러야 실제 홈페이지에 저장돼요.</p>
     </section>
@@ -687,11 +721,25 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
 
   var POPUP_DEFAULTS = {
     enabled: false,
+    brand: 'HOO CAKE',
     badge: '',
     title: '',
+    greeting: [],
     body: [],
     imgs: [],
     imgAlt: '',
+    holiday: {
+      enabled: false,
+      mark: '休',
+      badge: '1월 휴무 안내',
+      date: '',
+      days: [],
+      reopenEm: '',
+      reopenRest: '부터 정상 영업합니다',
+      note: '',
+      contact: '',
+      contactSub: ''
+    },
     hint: '화면을 누르시면 바로 닫혀요',
     closeLabel: '닫기',
     hideToday: true,
@@ -699,25 +747,61 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     storageKey: 'hoocake_popup_hide_date'
   };
 
+  function linesOf(v){
+    var out = [];
+    if(Object.prototype.toString.call(v) === '[object Array]'){
+      v.forEach(function(line){
+        var t = str(line).trim();
+        if(t) out.push(t);
+      });
+    } else {
+      str(v).split(/\r?\n/).forEach(function(line){
+        var t = line.trim();
+        if(t) out.push(t);
+      });
+    }
+    return out;
+  }
+
+  function normalizeHoliday(raw){
+    var out = clone(POPUP_DEFAULTS.holiday);
+    if(!raw || typeof raw !== 'object') return out;
+    out.enabled = raw.enabled !== false;
+    out.mark = str(raw.mark).trim() || POPUP_DEFAULTS.holiday.mark;
+    out.badge = str(raw.badge).trim() || POPUP_DEFAULTS.holiday.badge;
+    out.date = str(raw.date).trim();
+    out.reopenEm = str(raw.reopenEm).trim();
+    out.reopenRest = str(raw.reopenRest).trim() || POPUP_DEFAULTS.holiday.reopenRest;
+    out.note = str(raw.note).trim();
+    out.contact = str(raw.contact).trim();
+    out.contactSub = str(raw.contactSub).trim();
+    var days = [];
+    if(Object.prototype.toString.call(raw.days) === '[object Array]'){
+      raw.days.forEach(function(d){
+        if(d && typeof d === 'object'){
+          var num = str(d.num).trim(), label = str(d.label).trim();
+          if(num || label) days.push({ num: num, label: label });
+        } else if(typeof d === 'string' && d.trim()){
+          var parts = d.trim().split(/\s+/);
+          days.push({ num: parts.shift() || '', label: parts.join(' ') });
+        }
+      });
+    }
+    out.days = days;
+    return out;
+  }
+
   function normalizePopup(raw){
     var out = clone(POPUP_DEFAULTS);
     if(!raw || typeof raw !== 'object') return out;
     out.enabled = raw.enabled === true;
+    out.brand = str(raw.brand).trim() || POPUP_DEFAULTS.brand;
     out.badge = str(raw.badge);
     out.title = str(raw.title);
-    var body = [];
-    if(Object.prototype.toString.call(raw.body) === '[object Array]'){
-      raw.body.forEach(function(line){
-        var t = str(line).trim();
-        if(t) body.push(t);
-      });
-    } else {
-      str(raw.body).split(/\r?\n/).forEach(function(line){
-        var t = line.trim();
-        if(t) body.push(t);
-      });
-    }
-    out.body = body;
+    var greeting = linesOf(raw.greeting);
+    if(!greeting.length) greeting = linesOf(raw.body); /* 구버전 데이터(body) 호환 */
+    out.greeting = greeting;
+    out.body = greeting.slice(); /* 구버전 캐시(index.html) 호환용 사본 */
     var imgs = [];
     if(Object.prototype.toString.call(raw.imgs) === '[object Array]'){
       raw.imgs.forEach(function(it){
@@ -731,6 +815,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     if(!imgs.length && str(raw.img).trim()) imgs.push({ src: str(raw.img).trim(), alt: str(raw.imgAlt) });
     out.imgs = imgs;
     out.imgAlt = str(raw.imgAlt);
+    out.holiday = normalizeHoliday(raw.holiday);
     out.hint = str(raw.hint) || POPUP_DEFAULTS.hint;
     out.closeLabel = str(raw.closeLabel) || POPUP_DEFAULTS.closeLabel;
     out.hideToday = raw.hideToday !== false;
@@ -852,11 +937,25 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       }),
       popup: {
         enabled: !!d.popup.enabled,
+        brand: d.popup.brand || POPUP_DEFAULTS.brand,
         badge: d.popup.badge,
         title: d.popup.title,
-        body: d.popup.body.slice(),
+        greeting: d.popup.greeting.slice(),
+        body: d.popup.greeting.slice(), /* 구버전 캐시(index.html) 호환용 사본 */
         imgs: d.popup.imgs.map(function(it){ return { src: it.src, alt: it.alt || '' }; }),
         imgAlt: d.popup.imgAlt,
+        holiday: {
+          enabled: !!d.popup.holiday.enabled,
+          mark: d.popup.holiday.mark,
+          badge: d.popup.holiday.badge,
+          date: d.popup.holiday.date,
+          days: d.popup.holiday.days.map(function(x){ return { num: x.num, label: x.label }; }),
+          reopenEm: d.popup.holiday.reopenEm,
+          reopenRest: d.popup.holiday.reopenRest,
+          note: d.popup.holiday.note,
+          contact: d.popup.holiday.contact,
+          contactSub: d.popup.holiday.contactSub
+        },
         hint: d.popup.hint,
         closeLabel: d.popup.closeLabel,
         hideToday: !!d.popup.hideToday,
@@ -1205,11 +1304,57 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     }
     var body = $('#p-body');
     if(body){
-      body.value = (p.body || []).join('\n');
+      body.value = (p.greeting || []).join('\n');
       body.oninput = function(){
-        p.body = body.value.split(/\r?\n/).map(function(t){ return t.trim(); }).filter(function(t){ return t.length > 0; });
+        p.greeting = body.value.split(/\r?\n/).map(function(t){ return t.trim(); }).filter(function(t){ return t.length > 0; });
+        p.body = p.greeting.slice();
         touch();
       };
+    }
+    var hEn = $('#p-holiday-enabled');
+    if(hEn){
+      hEn.checked = !!p.holiday.enabled;
+      hEn.onchange = function(){ p.holiday.enabled = hEn.checked; touch(); };
+    }
+    var hDate = $('#p-h-date');
+    if(hDate){
+      hDate.value = str(p.holiday.date);
+      hDate.oninput = function(){ p.holiday.date = hDate.value; touch(); };
+    }
+    var hDays = $('#p-h-days');
+    if(hDays){
+      hDays.value = (p.holiday.days || []).map(function(d){ return (str(d.num) + ' ' + str(d.label)).trim(); }).join(', ');
+      hDays.oninput = function(){
+        var list = [];
+        hDays.value.split(/[,，]/).forEach(function(tok){
+          var t = tok.trim();
+          if(!t) return;
+          var parts = t.split(/\s+/);
+          list.push({ num: parts.shift() || '', label: parts.join(' ') });
+        });
+        p.holiday.days = list;
+        touch();
+      };
+    }
+    var hReopen = $('#p-h-reopen');
+    if(hReopen){
+      hReopen.value = str(p.holiday.reopenEm);
+      hReopen.oninput = function(){ p.holiday.reopenEm = hReopen.value; touch(); };
+    }
+    var hNote = $('#p-h-note');
+    if(hNote){
+      hNote.value = str(p.holiday.note);
+      hNote.oninput = function(){ p.holiday.note = hNote.value; touch(); };
+    }
+    var hContact = $('#p-h-contact');
+    if(hContact){
+      hContact.value = str(p.holiday.contact);
+      hContact.oninput = function(){ p.holiday.contact = hContact.value; touch(); };
+    }
+    var hContactSub = $('#p-h-contact-sub');
+    if(hContactSub){
+      hContactSub.value = str(p.holiday.contactSub);
+      hContactSub.oninput = function(){ p.holiday.contactSub = hContactSub.value; touch(); };
     }
     renderPopupImgs();
   }
