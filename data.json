@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T23:07:18.000Z",
+  "updatedAt": "2026-12-28T05:20:00.000Z",
   "store": {
     "heroSub": "대전 서구 정림동 답례떡, 떡케이크, 백일 등 떡전문점",
     "heroPoints": [
@@ -739,61 +739,5 @@
     "hideToday": true,
     "hideTodayLabel": "오늘 하루 보지 않기",
     "storageKey": "hoocake_popup_hide_date"
-  },
-  "gallery": [
-    {
-      "src": "images/menu/g28.jpg",
-      "alt": "후케이크 대전 복주머니 백설기 + 꿀떡 답례세트",
-      "cap": "복주머니 백설기 + 꿀떡 답례세트",
-      "date": ""
-    },
-    {
-      "src": "images/menu/t07.jpg",
-      "alt": "후케이크 대전 꽃증편",
-      "cap": "꽃증편 · 국내산 멥쌀 막걸리 발효",
-      "date": ""
-    },
-    {
-      "src": "images/menu/t05.jpg",
-      "alt": "후케이크 대전 단자 3종",
-      "cap": "단자 3종 (흑미 · 유자 · 흑임자)",
-      "date": ""
-    },
-    {
-      "src": "images/menu/c01.jpg",
-      "alt": "후케이크 대전 앙금플라워 떡케이크",
-      "cap": "앙금플라워 떡케이크 1호",
-      "date": ""
-    },
-    {
-      "src": "images/menu/g26.jpg",
-      "alt": "후케이크 대전 곶감단지",
-      "cap": "곶감단지 7개 세트",
-      "date": ""
-    },
-    {
-      "src": "images/menu/t08.jpg",
-      "alt": "후케이크 대전 오븐 찹쌀약과",
-      "cap": "오븐 찹쌀약과 · 팔각 15개입",
-      "date": ""
-    },
-    {
-      "src": "images/menu/t04.jpg",
-      "alt": "후케이크 대전 우드상자 선물세트",
-      "cap": "우드상자 선물세트 · 이북식 인절미",
-      "date": ""
-    },
-    {
-      "src": "images/menu/c03.jpg",
-      "alt": "후케이크 대전 무지개설기 케이크",
-      "cap": "무지개설기 케이크 · 웃음 가득",
-      "date": ""
-    },
-    {
-      "src": "images/menu/t06.jpg",
-      "alt": "후케이크 대전 색단자 우드상자",
-      "cap": "색단자 우드상자 (16개입)",
-      "date": ""
-    }
-  ]
+  }
 }

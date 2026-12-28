@@ -432,166 +432,6 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .biz-info{ margin-top:14px; display:flex; flex-wrap:wrap; gap:2px 14px; font-size:.76rem; color:var(--foot-mute); letter-spacing:.01em; line-height:1.7; }
 .biz-info span{ white-space:nowrap; }
 .biz-info a{ border-bottom:1px solid var(--foot-mute); }
-/* ---------- 오늘의 후케이크 (인스타 사진 칸 · data.json gallery) ---------- */
-.gallery, .gal-modal{
-  --gal-bg:linear-gradient(180deg,#fffdfa 0%, #fbf6ef 100%);
-  --gal-pill-bg:#ffffff;
-  --gal-pill-line:#ebd3d9;
-  --gal-today-bg:rgba(255,250,242,.94);
-  --gal-photo-bg:#f1ebe4;
-  --gal-ctrl-bg:rgba(255,255,255,.94);
-}
-@media (prefers-color-scheme: dark){
-  .gallery, .gal-modal{
-    --gal-bg:linear-gradient(180deg,#1b1816 0%, #131110 100%);
-    --gal-pill-bg:#1e1b19;
-    --gal-pill-line:#4b3037;
-    --gal-today-bg:rgba(28,25,23,.9);
-    --gal-photo-bg:#252120;
-    --gal-ctrl-bg:rgba(30,27,25,.92);
-  }
-}
-.gallery{
-  padding:clamp(26px,5.5vw,52px) 0 clamp(26px,5.5vw,48px);
-  border-top:1px solid var(--line);
-  background:var(--gal-bg);
-}
-.gal-head{ padding:0 var(--pad); }
-.gal-title-row{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; }
-.gal-title{
-  font-family:var(--font-display); font-weight:700;
-  font-size:clamp(1.6rem,4.6vw,2.1rem); line-height:1.3; letter-spacing:.005em; color:var(--ink);
-}
-.handle-pill{
-  display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:2px 11px 2px 9px;
-  border:1px solid var(--gal-pill-line); border-radius:999px; background:var(--gal-pill-bg); color:var(--rose);
-  font-size:.8rem; font-weight:700; letter-spacing:.005em; line-height:1; white-space:nowrap;
-  box-shadow:0 1px 2px rgba(124,45,62,.06); transition:background-color .2s, border-color .2s;
-}
-.handle-pill svg{ width:14px; height:14px; flex:none; }
-@media (hover:hover){ .handle-pill:hover{ background:var(--rose-soft); border-color:#dfbcc6; } }
-@media (prefers-color-scheme: dark) and (hover:hover){ .handle-pill:hover{ border-color:#6a3f4a; } }
-.gal-sub{ margin-top:7px; font-size:.9rem; line-height:1.6; color:var(--mute); }
-.gal-sub b{ color:var(--rose); font-weight:700; }
-
-/* 3열 정사각 그리드 — 화면 끝까지 꽉 차게(full-bleed), 틈은 3px */
-.gal-grid{
-  margin-top:16px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px;
-}
-.gal-tile{
-  position:relative; display:block; width:100%; aspect-ratio:1 / 1; padding:0; border:0; border-radius:0;
-  background:var(--soft); overflow:hidden; cursor:zoom-in; -webkit-tap-highlight-color:transparent;
-}
-.gal-tile img{
-  position:absolute; inset:0; width:100%; height:100%; max-width:none;
-  object-fit:cover; object-position:center;
-  transition:transform .45s cubic-bezier(.22,.7,.3,1);
-}
-.gal-tile::after{
-  content:""; position:absolute; inset:0; pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(28,25,23,.05);
-}
-@media (hover:hover){ .gal-tile:hover img{ transform:scale(1.05); } }
-.gal-tile:active img{ transform:scale(.985); }
-.gal-tile:focus-visible{ outline-offset:-3px; }
-.gal-today{
-  position:absolute; top:8px; left:8px; z-index:2; padding:2px 8px 3px; border-radius:999px;
-  background:var(--gal-today-bg); color:var(--rose);
-  font-size:.66rem; font-weight:700; letter-spacing:.02em; line-height:1.45;
-  box-shadow:0 2px 8px rgba(28,25,23,.16);
-}
-
-/* 아래 CTA */
-.gal-foot{ padding:clamp(16px,4vw,22px) var(--pad) 0; }
-.gal-cta{
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  width:100%; min-height:56px; padding:0 16px;
-  border:1px solid var(--rose-solid); border-radius:10px;
-  background:linear-gradient(135deg,#91404f 0%, #7c2d3e 58%, #6a2131 100%);
-  color:#fff; font-size:1rem; font-weight:700; letter-spacing:-.01em; text-decoration:none;
-  box-shadow:0 10px 22px rgba(124,45,62,.24), inset 0 1px 0 rgba(255,255,255,.16);
-  transition:filter .2s, transform .1s;
-}
-.gal-cta svg{ width:19px; height:19px; flex:none; }
-.gal-cta .arw{ font-size:.95em; margin-left:1px; }
-@media (hover:hover){ .gal-cta:hover{ filter:brightness(1.08); } }
-.gal-cta:active{ transform:scale(.985); }
-.gal-note{ margin-top:10px; text-align:center; font-size:.78rem; color:var(--mute); letter-spacing:-.005em; }
-
-/* 사진 크게 보기 (라이트박스 · z-index 는 팝업 공지(1000)보다 아래) */
-html.gal-open, html.gal-open body{ overflow:hidden !important; }
-.gal-modal{
-  position:fixed; inset:0; z-index:200;
-  display:flex; align-items:center; justify-content:center;
-  padding:max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
-  background:rgba(24,16,13,.74);
-  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-  opacity:0; visibility:hidden; cursor:pointer;
-  transition:opacity .22s ease, visibility 0s linear .22s;
-  overscroll-behavior:contain; touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-}
-.gal-modal.is-open{ opacity:1; visibility:visible; transition:opacity .22s ease, visibility 0s; }
-.gal-modal-card{
-  position:relative; width:min(100%, 380px); max-height:calc(100dvh - 32px);
-  display:flex; flex-direction:column;
-  background:var(--paper); border-radius:18px; overflow:hidden; cursor:default;
-  box-shadow:0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08);
-  transform:translateY(14px) scale(.97);
-  transition:transform .28s cubic-bezier(.22,.8,.3,1);
-}
-.gal-modal.is-open .gal-modal-card{ transform:translateY(0) scale(1); }
-.gal-modal-photo{ position:relative; background:var(--gal-photo-bg); display:flex; align-items:center; justify-content:center; }
-.gal-modal-photo img{ display:block; width:100%; height:auto; max-height:min(62dvh, 440px); object-fit:contain; background:var(--gal-photo-bg); }
-.gal-modal-count{
-  position:absolute; top:10px; left:10px; z-index:3;
-  padding:3px 9px; border-radius:999px; background:rgba(28,25,23,.58); color:#fff;
-  font-size:.72rem; font-weight:700; letter-spacing:.04em; line-height:1.5; font-variant-numeric:tabular-nums;
-  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
-}
-.gal-close{
-  position:absolute; top:10px; right:10px; z-index:3;
-  width:38px; height:38px; display:grid; place-items:center; padding:0;
-  border:0; border-radius:50%; background:var(--gal-ctrl-bg); color:var(--ink);
-  box-shadow:0 2px 10px rgba(28,25,23,.24); transition:background-color .15s, transform .1s;
-}
-.gal-close svg{ width:16px; height:16px; }
-.gal-close:active{ transform:scale(.94); }
-.gal-nav{
-  position:absolute; top:50%; transform:translateY(-50%); z-index:3;
-  width:36px; height:36px; display:grid; place-items:center; padding:0;
-  border:0; border-radius:50%; background:var(--gal-ctrl-bg); color:var(--ink);
-  box-shadow:0 2px 10px rgba(28,25,23,.24); transition:background-color .15s, transform .1s;
-}
-.gal-nav svg{ width:16px; height:16px; }
-.gal-nav.prev{ left:8px; }
-.gal-nav.next{ right:8px; }
-.gal-nav:active{ transform:translateY(-50%) scale(.94); }
-.gal-modal-body{ padding:14px 18px 15px; }
-.gal-modal-date{
-  display:flex; align-items:center; gap:7px;
-  font-size:.8rem; font-weight:700; color:var(--rose); letter-spacing:.05em; line-height:1.5;
-  font-variant-numeric:tabular-nums;
-}
-.gal-modal-date .today{
-  display:inline-flex; align-items:center; padding:1px 8px 2px; border-radius:999px;
-  background:var(--rose-solid); color:#fff; font-size:.66rem; font-weight:700; letter-spacing:.02em; line-height:1.5;
-}
-.gal-modal-cap{
-  margin-top:6px; font-family:"NanumSquareRound",var(--font-body); font-weight:700;
-  font-size:1.12rem; line-height:1.45; letter-spacing:-.01em; color:var(--ink); word-break:keep-all;
-}
-.gal-modal-foot{
-  margin-top:12px; padding-top:10px; border-top:1px solid var(--line);
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-}
-.gal-modal-brand{ font-family:var(--font-display); font-size:.82rem; font-weight:700; color:var(--ink); letter-spacing:.02em; }
-.gal-modal-brand small{ font-family:var(--font-body); font-weight:600; font-size:.64rem; letter-spacing:.18em; color:var(--mute); margin-left:5px; }
-.gal-modal-ig{ font-size:.76rem; font-weight:600; color:var(--mute); letter-spacing:.01em; }
-@media (prefers-reduced-motion: reduce){
-  .gal-modal, .gal-modal-card, .gal-tile img{ transition:none !important; }
-}
-
 /* ---------- 후케이크 새해 인사 + 휴무 안내 통합 팝업 (data.json popup) ---------- */
 html.hny-open, html.hny-open body{ overflow:hidden !important; }
 .hny-popup{
@@ -905,28 +745,6 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
       <div class="best-grid" id="bestGrid" role="tabpanel" aria-labelledby="best-tab-dap"></div>
     </section>
 
-    <!-- 오늘의 후케이크 (인스타 사진 칸 · data.json gallery) -->
-    <section class="gallery" id="gallery" aria-labelledby="galTitle">
-      <div class="gal-head">
-        <div class="gal-title-row">
-          <h2 class="gal-title" id="galTitle">오늘의 후케이크</h2>
-          <a class="handle-pill" href="https://www.instagram.com/hoocake_nami/" target="_blank" rel="noopener" aria-label="인스타그램 @hoocake_nami 열기" data-goatcounter-click="instagram-gallery-click" data-goatcounter-title="인스타 핸들(오늘의 후케이크)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>@hoocake_nami</a>
-        </div>
-        <p class="gal-sub">그날 만든 <b>따끈한 떡</b> 사진을 바로 모아 보여 드려요</p>
-      </div>
-
-      <div class="gal-grid" id="galGrid" aria-label="오늘의 후케이크 사진"></div>
-
-      <div class="gal-foot">
-        <a class="gal-cta" href="https://www.instagram.com/hoocake_nami/" target="_blank" rel="noopener" data-goatcounter-click="instagram-gallery-click" data-goatcounter-title="인스타에서 더 보기">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
-          <span>인스타 @hoocake_nami 에서 더 보기</span>
-          <span class="arw" aria-hidden="true">→</span>
-        </a>
-        <p class="gal-note">사진을 누르면 크게 볼 수 있어요</p>
-      </div>
-    </section>
-
     <!-- TOC -->
     <section class="toc" id="toc">
       <p class="eyebrow">차례</p>
@@ -1059,33 +877,6 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
   </footer>
 </div>
 
-<!-- 오늘의 후케이크 사진 크게 보기 (라이트박스) -->
-<div class="gal-modal" id="galModal" role="dialog" aria-modal="true" aria-labelledby="galModalCap" aria-describedby="galModalDateRow" aria-hidden="true">
-  <div class="gal-modal-card" role="document">
-    <div class="gal-modal-photo">
-      <img id="galModalImg" alt="">
-      <span class="gal-modal-count" id="galModalCount" aria-hidden="true"></span>
-      <button class="gal-close" id="galClose" type="button" aria-label="닫기">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <button class="gal-nav prev" id="galPrev" type="button" aria-label="이전 사진">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
-      </button>
-      <button class="gal-nav next" id="galNext" type="button" aria-label="다음 사진">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>
-      </button>
-    </div>
-    <div class="gal-modal-body">
-      <p class="gal-modal-date" id="galModalDateRow"><span id="galModalDate"></span><span class="today" id="galModalToday" hidden>오늘</span></p>
-      <p class="gal-modal-cap" id="galModalCap"></p>
-      <div class="gal-modal-foot">
-        <span class="gal-modal-brand">후케이크<small>HOO CAKE</small></span>
-        <span class="gal-modal-ig">@hoocake_nami</span>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
 (function(){
   'use strict';
@@ -1095,7 +886,7 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
      - data.json 이 도착하기 전에도 화면이 바로 그려지도록 같은 내용을 품고 있습니다.
      - 관리자 페이지에서 저장하면 아래 fetch 로 최신 data.json 을 받아 덮어씁니다.
      ============================================================ */
-  var DEFAULT_DATA = {"version":1,"updatedAt":"2026-12-16T12:00:00Z","store":{"heroSub":"대전 서구 정림동 떡집","heroPoints":["주문제작","당일만들어요","굳지않게하는 첨가물 사용 안합니다"],"heroNote":"상시오픈아닙니다 · 방문 전 연락주세요","orderNote":"안내 외 원하시는 구성은 문의주세요","storeAddr":"대전 서구 정림동로 13 1층","storeSub":"정림동 주민센터 맞은편 CU편의점 앞 1층","storeNotice":"주문제작 · 상시오픈아닙니다 · 방문 전 연락주세요","storeHours":[["월 ~ 금","09:00 - 18:00"],["토","09:00 - 16:00"],["일","09:00 - 14:00"]]},"heroImg":"","sections":[{"id":"baek","tag":"백일 · 첫돌","title":"백일 · 첫돌 상차림","what":"상차림떡","priceLabel":"상차림 · 선물구성 가격안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584","img":""},{"id":"dap","tag":"답례","title":"답례떡","what":"답례떡","priceLabel":"답례품 가격 안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693640535","img":""},{"id":"sg","tag":"상견례 · 이바지","title":"상견례선물","what":"상견례선물","priceLabel":"상차림 · 선물구성 가격안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584","img":""},{"id":"cake","tag":"생신 · 환갑 · 칠순","title":"떡케이크","what":"떡케이크","priceLabel":"케이크 가격 안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693689058","img":""},{"id":"gift","tag":"명절 · 선물","title":"우드상자 선물세트","what":"우드상자 선물세트","priceLabel":"상차림 · 선물구성 가격안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584","img":""},{"id":"event","tag":"행사 · 개업","title":"행사케이크","what":"행사케이크","priceLabel":"행사케이크 안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262146433","img":""}],"menu":[{"id":"t01","sec":"baek","name":"상차림떡","price":"90,000원","badge":"세트 2·3·4","desc":"세트 2 (9구 조각설기 + 오색송편 + 수수팥떡)\n세트 3 (16구 조각설기 + 오색송편 + 수수팥떡)\n세트 4 (25구 조각설기 + 오색송편 + 수수팥떡)\n수수팥떡 → 인절미 변경 가능","hidden":false,"img":"images/menu/t01.jpg","linkLabel":"","linkUrl":"","kw":"백일 돌 첫돌 상차림 생신 환갑 칠순 팔순 오색송편 수수팥떡 인절미 상차림떡"},{"id":"g01","sec":"dap","name":"2구/3구/4구/6구 답례떡","price":"4,500원~","badge":"최소 18개","desc":"2구 (설기+선택1) 4,500원\n3구 (설기+선택2) 6,200원\n4구 (설기+선택3) 7,700원\n6구 (설기+선택4) 9,900원\n100세트 이상 구매 시 개당 200원 할인 (네이버결제 제외)\n리본 +200원 · 4구 보자기 +3,000원 · 무지개설기 +500원","hidden":false,"img":"images/menu/g01.jpg","linkLabel":"","linkUrl":"","kw":"답례 돌 백일 첫돌 결혼 개업 명절 리본 보자기 무지개설기 답례품"},{"id":"g02","sec":"dap","name":"백설기 반말 4kg (36조각)","price":"56,000원~","badge":"4kg · 36조각","desc":"백설기 56,000원 / 꿀설기 61,000원 / 무지개설기 66,000원\n百 · 첫돌 · 스마일 · 카네이션 · 하트 선택","hidden":false,"img":"images/menu/g02.jpg","linkLabel":"","linkUrl":"","kw":"백설기 반말 백일 돌 첫돌 스마일 카네이션 하트 꿀설기 무지개설기"},{"id":"g27","sec":"dap","name":"복주머니 백설기","price":"56,000원","badge":"반말(4kg) · 36조각","desc":"","hidden":false,"img":"images/menu/g27.jpg","linkLabel":"","linkUrl":"","kw":"복주머니 백설기 새해 신정 설날 명절 답례 반말 4kg 36조각"},{"id":"g28","sec":"dap","name":"복주머니 백설기 + 꿀떡","price":"5,500원","badge":"최소수량 30개","desc":"","hidden":false,"img":"images/menu/g28.jpg","linkLabel":"","linkUrl":"","kw":"복주머니 백설기 꿀떡 새해 신정 설날 명절 답례"},{"id":"g29","sec":"dap","name":"복주머니 백설기 + 복주머니 바람떡","price":"6,000원","badge":"최소수량 30개","desc":"","hidden":false,"img":"images/menu/g29.jpg","linkLabel":"","linkUrl":"","kw":"복주머니 백설기 복주머니 바람떡 새해 신정 설날 명절 답례"},{"id":"g05","sec":"dap","name":"설기 + 꿀떡 답례","price":"6,000원","badge":"최소 25개","desc":"꿀설기 6,500원","hidden":false,"img":"images/menu/g05.jpg","linkLabel":"","linkUrl":"","kw":"답례 설기 꿀떡"},{"id":"g06","sec":"dap","name":"설기 + 바람떡 + 꿀떡 답례","price":"7,000원","badge":"최소 50개","desc":"꿀설기 7,500원","hidden":false,"img":"images/menu/g06.jpg","linkLabel":"","linkUrl":"","kw":"답례 설기 바람떡 꿀떡"},{"id":"g07","sec":"dap","name":"과일 5종 + 꿀떡(9개) 답례","price":"6,000원~","badge":"최소 30개","desc":"과일 5종 + 꿀떡(9개) 6,000원\n+ 바람떡 2개 8,500원\n스티커 서비스","hidden":false,"img":"images/menu/g07.jpg","linkLabel":"","linkUrl":"","kw":"답례 과일 꿀떡 바람떡 스티커"},{"id":"g08","sec":"dap","name":"토끼바람떡(2) + 꿀떡(13)","price":"6,000원","badge":"최소 20개","desc":"토끼바람떡 2개 + 꿀떡 13개","hidden":false,"img":"images/menu/g08.jpg","linkLabel":"","linkUrl":"","kw":"답례 토끼 바람떡 꿀떡"},{"id":"g09","sec":"dap","name":"꿀떡(9) + 단호박 카스테라인절미(100g)","price":"5,700원","badge":"최소 30개","desc":"","hidden":false,"img":"images/menu/g09.jpg","linkLabel":"","linkUrl":"","kw":"답례 꿀떡 단호박 카스테라 인절미"},{"id":"g10","sec":"dap","name":"컵 꿀떡","price":"3,500원~","badge":"최소 20개~","desc":"소(15알) 3,500원 · 최소 25개\n대(24알) 4,500원 · 최소 20개\n꿀떡 20알 + 토끼바람떡 1 5,000원 · 최소 20개\n꿀떡 4kg 60,000원","hidden":false,"img":"images/menu/g10.jpg","linkLabel":"","linkUrl":"","kw":"답례 컵 꿀떡 토끼바람떡"},{"id":"g11","sec":"dap","name":"이북식인절미 (동부·녹두·흑임자 3맛)","price":"5,900원","badge":"최소 20개","desc":"동부 · 녹두 · 흑임자 3가지 맛","hidden":false,"img":"images/menu/g11.jpg","linkLabel":"","linkUrl":"","kw":"답례 이북식 인절미 동부 녹두 흑임자"},{"id":"g12","sec":"dap","name":"영양찰떡(2) + 단호박 카스테라인절미(100g)","price":"5,900원","badge":"최소 20개","desc":"","hidden":false,"img":"images/menu/g12.jpg","linkLabel":"","linkUrl":"","kw":"답례 영양찰떡 단호박 카스테라 인절미"},{"id":"g13","sec":"dap","name":"모양 바람떡 (장식 1)","price":"3,500원~","badge":"최소 15~20개","desc":"2구 3,500원 / 3구 4,500원\n반달 3구 3,500원 · 최소 20개\n복주머니 · 토끼 · 곰돌이 5구 7,500원 · 최소 15개\n무지개 바람떡 5구 5,500원 / 7구 7,500원 · 최소 15개\n카네이션 2구 3,500원 / 3구 4,500원 / 5구 7,500원","hidden":false,"img":"images/menu/g13.jpg","linkLabel":"","linkUrl":"","kw":"답례 모양 바람떡 반달 복주머니 토끼 곰돌이 무지개 카네이션"},{"id":"g14","sec":"dap","name":"바람떡 반말 5kg","price":"100,000원~","badge":"5kg","desc":"반달 100,000원 (140개 내외)\n토끼 115,000원 (130개 내외)","hidden":false,"img":"images/menu/g14.jpg","linkLabel":"","linkUrl":"","kw":"답례 바람떡 반말 반달 토끼"},{"id":"g15","sec":"dap","name":"구움찰떡 (찰빵)","price":"1,900원~","badge":"최소 20~30개","desc":"1구 1,900원 · 30개~\n2구 3,500원 · 20개~\n4구 6,800원 · 20개~\n구움찰떡 2구 + 인절미 100g 6,200원 · 20개~","hidden":false,"img":"images/menu/g15.jpg","linkLabel":"","linkUrl":"","kw":"답례 구움찰떡 찰빵 인절미"},{"id":"g16","sec":"dap","name":"4종 떡 박스 (220×220mm)","price":"22,000원","badge":"최소 10개","desc":"규격 220×220mm · 4종 구성","hidden":false,"img":"images/menu/g16.jpg","linkLabel":"","linkUrl":"","kw":"답례 떡 박스 4종 선물"},{"id":"g17","sec":"dap","name":"수박설기","price":"20,000원~","badge":"최소 2판","desc":"한판(8개) 20,000원 · 최소 2판\n수박설기 1 + 음료 + 가방 세트 3,500원 · 16개~ (8개 단위)","hidden":false,"img":"images/menu/g17.jpg","linkLabel":"","linkUrl":"","kw":"수박설기 여름 과일 설기 답례"},{"id":"g18","sec":"dap","name":"캔 인절미 (단호박 카스테라 200g+)","price":"5,000원","badge":"최소 15개","desc":"단호박 카스테라 200g 이상","hidden":false,"img":"images/menu/g18.jpg","linkLabel":"","linkUrl":"","kw":"답례 캔 인절미 단호박 카스테라"},{"id":"g19","sec":"dap","name":"오란다 답례","price":"6,200원~","badge":"구성 선택","desc":"오란다 4개 6,200원\n오란다 3개 + 수제식혜 7,900원\n수제식혜 250ml 3,000원","hidden":false,"img":"images/menu/g19.jpg","linkLabel":"","linkUrl":"","kw":"답례 오란다 식혜"},{"id":"g20","sec":"dap","name":"시루떡 답례","price":"4,900원~","badge":"최소 20세트","desc":"호두꿀(3입) 4,900원\n완두배기(4입) 4,900원\n반말 5kg 85,000원","hidden":false,"img":"images/menu/g20.jpg","linkLabel":"","linkUrl":"","kw":"답례 시루떡 호두꿀 완두배기"},{"id":"g21","sec":"dap","name":"팔각답례떡","price":"19,000원","badge":"최소 9개","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/g21.jpg","linkLabel":"","linkUrl":"","kw":"답례 팔각 답례떡 보자기"},{"id":"g22","sec":"dap","name":"미니팔각답례떡","price":"12,000원","badge":"최소 18개","desc":"","hidden":false,"img":"images/menu/g22.jpg","linkLabel":"","linkUrl":"","kw":"답례 미니 팔각 답례떡"},{"id":"g23","sec":"dap","name":"미니하트설기 답례","price":"3,000원~","badge":"최소 20세트","desc":"단품(하트 8개) 3,000원\n음료 세트 4,200원","hidden":false,"img":"images/menu/g23.jpg","linkLabel":"","linkUrl":"","kw":"답례 미니 하트 설기"},{"id":"g24","sec":"dap","name":"쁘띠설기 (백설기·장미)","price":"3,500원","badge":"최소 20개","desc":"창/투명박스 1~6구 추가 가능","hidden":false,"img":"images/menu/g24.jpg","linkLabel":"","linkUrl":"","kw":"답례 쁘띠설기 장미 백설기"},{"id":"g25","sec":"dap","name":"앙금플라워쿠키 (18cm)","price":"43,000원","badge":"18cm","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/g25.jpg","linkLabel":"","linkUrl":"","kw":"답례 앙금플라워 쿠키 보자기"},{"id":"g26","sec":"dap","name":"곶감단지 (7개 세트)","price":"42,000원","badge":"7개 세트","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/g26.jpg","linkLabel":"","linkUrl":"","kw":"답례 곶감단지 곶감 선물 보자기"},{"id":"t09","sec":"sg","name":"상견례 선물","price":"27,000원~","badge":"상견례","desc":"9구 백설기 27,000원 (꿀 +3,000원)\n오색송편 32,000원\n인절미 32,000원\n보자기 · 노리개 · 메시지카드 +5,000원","hidden":false,"img":"images/menu/t09.jpg","linkLabel":"","linkUrl":"","kw":"상견례 결혼 선물 백설기 오색송편 인절미 보자기 노리개 메시지카드 이바지"},{"id":"t02","sec":"sg","name":"바람떡 팔각포장","price":"18,000원","badge":"단독 2개~","desc":"기본 반달 13 · 모양 11 · 카네이션 10 — 18,000원\n꽃바람떡 22,000원","hidden":false,"img":"images/menu/t02.jpg","linkLabel":"","linkUrl":"","kw":"바람떡 팔각포장 꽃바람떡 반달 카네이션 선물 상차림"},{"id":"t03","sec":"sg","name":"반반인절미 (단호박카스테라·흑임자)","price":"35,000원","badge":"반반 구성","desc":"단호박 카스테라 · 흑임자 반반","hidden":false,"img":"images/menu/t03.jpg","linkLabel":"","linkUrl":"","kw":"인절미 반반 단호박 카스테라 흑임자 선물"},{"id":"t05","sec":"sg","name":"단자 3종 (흑미·유자·흑임자)","price":"27,000원~","badge":"팔각 10개~","desc":"팔각 10개 27,000원\n정사각 16개 45,500원\n소직사각 18개 51,000원\n대직사각 24개 66,800원","hidden":false,"img":"images/menu/t05.jpg","linkLabel":"","linkUrl":"","kw":"단자 흑미 유자 흑임자 선물 상차림"},{"id":"t07","sec":"sg","name":"꽃증편 (국내산 멥쌀 + 막걸리 발효)","price":"24,000원~","badge":"팔각 9개 · 우드 12개","desc":"팔각 9개 24,000원\n우드 12개 36,000원\n보자기 +5,000원","hidden":false,"img":"images/menu/t07.jpg","linkLabel":"","linkUrl":"","kw":"꽃증편 증편 막걸리 선물 상차림"},{"id":"t08","sec":"sg","name":"오븐 찹쌀약과 (팔각 15개입)","price":"38,000원","badge":"팔각 15개입","desc":"","hidden":false,"img":"images/menu/t08.jpg","linkLabel":"","linkUrl":"","kw":"오븐 찹쌀약과 약과 선물 상차림"},{"id":"c01","sec":"cake","name":"앙금플라워 떡케이크","price":"55,000원~","badge":"1호","desc":"1호 55,000원~\n2호 · 3호 · 2단 · 숫자케이크 상담\n리스형 +10,000원\n1호 돔형 +15,000원","hidden":false,"img":"images/menu/c01.jpg","linkLabel":"","linkUrl":"","kw":"앙금플라워 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌 숫자케이크 2단"},{"id":"c02","sec":"cake","name":"보자기 떡케이크","price":"75,000원~","badge":"1호","desc":"1호 75,000원\n2호 95,000원\n3호 115,000원\n설기 시트 변경 +5,000원","hidden":false,"img":"images/menu/c02.jpg","linkLabel":"","linkUrl":"","kw":"보자기 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌"},{"id":"c03","sec":"cake","name":"무지개설기 케이크","price":"40,000원~","badge":"1호","desc":"1호 40,000원\n2호 60,000원\n3호 80,000원","hidden":false,"img":"images/menu/c03.jpg","linkLabel":"","linkUrl":"","kw":"무지개설기 케이크 돌 백일 첫돌 생일"},{"id":"c04","sec":"cake","name":"설기 3단 케이크 (반말 4kg · 36조각)","price":"76,000원~","badge":"4kg · 36조각","desc":"백설기 76,000원\n꿀설기 81,000원\n무지개설기 86,000원","hidden":false,"img":"images/menu/c04.jpg","linkLabel":"","linkUrl":"","kw":"설기 3단 케이크 반말 백설기 꿀설기 무지개설기 행사 돌 백일"},{"id":"c05","sec":"cake","name":"감사패(감사장) 케이크","price":"케이크 가격 + 15,000원","badge":"감사패","desc":"케이크 크기별 가격 + 15,000원","hidden":false,"img":"images/menu/c05.jpg","linkLabel":"","linkUrl":"","kw":"감사패 감사장 케이크"},{"id":"c06","sec":"cake","name":"컵설기","price":"10,000원","badge":"최소 6개","desc":"개당 10,000원\n1~4구 소포장 별도","hidden":false,"img":"images/menu/c06.jpg","linkLabel":"","linkUrl":"","kw":"컵설기 돌 백일 첫돌 답례"},{"id":"c07","sec":"cake","name":"영양찰떡 케이크 (5kg)","price":"100,000원","badge":"5kg","desc":"장식 · 토퍼 포함\n남는 떡 별도 포장","hidden":false,"img":"images/menu/c07.jpg","linkLabel":"","linkUrl":"","kw":"영양찰떡 케이크 토퍼"},{"id":"c08","sec":"cake","name":"꽃송편·바람떡·미니하트 케이크","price":"45,000원~","badge":"1호","desc":"1호 45,000원\n2호 65,000원\n3호 85,000원\n바람떡 케이크는 1 · 2호","hidden":false,"img":"images/menu/c08.jpg","linkLabel":"","linkUrl":"","kw":"꽃송편 바람떡 미니하트 케이크 송편"},{"id":"t04","sec":"gift","name":"우드상자 선물세트","price":"45,000원~","badge":"우드상자","desc":"이북식인절미 21개입 45,000원\n영양찰떡 20개입 55,000원\n5kg 일반상자 95,000원","hidden":false,"img":"images/menu/t04.jpg","linkLabel":"","linkUrl":"","kw":"우드상자 선물세트 이북식인절미 영양찰떡 상견례 명절"},{"id":"t06","sec":"gift","name":"색단자 우드상자 (16개입)","price":"69,500원","badge":"16개입","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/t06.jpg","linkLabel":"","linkUrl":"","kw":"색단자 우드상자 선물 보자기 명절"},{"id":"e01","sec":"event","name":"대형 행사케이크 (시트 + 레터링/양각/식용프린트)","price":"200,000원~","badge":"28×28cm~","desc":"28×28cm 200,000원 (꽃 +30,000원)\n40×40cm 300,000원 (꽃 +5,000원)\n28×56cm 450,000원 (꽃 +100,000원)\n40×80cm 500,000원 (꽃 +150,000원)","hidden":false,"img":"images/menu/e01.jpg","linkLabel":"","linkUrl":"","kw":"대형 행사케이크 기업 단체 개업 레터링 양각 식용프린트 시트"},{"id":"e02","sec":"event","name":"백설기 반말 (36조각)","price":"56,000원","badge":"36조각","desc":"꿀 +5,000원\n스티커 작업 +10,000원","hidden":false,"img":"images/menu/e02.jpg","linkLabel":"","linkUrl":"","kw":"행사 백설기 반말 스티커"}],"popup":{"enabled":true,"brand":"HOO CAKE","badge":"2027 새해 인사","title":"새해 복 많이 받으세요","greeting":["2026년 한 해 감사했습니다.","2027년에도 정성껏 빚은 떡으로 함께할게요!"],"body":["2026년 한 해 감사했습니다.","2027년에도 정성껏 빚은 떡으로 함께할게요!"],"imgs":[{"src":"images/menu/t07.jpg","alt":"꽃증편"},{"src":"images/menu/t05.jpg","alt":"단자 3종 (흑미·유자·흑임자)"}],"imgAlt":"알찬 팔각 세트 - 꽃증편과 단자 3종","holiday":{"enabled":true,"mark":"休","badge":"1월 휴무 안내","date":"1월 8일(금) ~ 1월 10일(일)","days":[{"num":"8","label":"금요일"},{"num":"9","label":"토요일"},{"num":"10","label":"일요일"}],"reopenEm":"1월 11일(월)","reopenRest":"부터 정상 영업합니다","note":"휴무 중 문자·카톡 상담은 확인하는 대로 답변드려요","contact":"010-6404-6815","contactSub":"카카오톡 후케이크"},"hint":"화면을 누르시면 바로 닫혀요","closeLabel":"닫기","hideToday":true,"hideTodayLabel":"오늘 하루 보지 않기","storageKey":"hoocake_popup_hide_date"},"gallery":[{"src":"images/menu/g28.jpg","alt":"후케이크 대전 복주머니 백설기 + 꿀떡 답례세트","cap":"복주머니 백설기 + 꿀떡 답례세트","date":""},{"src":"images/menu/t07.jpg","alt":"후케이크 대전 꽃증편","cap":"꽃증편 · 국내산 멥쌀 막걸리 발효","date":""},{"src":"images/menu/t05.jpg","alt":"후케이크 대전 단자 3종","cap":"단자 3종 (흑미 · 유자 · 흑임자)","date":""},{"src":"images/menu/c01.jpg","alt":"후케이크 대전 앙금플라워 떡케이크","cap":"앙금플라워 떡케이크 1호","date":""},{"src":"images/menu/g26.jpg","alt":"후케이크 대전 곶감단지","cap":"곶감단지 7개 세트","date":""},{"src":"images/menu/t08.jpg","alt":"후케이크 대전 오븐 찹쌀약과","cap":"오븐 찹쌀약과 · 팔각 15개입","date":""},{"src":"images/menu/t04.jpg","alt":"후케이크 대전 우드상자 선물세트","cap":"우드상자 선물세트 · 이북식 인절미","date":""},{"src":"images/menu/c03.jpg","alt":"후케이크 대전 무지개설기 케이크","cap":"무지개설기 케이크 · 웃음 가득","date":""},{"src":"images/menu/t06.jpg","alt":"후케이크 대전 색단자 우드상자","cap":"색단자 우드상자 (16개입)","date":""}]};
+  var DEFAULT_DATA = {"version":1,"updatedAt":"2026-12-16T12:00:00Z","store":{"heroSub":"대전 서구 정림동 떡집","heroPoints":["주문제작","당일만들어요","굳지않게하는 첨가물 사용 안합니다"],"heroNote":"상시오픈아닙니다 · 방문 전 연락주세요","orderNote":"안내 외 원하시는 구성은 문의주세요","storeAddr":"대전 서구 정림동로 13 1층","storeSub":"정림동 주민센터 맞은편 CU편의점 앞 1층","storeNotice":"주문제작 · 상시오픈아닙니다 · 방문 전 연락주세요","storeHours":[["월 ~ 금","09:00 - 18:00"],["토","09:00 - 16:00"],["일","09:00 - 14:00"]]},"heroImg":"","sections":[{"id":"baek","tag":"백일 · 첫돌","title":"백일 · 첫돌 상차림","what":"상차림떡","priceLabel":"상차림 · 선물구성 가격안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584","img":""},{"id":"dap","tag":"답례","title":"답례떡","what":"답례떡","priceLabel":"답례품 가격 안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693640535","img":""},{"id":"sg","tag":"상견례 · 이바지","title":"상견례선물","what":"상견례선물","priceLabel":"상차림 · 선물구성 가격안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584","img":""},{"id":"cake","tag":"생신 · 환갑 · 칠순","title":"떡케이크","what":"떡케이크","priceLabel":"케이크 가격 안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693689058","img":""},{"id":"gift","tag":"명절 · 선물","title":"우드상자 선물세트","what":"우드상자 선물세트","priceLabel":"상차림 · 선물구성 가격안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584","img":""},{"id":"event","tag":"행사 · 개업","title":"행사케이크","what":"행사케이크","priceLabel":"행사케이크 안내","priceUrl":"https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262146433","img":""}],"menu":[{"id":"t01","sec":"baek","name":"상차림떡","price":"90,000원","badge":"세트 2·3·4","desc":"세트 2 (9구 조각설기 + 오색송편 + 수수팥떡)\n세트 3 (16구 조각설기 + 오색송편 + 수수팥떡)\n세트 4 (25구 조각설기 + 오색송편 + 수수팥떡)\n수수팥떡 → 인절미 변경 가능","hidden":false,"img":"images/menu/t01.jpg","linkLabel":"","linkUrl":"","kw":"백일 돌 첫돌 상차림 생신 환갑 칠순 팔순 오색송편 수수팥떡 인절미 상차림떡"},{"id":"g01","sec":"dap","name":"2구/3구/4구/6구 답례떡","price":"4,500원~","badge":"최소 18개","desc":"2구 (설기+선택1) 4,500원\n3구 (설기+선택2) 6,200원\n4구 (설기+선택3) 7,700원\n6구 (설기+선택4) 9,900원\n100세트 이상 구매 시 개당 200원 할인 (네이버결제 제외)\n리본 +200원 · 4구 보자기 +3,000원 · 무지개설기 +500원","hidden":false,"img":"images/menu/g01.jpg","linkLabel":"","linkUrl":"","kw":"답례 돌 백일 첫돌 결혼 개업 명절 리본 보자기 무지개설기 답례품"},{"id":"g02","sec":"dap","name":"백설기 반말 4kg (36조각)","price":"56,000원~","badge":"4kg · 36조각","desc":"백설기 56,000원 / 꿀설기 61,000원 / 무지개설기 66,000원\n百 · 첫돌 · 스마일 · 카네이션 · 하트 선택","hidden":false,"img":"images/menu/g02.jpg","linkLabel":"","linkUrl":"","kw":"백설기 반말 백일 돌 첫돌 스마일 카네이션 하트 꿀설기 무지개설기"},{"id":"g27","sec":"dap","name":"복주머니 백설기","price":"56,000원","badge":"반말(4kg) · 36조각","desc":"","hidden":false,"img":"images/menu/g27.jpg","linkLabel":"","linkUrl":"","kw":"복주머니 백설기 새해 신정 설날 명절 답례 반말 4kg 36조각"},{"id":"g28","sec":"dap","name":"복주머니 백설기 + 꿀떡","price":"5,500원","badge":"최소수량 30개","desc":"","hidden":false,"img":"images/menu/g28.jpg","linkLabel":"","linkUrl":"","kw":"복주머니 백설기 꿀떡 새해 신정 설날 명절 답례"},{"id":"g29","sec":"dap","name":"복주머니 백설기 + 복주머니 바람떡","price":"6,000원","badge":"최소수량 30개","desc":"","hidden":false,"img":"images/menu/g29.jpg","linkLabel":"","linkUrl":"","kw":"복주머니 백설기 복주머니 바람떡 새해 신정 설날 명절 답례"},{"id":"g05","sec":"dap","name":"설기 + 꿀떡 답례","price":"6,000원","badge":"최소 25개","desc":"꿀설기 6,500원","hidden":false,"img":"images/menu/g05.jpg","linkLabel":"","linkUrl":"","kw":"답례 설기 꿀떡"},{"id":"g06","sec":"dap","name":"설기 + 바람떡 + 꿀떡 답례","price":"7,000원","badge":"최소 50개","desc":"꿀설기 7,500원","hidden":false,"img":"images/menu/g06.jpg","linkLabel":"","linkUrl":"","kw":"답례 설기 바람떡 꿀떡"},{"id":"g07","sec":"dap","name":"과일 5종 + 꿀떡(9개) 답례","price":"6,000원~","badge":"최소 30개","desc":"과일 5종 + 꿀떡(9개) 6,000원\n+ 바람떡 2개 8,500원\n스티커 서비스","hidden":false,"img":"images/menu/g07.jpg","linkLabel":"","linkUrl":"","kw":"답례 과일 꿀떡 바람떡 스티커"},{"id":"g08","sec":"dap","name":"토끼바람떡(2) + 꿀떡(13)","price":"6,000원","badge":"최소 20개","desc":"토끼바람떡 2개 + 꿀떡 13개","hidden":false,"img":"images/menu/g08.jpg","linkLabel":"","linkUrl":"","kw":"답례 토끼 바람떡 꿀떡"},{"id":"g09","sec":"dap","name":"꿀떡(9) + 단호박 카스테라인절미(100g)","price":"5,700원","badge":"최소 30개","desc":"","hidden":false,"img":"images/menu/g09.jpg","linkLabel":"","linkUrl":"","kw":"답례 꿀떡 단호박 카스테라 인절미"},{"id":"g10","sec":"dap","name":"컵 꿀떡","price":"3,500원~","badge":"최소 20개~","desc":"소(15알) 3,500원 · 최소 25개\n대(24알) 4,500원 · 최소 20개\n꿀떡 20알 + 토끼바람떡 1 5,000원 · 최소 20개\n꿀떡 4kg 60,000원","hidden":false,"img":"images/menu/g10.jpg","linkLabel":"","linkUrl":"","kw":"답례 컵 꿀떡 토끼바람떡"},{"id":"g11","sec":"dap","name":"이북식인절미 (동부·녹두·흑임자 3맛)","price":"5,900원","badge":"최소 20개","desc":"동부 · 녹두 · 흑임자 3가지 맛","hidden":false,"img":"images/menu/g11.jpg","linkLabel":"","linkUrl":"","kw":"답례 이북식 인절미 동부 녹두 흑임자"},{"id":"g12","sec":"dap","name":"영양찰떡(2) + 단호박 카스테라인절미(100g)","price":"5,900원","badge":"최소 20개","desc":"","hidden":false,"img":"images/menu/g12.jpg","linkLabel":"","linkUrl":"","kw":"답례 영양찰떡 단호박 카스테라 인절미"},{"id":"g13","sec":"dap","name":"모양 바람떡 (장식 1)","price":"3,500원~","badge":"최소 15~20개","desc":"2구 3,500원 / 3구 4,500원\n반달 3구 3,500원 · 최소 20개\n복주머니 · 토끼 · 곰돌이 5구 7,500원 · 최소 15개\n무지개 바람떡 5구 5,500원 / 7구 7,500원 · 최소 15개\n카네이션 2구 3,500원 / 3구 4,500원 / 5구 7,500원","hidden":false,"img":"images/menu/g13.jpg","linkLabel":"","linkUrl":"","kw":"답례 모양 바람떡 반달 복주머니 토끼 곰돌이 무지개 카네이션"},{"id":"g14","sec":"dap","name":"바람떡 반말 5kg","price":"100,000원~","badge":"5kg","desc":"반달 100,000원 (140개 내외)\n토끼 115,000원 (130개 내외)","hidden":false,"img":"images/menu/g14.jpg","linkLabel":"","linkUrl":"","kw":"답례 바람떡 반말 반달 토끼"},{"id":"g15","sec":"dap","name":"구움찰떡 (찰빵)","price":"1,900원~","badge":"최소 20~30개","desc":"1구 1,900원 · 30개~\n2구 3,500원 · 20개~\n4구 6,800원 · 20개~\n구움찰떡 2구 + 인절미 100g 6,200원 · 20개~","hidden":false,"img":"images/menu/g15.jpg","linkLabel":"","linkUrl":"","kw":"답례 구움찰떡 찰빵 인절미"},{"id":"g16","sec":"dap","name":"4종 떡 박스 (220×220mm)","price":"22,000원","badge":"최소 10개","desc":"규격 220×220mm · 4종 구성","hidden":false,"img":"images/menu/g16.jpg","linkLabel":"","linkUrl":"","kw":"답례 떡 박스 4종 선물"},{"id":"g17","sec":"dap","name":"수박설기","price":"20,000원~","badge":"최소 2판","desc":"한판(8개) 20,000원 · 최소 2판\n수박설기 1 + 음료 + 가방 세트 3,500원 · 16개~ (8개 단위)","hidden":false,"img":"images/menu/g17.jpg","linkLabel":"","linkUrl":"","kw":"수박설기 여름 과일 설기 답례"},{"id":"g18","sec":"dap","name":"캔 인절미 (단호박 카스테라 200g+)","price":"5,000원","badge":"최소 15개","desc":"단호박 카스테라 200g 이상","hidden":false,"img":"images/menu/g18.jpg","linkLabel":"","linkUrl":"","kw":"답례 캔 인절미 단호박 카스테라"},{"id":"g19","sec":"dap","name":"오란다 답례","price":"6,200원~","badge":"구성 선택","desc":"오란다 4개 6,200원\n오란다 3개 + 수제식혜 7,900원\n수제식혜 250ml 3,000원","hidden":false,"img":"images/menu/g19.jpg","linkLabel":"","linkUrl":"","kw":"답례 오란다 식혜"},{"id":"g20","sec":"dap","name":"시루떡 답례","price":"4,900원~","badge":"최소 20세트","desc":"호두꿀(3입) 4,900원\n완두배기(4입) 4,900원\n반말 5kg 85,000원","hidden":false,"img":"images/menu/g20.jpg","linkLabel":"","linkUrl":"","kw":"답례 시루떡 호두꿀 완두배기"},{"id":"g21","sec":"dap","name":"팔각답례떡","price":"19,000원","badge":"최소 9개","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/g21.jpg","linkLabel":"","linkUrl":"","kw":"답례 팔각 답례떡 보자기"},{"id":"g22","sec":"dap","name":"미니팔각답례떡","price":"12,000원","badge":"최소 18개","desc":"","hidden":false,"img":"images/menu/g22.jpg","linkLabel":"","linkUrl":"","kw":"답례 미니 팔각 답례떡"},{"id":"g23","sec":"dap","name":"미니하트설기 답례","price":"3,000원~","badge":"최소 20세트","desc":"단품(하트 8개) 3,000원\n음료 세트 4,200원","hidden":false,"img":"images/menu/g23.jpg","linkLabel":"","linkUrl":"","kw":"답례 미니 하트 설기"},{"id":"g24","sec":"dap","name":"쁘띠설기 (백설기·장미)","price":"3,500원","badge":"최소 20개","desc":"창/투명박스 1~6구 추가 가능","hidden":false,"img":"images/menu/g24.jpg","linkLabel":"","linkUrl":"","kw":"답례 쁘띠설기 장미 백설기"},{"id":"g25","sec":"dap","name":"앙금플라워쿠키 (18cm)","price":"43,000원","badge":"18cm","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/g25.jpg","linkLabel":"","linkUrl":"","kw":"답례 앙금플라워 쿠키 보자기"},{"id":"g26","sec":"dap","name":"곶감단지 (7개 세트)","price":"42,000원","badge":"7개 세트","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/g26.jpg","linkLabel":"","linkUrl":"","kw":"답례 곶감단지 곶감 선물 보자기"},{"id":"t09","sec":"sg","name":"상견례 선물","price":"27,000원~","badge":"상견례","desc":"9구 백설기 27,000원 (꿀 +3,000원)\n오색송편 32,000원\n인절미 32,000원\n보자기 · 노리개 · 메시지카드 +5,000원","hidden":false,"img":"images/menu/t09.jpg","linkLabel":"","linkUrl":"","kw":"상견례 결혼 선물 백설기 오색송편 인절미 보자기 노리개 메시지카드 이바지"},{"id":"t02","sec":"sg","name":"바람떡 팔각포장","price":"18,000원","badge":"단독 2개~","desc":"기본 반달 13 · 모양 11 · 카네이션 10 — 18,000원\n꽃바람떡 22,000원","hidden":false,"img":"images/menu/t02.jpg","linkLabel":"","linkUrl":"","kw":"바람떡 팔각포장 꽃바람떡 반달 카네이션 선물 상차림"},{"id":"t03","sec":"sg","name":"반반인절미 (단호박카스테라·흑임자)","price":"35,000원","badge":"반반 구성","desc":"단호박 카스테라 · 흑임자 반반","hidden":false,"img":"images/menu/t03.jpg","linkLabel":"","linkUrl":"","kw":"인절미 반반 단호박 카스테라 흑임자 선물"},{"id":"t05","sec":"sg","name":"단자 3종 (흑미·유자·흑임자)","price":"27,000원~","badge":"팔각 10개~","desc":"팔각 10개 27,000원\n정사각 16개 45,500원\n소직사각 18개 51,000원\n대직사각 24개 66,800원","hidden":false,"img":"images/menu/t05.jpg","linkLabel":"","linkUrl":"","kw":"단자 흑미 유자 흑임자 선물 상차림"},{"id":"t07","sec":"sg","name":"꽃증편 (국내산 멥쌀 + 막걸리 발효)","price":"24,000원~","badge":"팔각 9개 · 우드 12개","desc":"팔각 9개 24,000원\n우드 12개 36,000원\n보자기 +5,000원","hidden":false,"img":"images/menu/t07.jpg","linkLabel":"","linkUrl":"","kw":"꽃증편 증편 막걸리 선물 상차림"},{"id":"t08","sec":"sg","name":"오븐 찹쌀약과 (팔각 15개입)","price":"38,000원","badge":"팔각 15개입","desc":"","hidden":false,"img":"images/menu/t08.jpg","linkLabel":"","linkUrl":"","kw":"오븐 찹쌀약과 약과 선물 상차림"},{"id":"c01","sec":"cake","name":"앙금플라워 떡케이크","price":"55,000원~","badge":"1호","desc":"1호 55,000원~\n2호 · 3호 · 2단 · 숫자케이크 상담\n리스형 +10,000원\n1호 돔형 +15,000원","hidden":false,"img":"images/menu/c01.jpg","linkLabel":"","linkUrl":"","kw":"앙금플라워 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌 숫자케이크 2단"},{"id":"c02","sec":"cake","name":"보자기 떡케이크","price":"75,000원~","badge":"1호","desc":"1호 75,000원\n2호 95,000원\n3호 115,000원\n설기 시트 변경 +5,000원","hidden":false,"img":"images/menu/c02.jpg","linkLabel":"","linkUrl":"","kw":"보자기 떡케이크 칠순 팔순 환갑 고희 생신 백일 돌 첫돌"},{"id":"c03","sec":"cake","name":"무지개설기 케이크","price":"40,000원~","badge":"1호","desc":"1호 40,000원\n2호 60,000원\n3호 80,000원","hidden":false,"img":"images/menu/c03.jpg","linkLabel":"","linkUrl":"","kw":"무지개설기 케이크 돌 백일 첫돌 생일"},{"id":"c04","sec":"cake","name":"설기 3단 케이크 (반말 4kg · 36조각)","price":"76,000원~","badge":"4kg · 36조각","desc":"백설기 76,000원\n꿀설기 81,000원\n무지개설기 86,000원","hidden":false,"img":"images/menu/c04.jpg","linkLabel":"","linkUrl":"","kw":"설기 3단 케이크 반말 백설기 꿀설기 무지개설기 행사 돌 백일"},{"id":"c05","sec":"cake","name":"감사패(감사장) 케이크","price":"케이크 가격 + 15,000원","badge":"감사패","desc":"케이크 크기별 가격 + 15,000원","hidden":false,"img":"images/menu/c05.jpg","linkLabel":"","linkUrl":"","kw":"감사패 감사장 케이크"},{"id":"c06","sec":"cake","name":"컵설기","price":"10,000원","badge":"최소 6개","desc":"개당 10,000원\n1~4구 소포장 별도","hidden":false,"img":"images/menu/c06.jpg","linkLabel":"","linkUrl":"","kw":"컵설기 돌 백일 첫돌 답례"},{"id":"c07","sec":"cake","name":"영양찰떡 케이크 (5kg)","price":"100,000원","badge":"5kg","desc":"장식 · 토퍼 포함\n남는 떡 별도 포장","hidden":false,"img":"images/menu/c07.jpg","linkLabel":"","linkUrl":"","kw":"영양찰떡 케이크 토퍼"},{"id":"c08","sec":"cake","name":"꽃송편·바람떡·미니하트 케이크","price":"45,000원~","badge":"1호","desc":"1호 45,000원\n2호 65,000원\n3호 85,000원\n바람떡 케이크는 1 · 2호","hidden":false,"img":"images/menu/c08.jpg","linkLabel":"","linkUrl":"","kw":"꽃송편 바람떡 미니하트 케이크 송편"},{"id":"t04","sec":"gift","name":"우드상자 선물세트","price":"45,000원~","badge":"우드상자","desc":"이북식인절미 21개입 45,000원\n영양찰떡 20개입 55,000원\n5kg 일반상자 95,000원","hidden":false,"img":"images/menu/t04.jpg","linkLabel":"","linkUrl":"","kw":"우드상자 선물세트 이북식인절미 영양찰떡 상견례 명절"},{"id":"t06","sec":"gift","name":"색단자 우드상자 (16개입)","price":"69,500원","badge":"16개입","desc":"보자기 +5,000원","hidden":false,"img":"images/menu/t06.jpg","linkLabel":"","linkUrl":"","kw":"색단자 우드상자 선물 보자기 명절"},{"id":"e01","sec":"event","name":"대형 행사케이크 (시트 + 레터링/양각/식용프린트)","price":"200,000원~","badge":"28×28cm~","desc":"28×28cm 200,000원 (꽃 +30,000원)\n40×40cm 300,000원 (꽃 +5,000원)\n28×56cm 450,000원 (꽃 +100,000원)\n40×80cm 500,000원 (꽃 +150,000원)","hidden":false,"img":"images/menu/e01.jpg","linkLabel":"","linkUrl":"","kw":"대형 행사케이크 기업 단체 개업 레터링 양각 식용프린트 시트"},{"id":"e02","sec":"event","name":"백설기 반말 (36조각)","price":"56,000원","badge":"36조각","desc":"꿀 +5,000원\n스티커 작업 +10,000원","hidden":false,"img":"images/menu/e02.jpg","linkLabel":"","linkUrl":"","kw":"행사 백설기 반말 스티커"}],"popup":{"enabled":true,"brand":"HOO CAKE","badge":"2027 새해 인사","title":"새해 복 많이 받으세요","greeting":["2026년 한 해 감사했습니다.","2027년에도 정성껏 빚은 떡으로 함께할게요!"],"body":["2026년 한 해 감사했습니다.","2027년에도 정성껏 빚은 떡으로 함께할게요!"],"imgs":[{"src":"images/menu/t07.jpg","alt":"꽃증편"},{"src":"images/menu/t05.jpg","alt":"단자 3종 (흑미·유자·흑임자)"}],"imgAlt":"알찬 팔각 세트 - 꽃증편과 단자 3종","holiday":{"enabled":true,"mark":"休","badge":"1월 휴무 안내","date":"1월 8일(금) ~ 1월 10일(일)","days":[{"num":"8","label":"금요일"},{"num":"9","label":"토요일"},{"num":"10","label":"일요일"}],"reopenEm":"1월 11일(월)","reopenRest":"부터 정상 영업합니다","note":"휴무 중 문자·카톡 상담은 확인하는 대로 답변드려요","contact":"010-6404-6815","contactSub":"카카오톡 후케이크"},"hint":"화면을 누르시면 바로 닫혀요","closeLabel":"닫기","hideToday":true,"hideTodayLabel":"오늘 하루 보지 않기","storageKey":"hoocake_popup_hide_date"}};
 
   var DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
   /* 팝업 스크립트가 첫 화면에서 읽는 기본값 (data.json 도착 전) */
@@ -1323,7 +1114,6 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
       },
       sections: [],
       menu: [],
-      gallery: normalizeGallery(raw.gallery),
       popup: normalizePopup(raw.popup)
     };
 
@@ -1794,159 +1584,6 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
     });
   }
 
-  /* ====================== 오늘의 후케이크 (인스타 사진 칸) ====================== */
-  /* data.json gallery: [{ src, alt, cap, date:'YYYY-MM-DD' }] — date 는 비워도 되고, 오늘(KST) 날짜일 때만 '오늘' 표시를 붙입니다. */
-  function galPad2(n){ return (n < 10 ? '0' : '') + n; }
-  function kstTodayStr(){
-    var d = new Date(Date.now() + 9 * 3600 * 1000);
-    return d.getUTCFullYear() + '-' + galPad2(d.getUTCMonth() + 1) + '-' + galPad2(d.getUTCDate());
-  }
-  function normGalDate(v){
-    var m = str(v).match(/^\s*(\d{4})\D+(\d{1,2})\D+(\d{1,2})\s*$/);
-    if(!m) return '';
-    var mo = parseInt(m[2], 10), da = parseInt(m[3], 10);
-    if(mo < 1 || mo > 12 || da < 1 || da > 31) return '';
-    return m[1] + '-' + galPad2(mo) + '-' + galPad2(da);
-  }
-  function galDateText(iso){
-    var m = str(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if(!m) return '';
-    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-    var wd = ['일','월','화','수','목','금','토'][d.getUTCDay()];
-    return (+m[1]) + '. ' + (+m[2]) + '. ' + (+m[3]) + ' (' + wd + ')';
-  }
-  function normalizeGallery(raw){
-    var out = [];
-    if(Object.prototype.toString.call(raw) !== '[object Array]') return out;
-    raw.forEach(function(it){
-      if(!it || typeof it !== 'object') return;
-      var src = safeImg(it.src);
-      if(!src) return;
-      var cap = str(it.cap).trim();
-      var alt = str(it.alt).trim() || cap;
-      out.push({ src: src, alt: alt, cap: cap, date: normGalDate(it.date) });
-    });
-    return out;
-  }
-
-  var galSection = $('#gallery');
-  var galGrid = $('#galGrid');
-  var galModal = $('#galModal');
-  var galModalImg = $('#galModalImg');
-  var galModalDateRow = $('#galModalDateRow');
-  var galModalDate = $('#galModalDate');
-  var galModalToday = $('#galModalToday');
-  var galModalCap = $('#galModalCap');
-  var galModalCount = $('#galModalCount');
-  var galCloseBtn = $('#galClose');
-  var galPrevBtn = $('#galPrev');
-  var galNextBtn = $('#galNext');
-  var galItems = [];
-  var galCur = 0, galOpenNow = false, galLastFocus = null;
-
-  function galShow(i){
-    if(!galItems.length) return;
-    galCur = (i + galItems.length) % galItems.length;
-    var g = galItems[galCur];
-    var dtext = galDateText(g.date);
-    var isToday = !!dtext && g.date === kstTodayStr();
-    galModalImg.src = g.src;
-    galModalImg.alt = g.alt || g.cap || '후케이크 사진';
-    galModalDate.textContent = dtext;
-    galModalToday.hidden = !isToday;
-    if(galModalDateRow) galModalDateRow.hidden = !dtext;
-    galModalCap.textContent = g.cap || g.alt || '';
-    galModalCount.textContent = (galCur + 1) + ' / ' + galItems.length;
-    var multi = galItems.length > 1;
-    if(galPrevBtn) galPrevBtn.hidden = !multi;
-    if(galNextBtn) galNextBtn.hidden = !multi;
-    if(galModalCount) galModalCount.hidden = !multi;
-  }
-
-  function galOpenAt(i){
-    if(!galModal || !galItems.length) return;
-    galLastFocus = document.activeElement;
-    galShow(i);
-    galOpenNow = true;
-    galModal.classList.add('is-open');
-    galModal.setAttribute('aria-hidden', 'false');
-    document.documentElement.classList.add('gal-open');
-    try{ galCloseBtn.focus({ preventScroll:true }); }catch(e){}
-  }
-
-  function galClose(){
-    if(!galOpenNow) return;
-    galOpenNow = false;
-    galModal.classList.remove('is-open');
-    galModal.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('gal-open');
-    if(galLastFocus){ try{ galLastFocus.focus({ preventScroll:true }); }catch(e){} }
-  }
-
-  function renderGallery(){
-    if(!galSection || !galGrid) return;
-    var list = (DATA.gallery && DATA.gallery.length) ? DATA.gallery : [];
-    if(galOpenNow) galClose();
-    galItems = list.slice();
-    galGrid.textContent = '';
-    if(!galItems.length){ galSection.hidden = true; return; }
-    galSection.hidden = false;
-    var today = kstTodayStr();
-    galItems.forEach(function(g, i){
-      var dtext = galDateText(g.date);
-      var isToday = !!dtext && g.date === today;
-      var cap = g.cap || g.alt || '후케이크 사진';
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'gal-tile';
-      b.setAttribute('data-i', String(i));
-      b.setAttribute('aria-label', cap + (dtext ? ' · ' + dtext : '') + (isToday ? ' 오늘' : '') + ' 사진 크게 보기');
-      var im = document.createElement('img');
-      im.src = g.src;
-      im.alt = g.alt || cap;
-      im.loading = i < 6 ? 'eager' : 'lazy';
-      im.decoding = 'async';
-      b.appendChild(im);
-      if(isToday){
-        var s = document.createElement('span');
-        s.className = 'gal-today';
-        s.textContent = '오늘';
-        b.appendChild(s);
-      }
-      b.addEventListener('click', function(){ galOpenAt(i); });
-      galGrid.appendChild(b);
-    });
-    galGrid.setAttribute('aria-label', '오늘의 후케이크 사진 ' + galItems.length + '장');
-  }
-
-  if(galModal){
-    if(galCloseBtn) galCloseBtn.addEventListener('click', function(e){ e.stopPropagation(); galClose(); });
-    if(galPrevBtn) galPrevBtn.addEventListener('click', function(e){ e.stopPropagation(); galShow(galCur - 1); });
-    if(galNextBtn) galNextBtn.addEventListener('click', function(e){ e.stopPropagation(); galShow(galCur + 1); });
-    galModal.addEventListener('click', function(e){ if(e.target === galModal) galClose(); });
-    document.addEventListener('keydown', function(e){
-      if(!galOpenNow) return;
-      if(e.key === 'Escape' || e.key === 'Esc'){ galClose(); }
-      else if(e.key === 'ArrowLeft'){ galShow(galCur - 1); }
-      else if(e.key === 'ArrowRight'){ galShow(galCur + 1); }
-    });
-    /* 좌우로 밀어서 넘기기 (휴대폰) */
-    var gtx = null, gty = null;
-    galModal.addEventListener('touchstart', function(e){
-      if(e.touches.length !== 1) return;
-      gtx = e.touches[0].clientX; gty = e.touches[0].clientY;
-    }, { passive:true });
-    galModal.addEventListener('touchend', function(e){
-      if(gtx === null || !e.changedTouches.length) return;
-      var dx = e.changedTouches[0].clientX - gtx;
-      var dy = e.changedTouches[0].clientY - gty;
-      gtx = null; gty = null;
-      if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5){
-        galShow(galCur + (dx < 0 ? 1 : -1));
-      }
-    }, { passive:true });
-  }
-
   /* ====================== Render ====================== */
   function renderPopup(){
     if(window.HooPopup && typeof window.HooPopup.render === 'function'){
@@ -1961,7 +1598,6 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
     buildToc();
     renderMenu();
     renderBest();
-    renderGallery();
     renderPopup();
   }
 

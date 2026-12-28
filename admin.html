@@ -260,60 +260,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
 }
 .popup-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
 
-/* ---------- 오늘의 사진 (오늘의 후케이크) ---------- */
-.g-pick{ display:flex; gap:12px; align-items:center; margin-bottom:12px; }
-.g-thumb{ border-radius:9px; overflow:hidden; background:var(--bg); border:1px solid var(--line); flex:none; display:flex; align-items:center; justify-content:center; }
-.g-thumb.lg{ width:92px; height:92px; }
-.g-thumb.sm{ width:48px; height:48px; border-radius:8px; }
-.g-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
-.g-thumb .g-noimg{ font-size:.68rem; color:var(--mute); text-align:center; padding:0 4px; line-height:1.4; }
-.g-pick-side{ flex:1; min-width:0; }
-.g-pick-side .photo-btn{ width:100%; }
-.g-pick-side .photo-status{ margin-top:7px; }
-.g-addrow{ display:flex; align-items:flex-end; gap:8px; margin-top:2px; }
-.g-addrow .f{ flex:1; min-width:0; margin-bottom:0; }
-.g-addrow .btn{ min-height:46px; padding:0 16px; }
-.g-listhead{ display:flex; align-items:baseline; justify-content:space-between; margin:16px 2px 8px; }
-.g-listhead .sub{ margin:0; }
-.g-count{ font-size:.78rem; font-weight:700; color:var(--rose); }
-.g-list{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
-.g-item{
-  display:flex; align-items:center; gap:10px; min-width:0;
-  padding:8px 10px; background:#fff; border:1px solid var(--line); border-radius:12px;
-  box-shadow:0 1px 2px rgba(28,25,23,.03);
-}
-.g-info{
-  flex:1; min-width:0; text-align:left; padding:0; border:0; background:none; color:inherit;
-  font:inherit; cursor:pointer; border-radius:6px;
-}
-.g-info:active{ background:var(--rose-soft); }
-.g-info b{
-  display:block; font-size:.9rem; font-weight:700; color:var(--ink); line-height:1.4;
-  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-}
-.g-info span{ display:block; margin-top:1px; font-size:.74rem; color:var(--mute); font-weight:600; line-height:1.5; font-variant-numeric:tabular-nums; }
-.g-info em{ font-style:normal; color:var(--rose); font-weight:700; }
-.g-info .g-pen{ font-style:normal; opacity:.7; margin-left:2px; }
-.g-acts{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; flex:none; max-width:62%; }
-.g-ic{
-  width:34px; height:34px; padding:0; display:grid; place-items:center;
-  border:1px solid var(--line2); border-radius:9px; background:#fff; color:var(--ink2);
-}
-.g-ic svg{ width:15px; height:15px; }
-.g-ic:disabled{ opacity:.32; }
-.g-ic.del{ color:var(--danger); border-color:#efc9c4; }
-.g-item.is-editing{ display:block; padding:10px; }
-.g-edit{ display:grid; gap:8px; }
-.g-edit-row{ display:grid; grid-template-columns:minmax(0,1fr) 150px; gap:8px; align-items:end; }
-@media (max-width:380px){ .g-edit-row{ grid-template-columns:minmax(0,1fr); } }
-.g-edit-row .f{ margin-bottom:0; }
-.g-edit .inp{ min-height:42px; }
-.g-edit-acts{ display:flex; gap:8px; }
-.g-edit-acts .btn{ flex:1; min-height:42px; }
-.g-confirm{ display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.8rem; font-weight:700; color:var(--danger); }
-.g-confirm .mini{ min-height:34px; }
-.g-tip{ margin-top:12px; font-size:.74rem; color:var(--mute); line-height:1.65; text-align:center; }
-
 /* ---------- 방문자 통계 ---------- */
 .stats-card{ border-color:#ecd4da; }
 .stats-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; }
@@ -396,7 +342,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     <nav class="tabs" id="tabs" aria-label="관리 항목">
       <button type="button" data-tab="store" aria-selected="true">매장 정보</button>
       <button type="button" data-tab="photo" aria-selected="false">사진</button>
-      <button type="button" data-tab="gallery" aria-selected="false">오늘의 사진</button>
       <button type="button" data-tab="link" aria-selected="false">가격안내 링크</button>
       <button type="button" data-tab="menu" aria-selected="false">메뉴</button>
       <button type="button" data-tab="popup" aria-selected="false">팝업 공지</button>
@@ -473,43 +418,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       <div class="card" id="heroPhotoCard"></div>
       <h3 class="sub">섹션 사진</h3>
       <div class="photo-grid" id="sectionPhotoList"></div>
-    </section>
-
-    <!-- 오늘의 사진 (오늘의 후케이크) -->
-    <section class="panel" id="panel-gallery" hidden>
-      <h2 class="panel-title">오늘의 사진</h2>
-      <p class="hint" style="margin-bottom:10px">사진 + <b>한 줄 설명</b> + <b>날짜</b>만 넣으면 홈페이지 3×3 칸에 나와요. 사진을 고르고 <b>[추가하기]</b>를 누르면 아래 목록에 들어가고, 맨 위 <b>[변경사항 사이트에 반영하기]</b>를 누르면 홈페이지에 저장돼요.</p>
-
-      <div class="card">
-        <h3 class="sub">새 사진 올리기</h3>
-        <div class="g-pick">
-          <div class="g-thumb lg" id="g-preview"><span class="g-noimg">사진 없음</span></div>
-          <div class="g-pick-side">
-            <label class="photo-btn">사진 고르기<input type="file" id="g-file" accept="image/*"></label>
-            <p class="photo-status" id="g-file-status">정사각형으로 잘려 보여요 · 가로 1000px 이하 JPEG로 줄여서 올려요</p>
-          </div>
-        </div>
-        <label class="f">
-          <span class="lbl">한 줄 설명</span>
-          <input class="inp" id="g-cap" type="text" maxlength="60" placeholder="예: 복주머니 백설기 + 꿀떡 답례세트" autocomplete="off">
-        </label>
-        <div class="g-addrow">
-          <label class="f">
-            <span class="lbl">날짜</span>
-            <input class="inp" id="g-date" type="date" aria-label="날짜">
-          </label>
-          <button class="btn primary" type="button" id="g-add">추가하기</button>
-        </div>
-        <p class="hint">날짜는 비워도 돼요. 오늘 날짜로 넣으면 홈페이지 사진 왼엌 위와 크게 보기에 <b>오늘</b> 표시가 붙어요.</p>
-      </div>
-
-      <div class="g-listhead">
-        <h3 class="sub">올라온 사진</h3>
-        <span class="g-count" id="g-count">0장</span>
-      </div>
-      <ul class="g-list" id="g-list"></ul>
-      <p class="g-tip">화살표로 순서를 바꾸고, ✕를 누르면 [오늘의 후케이크]에서 빠져요.<br>맨 위 사진이 홈페이지 첫 칸(왼쪽 위)에 보여요. 설명을 누르면 글이나 날짜를 고칠 수 있어요.</p>
-      <p class="hint">고친 뒤에는 맨 위 <b>[변경사항 사이트에 반영하기]</b>를 눌러야 실제 홈페이지에 저장돼요.</p>
     </section>
 
     <!-- 가격안내 링크 -->
@@ -636,8 +544,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     editId: null,
     addOpen: false,
     newId: null,
-    busy: false,
-    gal: { pick: null, edit: -1, busy: false }
+    busy: false
   };
 
   /* ============================================================
@@ -917,46 +824,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     return out;
   }
 
-  /* ============================================================
-     오늘의 사진 (오늘의 후케이크) — data.json gallery
-     gallery: [{ src, alt, cap, date:'YYYY-MM-DD' }] · date 는 비워도 됨
-     ============================================================ */
-  function kstToday(){
-    var d = new Date(Date.now() + 9 * 3600 * 1000);
-    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
-  }
-  function galleryStamp(){
-    var d = new Date(Date.now() + 9 * 3600 * 1000);
-    return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + '-' +
-      pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds());
-  }
-  function normGalDate(v){
-    var m = str(v).match(/^\s*(\d{4})\D+(\d{1,2})\D+(\d{1,2})\s*$/);
-    if(!m) return '';
-    var mo = parseInt(m[2], 10), da = parseInt(m[3], 10);
-    if(mo < 1 || mo > 12 || da < 1 || da > 31) return '';
-    return m[1] + '-' + pad2(mo) + '-' + pad2(da);
-  }
-  function galDateLabel(iso){
-    var m = str(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if(!m) return '';
-    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-    var wd = ['일','월','화','수','목','금','토'][d.getUTCDay()];
-    return (+m[1]) + '. ' + (+m[2]) + '. ' + (+m[3]) + ' (' + wd + ')';
-  }
-  function normalizeGallery(raw){
-    var out = [];
-    if(Object.prototype.toString.call(raw) !== '[object Array]') return out;
-    raw.forEach(function(it){
-      if(!it || typeof it !== 'object') return;
-      var src = str(it.src).trim();
-      if(!src) return;
-      var cap = str(it.cap).trim();
-      out.push({ src: src, alt: str(it.alt).trim() || cap, cap: cap, date: normGalDate(it.date) });
-    });
-    return out;
-  }
-
   /* 기본 구조로 정리 (사이트 index.html 과 같은 규칙) */
   function normalize(raw){
     if(!raw || typeof raw !== 'object') return null;
@@ -1032,7 +899,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       });
     });
 
-    d.gallery = normalizeGallery(raw.gallery);
     d.popup = normalizePopup(raw.popup);
 
     return d;
@@ -1095,10 +961,7 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
         hideToday: !!d.popup.hideToday,
         hideTodayLabel: d.popup.hideTodayLabel,
         storageKey: d.popup.storageKey
-      },
-      gallery: (d.gallery || []).map(function(g){
-        return { src: g.src, alt: g.alt || '', cap: g.cap || '', date: g.date || '' };
-      })
+      }
     };
   }
 
@@ -1122,9 +985,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     state.tab = 'store';
     state.editId = null;
     state.addOpen = false;
-    state.gal.edit = -1;
-    state.gal.busy = false;
-    resetGalleryPick();
     $('#connectView').hidden = true;
     $('#editorView').hidden = false;
     $('#connBadge').textContent = '연결됨 · ' + OWNER + '/' + REPO;
@@ -1138,14 +998,13 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
     $$('#tabs button').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
     });
-    ['store','photo','gallery','link','menu','popup'].forEach(function(k){
+    ['store','photo','link','menu','popup'].forEach(function(k){
       var p = $('#panel-' + k);
       if(p) p.hidden = (k !== name);
     });
     if(!state.data) return;
     if(name === 'store') renderStorePanel();
     else if(name === 'photo') renderPhotosPanel();
-    else if(name === 'gallery') renderGalleryPanel();
     else if(name === 'link') renderSectionLinks();
     else if(name === 'menu') renderMenuPanel();
     else if(name === 'popup') renderPopupPanel();
@@ -1950,250 +1809,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
   }
 
   /* ============================================================
-     오늘의 사진 (오늘의 후케이크) — 화면
-     ============================================================ */
-  var GAL_SVG_UP = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5l6-6 6 6"/></svg>';
-  var GAL_SVG_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>';
-  var GAL_SVG_DEL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-
-  function iconBtn(cls, label, svg){
-    var b = el('button', cls);
-    b.type = 'button';
-    b.setAttribute('aria-label', label);
-    b.title = label;
-    b.innerHTML = svg;
-    return b;
-  }
-
-  function renderGalleryPanel(){
-    if(!state.data) return;
-    if(!state.data.gallery) state.data.gallery = [];
-    var dateI = $('#g-date');
-    if(dateI && !dateI.value) dateI.value = kstToday();
-    renderGalleryPick();
-    updateGalleryAddBtn();
-    renderGalleryList();
-  }
-
-  function renderGalleryPick(){
-    var box = $('#g-preview');
-    var st = $('#g-file-status');
-    var p = state.gal.pick;
-    if(box){
-      box.textContent = '';
-      if(p && p.url){
-        var im = document.createElement('img');
-        im.src = p.url;
-        im.alt = '고른 사진 미리보기';
-        box.append(im);
-      } else {
-        box.append(el('span', 'g-noimg', '사진 없음'));
-      }
-    }
-    if(st){
-      st.textContent = p
-        ? (p.name + ' · ' + p.w + '×' + p.h + ' · 정사각형으로 잘려 보여요')
-        : '정사각형으로 잘려 보여요 · 가로 1000px 이하 JPEG로 줄여서 올려요';
-    }
-  }
-
-  function resetGalleryPick(){
-    if(state.gal && state.gal.pick && state.gal.pick.url){
-      try{ URL.revokeObjectURL(state.gal.pick.url); }catch(e){}
-    }
-    if(state.gal) state.gal.pick = null;
-  }
-
-  function pickGalleryFile(){
-    var inp = $('#g-file');
-    var f = inp && inp.files && inp.files[0];
-    if(!f) return;
-    if(!/^image\//.test(str(f.type))){ toast('사진 파일이 아니에요.'); inp.value = ''; return; }
-    var url = URL.createObjectURL(f);
-    var img = new Image();
-    img.onload = function(){
-      var prev = state.gal.pick;
-      if(prev && prev.url){ try{ URL.revokeObjectURL(prev.url); }catch(e){} }
-      state.gal.pick = { file: f, url: url, w: img.naturalWidth || img.width, h: img.naturalHeight || img.height, name: f.name || '사진' };
-      renderGalleryPick();
-    };
-    img.onerror = function(){
-      try{ URL.revokeObjectURL(url); }catch(e){}
-      toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.');
-    };
-    img.src = url;
-    inp.value = '';
-  }
-
-  function updateGalleryAddBtn(){
-    var btn = $('#g-add');
-    if(!btn) return;
-    btn.disabled = !!state.gal.busy;
-    btn.textContent = state.gal.busy ? '올리는 중…' : '추가하기';
-  }
-
-  function addGalleryItem(){
-    if(!state.data || state.gal.busy) return;
-    var capI = $('#g-cap');
-    var dateI = $('#g-date');
-    var statusEl = $('#g-file-status');
-    var cap = capI ? capI.value.trim().replace(/\s+/g, ' ') : '';
-    var date = normGalDate(dateI ? dateI.value : '');
-    var pick = state.gal.pick;
-    if(!pick){ toast('사진을 먼저 고르세요.'); return; }
-    if(!cap){ toast('한 줄 설명을 적어 주세요.'); if(capI){ try{ capI.focus(); }catch(e){} } return; }
-
-    state.gal.busy = true;
-    updateGalleryAddBtn();
-    if(statusEl) statusEl.textContent = '사진을 줄이고 있어요…';
-
-    resizeToJpeg(pick.file, 1000, 0.84).then(function(out){
-      if(!out.base64) throw new Error('사진 변환에 실패했어요.');
-      var name = 'g-' + galleryStamp() + '-' + Math.random().toString(36).slice(2, 6) + '.jpg';
-      if(statusEl) statusEl.textContent = '서버에 올리는 중… (' + out.width + '×' + out.height + ')';
-      return putFile('images/gallery/' + name, out.base64, '후케이크 관리자: 오늘의 사진 업로드 (' + name + ')').then(function(){
-        return 'images/gallery/' + name;
-      });
-    }).then(function(src){
-      state.data.gallery.unshift({ src: src, alt: '후케이크 ' + cap, cap: cap, date: date });
-      resetGalleryPick();
-      state.gal.busy = false;
-      if(capI) capI.value = '';
-      if(dateI) dateI.value = kstToday();
-      touch();
-      renderGalleryPick();
-      updateGalleryAddBtn();
-      renderGalleryList();
-      toast('사진을 올렸어요. 위의 [변경사항 사이트에 반영하기]를 눌러 주세요.');
-    }).catch(function(err){
-      state.gal.busy = false;
-      updateGalleryAddBtn();
-      if(statusEl) statusEl.textContent = friendlyError(err);
-      toast(friendlyError(err));
-    });
-  }
-
-  function moveGallery(i, dir){
-    var list = state.data.gallery;
-    var j = i + dir;
-    if(j < 0 || j >= list.length) return;
-    var t = list[i]; list[i] = list[j]; list[j] = t;
-    state.gal.edit = -1;
-    touch();
-    renderGalleryList();
-  }
-
-  function galleryEditForm(g, i){
-    var wrap = el('div', 'g-edit');
-    var capI = textInput(g.cap, '한 줄 설명');
-    capI.maxLength = 60;
-    capI.setAttribute('aria-label', '한 줄 설명');
-    var dateI = document.createElement('input');
-    dateI.className = 'inp';
-    dateI.type = 'date';
-    dateI.value = g.date || '';
-    dateI.setAttribute('aria-label', '날짜');
-    var capF = el('label', 'f'); capF.append(el('span', 'lbl', '한 줄 설명'), capI);
-    var dateF = el('label', 'f'); dateF.append(el('span', 'lbl', '날짜 (비워도 돼요)'), dateI);
-    var row = el('div', 'g-edit-row'); row.append(capF, dateF);
-    var err = el('p', 'err', '한 줄 설명을 적어 주세요.'); err.hidden = true;
-    var acts = el('div', 'g-edit-acts');
-    var ok = el('button', 'btn primary', '저장'); ok.type = 'button';
-    ok.addEventListener('click', function(){
-      var cap = capI.value.trim().replace(/\s+/g, ' ');
-      if(!cap){ err.hidden = false; try{ capI.focus(); }catch(e){} return; }
-      g.cap = cap;
-      g.date = normGalDate(dateI.value);
-      state.gal.edit = -1;
-      touch();
-      renderGalleryList();
-      toast('고쳤어요. 저장 버튼을 눌러 주세요.');
-    });
-    var cancel = el('button', 'btn', '취소'); cancel.type = 'button';
-    cancel.addEventListener('click', function(){ state.gal.edit = -1; renderGalleryList(); });
-    acts.append(ok, cancel);
-    wrap.append(row, err, acts);
-    return wrap;
-  }
-
-  function renderGalleryList(){
-    var box = $('#g-list');
-    var cnt = $('#g-count');
-    var list = state.data.gallery || [];
-    if(cnt) cnt.textContent = list.length + '장';
-    if(!box) return;
-    box.textContent = '';
-    if(!list.length){
-      box.append(el('li', 'empty-note', '아직 올라온 사진이 없어요. 위에서 첫 사진을 올려 보세요.'));
-      return;
-    }
-    var today = kstToday();
-    list.forEach(function(g, i){
-      var li = el('li', 'g-item');
-      if(state.gal.edit === i){
-        li.classList.add('is-editing');
-        li.append(galleryEditForm(g, i));
-        box.append(li);
-        return;
-      }
-      var th = el('span', 'g-thumb sm');
-      var im = document.createElement('img');
-      im.src = g.src;
-      im.alt = '';
-      im.loading = 'lazy';
-      th.append(im);
-
-      var info = el('button', 'g-info');
-      info.type = 'button';
-      info.setAttribute('aria-label', '설명·날짜 고치기');
-      info.append(el('b', null, g.cap || '(설명 없음)'));
-      var meta = el('span');
-      var dtext = galDateLabel(g.date);
-      if(dtext){
-        meta.append(document.createTextNode(dtext + (g.date === today ? ' · ' : '')));
-        if(g.date === today) meta.append(el('em', null, '오늘'));
-      } else {
-        meta.append(document.createTextNode('날짜 없음'));
-      }
-      meta.append(el('i', 'g-pen', ' ✎'));
-      info.append(meta);
-      info.addEventListener('click', function(){
-        state.gal.edit = i;
-        renderGalleryList();
-        var inp = $('#g-list .g-edit .inp');
-        if(inp){ try{ inp.focus({ preventScroll:true }); }catch(e){} }
-      });
-
-      var acts = el('span', 'g-acts');
-      var up = iconBtn('g-ic', '위로 옮기기', GAL_SVG_UP);
-      up.disabled = (i === 0);
-      up.addEventListener('click', function(){ moveGallery(i, -1); });
-      var down = iconBtn('g-ic', '아래로 옮기기', GAL_SVG_DOWN);
-      down.disabled = (i === list.length - 1);
-      down.addEventListener('click', function(){ moveGallery(i, 1); });
-      var del = iconBtn('g-ic del', '삭제', GAL_SVG_DEL);
-      del.addEventListener('click', function(){
-        acts.textContent = '';
-        acts.append(el('span', 'confirm-q', '뺄까요?'));
-        var yes = el('button', 'mini danger', '뺄게요'); yes.type = 'button';
-        yes.addEventListener('click', function(){
-          state.data.gallery.splice(i, 1);
-          state.gal.edit = -1;
-          touch();
-          renderGalleryList();
-          toast('사진을 뺐어요. 저장 버튼을 눌러 주세요.');
-        });
-        var no = el('button', 'mini', '취소'); no.type = 'button';
-        no.addEventListener('click', function(){ renderGalleryList(); });
-        acts.append(yes, no);
-      });
-      acts.append(up, down, del);
-      li.append(th, info, acts);
-      box.append(li);
-    });
-  }
-
-  /* ============================================================
      연결 / 로그아웃
      ============================================================ */
   function setConnectStatus(text, kind){
@@ -2353,14 +1968,6 @@ main{ max-width:840px; margin:0 auto; padding:12px 14px 90px; }
       state.data.store.storeHours.push(['', '']);
       touch();
       renderHoursEditor();
-    });
-    var gFile = $('#g-file');
-    if(gFile) gFile.addEventListener('change', pickGalleryFile);
-    var gAdd = $('#g-add');
-    if(gAdd) gAdd.addEventListener('click', addGalleryItem);
-    var gCap = $('#g-cap');
-    if(gCap) gCap.addEventListener('keydown', function(e){
-      if(e.key === 'Enter'){ e.preventDefault(); addGalleryItem(); }
     });
   }
 
