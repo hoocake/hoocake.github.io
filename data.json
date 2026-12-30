@@ -63,7 +63,7 @@
       "title": "떡케이크",
       "what": "떡케이크",
       "priceLabel": "케이크 가격 안내",
-      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=222693689058",
+      "priceUrl": "https://hoocake.github.io/guide-cake.html",
       "img": "images/sec-cake.jpg?v=1797428464218"
     },
     {
@@ -610,7 +610,7 @@
       "id": "c07",
       "sec": "cake",
       "name": "영양찰떡 케이크 (5kg)",
-      "price": "100,000원",
+      "price": "105,000원",
       "badge": "5kg",
       "desc": "장식 · 토퍼 포함\n남는 떡 별도 포장",
       "hidden": false,
