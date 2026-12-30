@@ -203,25 +203,6 @@ section[id]{ scroll-margin-top:calc(var(--head) + 14px); }
 .hero-cta .btn.wide{ flex:1 1 100%; }
 @media (max-width:340px){ .hero-cta .btn{ font-size:.92rem; padding:0 10px; } }
 .hello-note{ margin-top:14px; font-size:.9rem; color:var(--mute); }
-/* 대표 사진: 좌우 여백 없이 화면 끝까지 채우는 직각 사각형. 원본 비율 그대로라 네 귀퉁이가 잘리지 않는다. */
-.hello-photo{
-  width:calc(100% + 2 * var(--pad));
-  max-width:none;
-  margin:clamp(32px,5vw,48px) calc(-1 * var(--pad)) 0;
-}
-.hello-photo .oct{
-  display:block;
-  aspect-ratio:auto;
-  border-radius:0;
-  -webkit-clip-path:none; clip-path:none;
-  background:var(--soft);
-  overflow:hidden;
-  line-height:0;
-}
-.hello-photo img{ display:block; width:100%; height:auto; max-width:none; object-fit:contain; border-radius:0; }
-#heroArt{ width:100%; height:auto; display:block; line-height:0; }
-#heroArt svg{ width:100%; height:auto; display:block; }
-
 /* ---------- 인기 BEST ---------- */
 .best{ padding:clamp(24px,5.5vw,58px) var(--pad) clamp(18px,5vw,52px); border-top:1px solid var(--line); }
 .best h2{ margin-top:6px; }
@@ -671,65 +652,6 @@ html.hny-open, html.hny-open body{ overflow:hidden !important; }
         <a class="btn wide" href="tel:010-6404-6815" data-goatcounter-click="tel-click" data-goatcounter-title="전화 상담">전화 010-6404-6815</a>
       </div>
       <p class="hello-note" data-store="heroNote">상시오픈아닙니다 · 방문 전 연락주세요</p>
-
-      <div class="hello-photo">
-        <div class="oct">
-          <div id="heroArt">
-            <svg viewBox="0 0 400 400" role="img" aria-label="후케이크 대전 떡케이크 일러스트">
-              <defs>
-                <g id="art-fl">
-                  <g fill="currentColor">
-                    <ellipse cx="0" cy="-13" rx="9" ry="12"/>
-                    <ellipse cx="0" cy="-13" rx="9" ry="12" transform="rotate(72)"/>
-                    <ellipse cx="0" cy="-13" rx="9" ry="12" transform="rotate(144)"/>
-                    <ellipse cx="0" cy="-13" rx="9" ry="12" transform="rotate(216)"/>
-                    <ellipse cx="0" cy="-13" rx="9" ry="12" transform="rotate(288)"/>
-                  </g>
-                  <circle r="6.5" fill="#d9b26a"/>
-                </g>
-              </defs>
-              <rect width="400" height="400" fill="var(--art-bg)"/>
-              <ellipse cx="200" cy="312" rx="128" ry="20" fill="var(--art-plate)"/>
-              <ellipse cx="200" cy="307" rx="108" ry="13" fill="var(--art-top)"/>
-              <!-- flowers behind the cake -->
-              <path d="M150 150c-18-10-34-8-44 6 14 4 30 3 44-6z" fill="#8a9a7b" opacity=".8"/>
-              <path d="M250 150c18-10 34-8 44 6-14 4-30 3-44-6z" fill="#8a9a7b" opacity=".8"/>
-              <!-- bottom tier -->
-              <rect x="108" y="232" width="184" height="76" rx="22" fill="var(--art-top)" stroke="var(--line-2)" stroke-width="1.5"/>
-              <g>
-                <circle cx="136" cy="288" r="5" fill="#e6aab6"/>
-                <circle cx="160" cy="288" r="5" fill="#c96f85"/>
-                <circle cx="184" cy="288" r="5" fill="#d9b26a"/>
-                <circle cx="208" cy="288" r="5" fill="#a8b79a"/>
-                <circle cx="232" cy="288" r="5" fill="#e6aab6"/>
-                <circle cx="256" cy="288" r="5" fill="#c96f85"/>
-              </g>
-              <!-- top tier -->
-              <rect x="138" y="166" width="124" height="74" rx="20" fill="var(--art-top)" stroke="var(--line-2)" stroke-width="1.5"/>
-              <g>
-                <circle cx="160" cy="220" r="4.5" fill="#c96f85"/>
-                <circle cx="180" cy="220" r="4.5" fill="#e6aab6"/>
-                <circle cx="200" cy="220" r="4.5" fill="#a8b79a"/>
-                <circle cx="220" cy="220" r="4.5" fill="#d9b26a"/>
-                <circle cx="240" cy="220" r="4.5" fill="#e6aab6"/>
-              </g>
-              <!-- rice-cake flowers -->
-              <use href="#art-fl" transform="translate(200 126) scale(1.5)" color="#c96f85"/>
-              <use href="#art-fl" transform="translate(152 146) scale(.85)" color="#e6aab6"/>
-              <use href="#art-fl" transform="translate(248 148) scale(.9)" color="#d9a04f"/>
-              <use href="#art-fl" transform="translate(124 246) scale(.8)" color="#e6aab6"/>
-              <use href="#art-fl" transform="translate(276 246) scale(.85)" color="#c96f85"/>
-              <path d="M176 122c-12-14-12-28-2-40 6 14 8 26 2 40z" fill="#8a9a7b" opacity=".85"/>
-              <path d="M224 122c12-14 12-28 2-40-6 14-8 26-2 40z" fill="#8a9a7b" opacity=".85"/>
-              <!-- little seal -->
-              <g transform="translate(322 78) rotate(7)">
-                <rect x="-21" y="-21" width="42" height="42" rx="4" fill="none" stroke="#7c2d3e" stroke-width="2.2"/>
-                <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="Hahmlet, serif" font-weight="700" font-size="23" fill="#7c2d3e">後</text>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- 인기 BEST -->
