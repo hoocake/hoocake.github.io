@@ -36,7 +36,7 @@
       "title": "백일 · 첫돌 상차림",
       "what": "상차림떡",
       "priceLabel": "상차림 · 선물구성 가격안내",
-      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
+      "priceUrl": "https://hoocake.github.io/guide-sang.html",
       "img": "images/sec-baek.jpg?v=1797427313700"
     },
     {
@@ -54,7 +54,7 @@
       "title": "상견례선물",
       "what": "상견례선물",
       "priceLabel": "상차림 · 선물구성 가격안내",
-      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
+      "priceUrl": "https://hoocake.github.io/guide-sang.html",
       "img": "images/sec-sg.jpg?v=1797428161905"
     },
     {
@@ -72,7 +72,7 @@
       "title": "우드상자 선물세트",
       "what": "우드상자 선물세트",
       "priceLabel": "상차림 · 선물구성 가격안내",
-      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262156584",
+      "priceUrl": "https://hoocake.github.io/guide-sang.html",
       "img": "images/sec-gift.jpg?v=1797428332111"
     },
     {
@@ -80,8 +80,8 @@
       "tag": "행사 · 개업",
       "title": "행사케이크",
       "what": "행사케이크",
-      "priceLabel": "행사케이크 안내",
-      "priceUrl": "https://m.blog.naver.com/PostView.naver?blogId=silvernm&logNo=223262146433",
+      "priceLabel": "행사케이크 가격 안내",
+      "priceUrl": "https://hoocake.github.io/guide-event.html",
       "img": "images/sec-event.jpg?v=1797428367577"
     }
   ],
@@ -456,7 +456,7 @@
       "name": "상견례 선물",
       "price": "27,000원~",
       "badge": "상견례",
-      "desc": "9구 백설기 27,000원 (꿀 +3,000원)\n오색송편 32,000원\n인절미 32,000원\n보자기 · 노리개 · 메시지카드 +5,000원",
+      "desc": "9구 백설기 27,000원 (꿀 +3,000원 · 무지개 +5,000원)\n오색송편 32,000원\n인절미 32,000원\n보자기 · 노리개 · 메시지카드 +5,000원",
       "hidden": false,
       "img": "images/menu/t09.jpg",
       "linkLabel": "",
@@ -664,7 +664,7 @@
       "name": "대형 행사케이크 (시트 + 레터링/양각/식용프린트)",
       "price": "200,000원~",
       "badge": "28×28cm~",
-      "desc": "28×28cm 200,000원 (꽃 +30,000원)\n40×40cm 300,000원 (꽃 +5,000원)\n28×56cm 450,000원 (꽃 +100,000원)\n40×80cm 500,000원 (꽃 +150,000원)",
+      "desc": "28×28cm 200,000원 (꽃 +30,000원)\n40×40cm 300,000원 (꽃 +50,000원)\n28×56cm 450,000원 (꽃 +100,000원)\n40×80cm 500,000원 (꽃 +150,000원)",
       "hidden": false,
       "img": "images/menu/e01.jpg",
       "linkLabel": "",
